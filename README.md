@@ -10,7 +10,14 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | `data/f4a-conf-2025-dataset/<발표자>/` | 자동 분할·전사 결과 (15명, 클립 2,616개, 약 6.2시간) |
 | `prepare.py` | 데이터셋 생성 스크립트 |
 | `docs/transcription_guidelines.md` | 전사 규칙 |
-| `glossary.csv` | 용어집 |
+| `glossary.csv` | 용어집 (87항목) |
+| `audit.py` | 이상 클립 자동 점검 및 교정 우선순위 리포트 |
+| `rules.py` | 전사 규칙 정규화 및 `glossary.csv` 치환 모듈 |
+| `review_csv.py` | 교정용 CSV 변환 (`manifest.jsonl` ↔ CSV) |
+| `export_sensevoice.py` | 발표자 기준 train/val 분리 및 SenseVoice JSONL 변환 |
+| `eval_sensevoice.py` | SenseVoice CER/WER 평가 및 기준선 비교 |
+| `finetune.sh` | FunASR `train_ds.py` 기반 SenseVoice-Small 파인튜닝 |
+| `tests/test_pipeline.py` | 파이프라인 단위·통합 테스트 |
 
 - 한국어 10명: 김성진, 김윤성, 김종민, 남정현, 유진의, 이광춘, 이성민, 한영빈, 김인제(원본 `UNSTABLE_김인제.mp3`), Harry_Yoo
 - 영어 5명: Ian_Wagner, Joey, Mac_Taylor, Masafumi_Ohta, Matthias_Geisler
@@ -59,19 +66,80 @@ STT_LANG=en python prepare.py data/f4a-conf-2025/<파일>.mp3  # 영어
 - Python 3.10, venv `~/stt-venv`: whisperx 3.8.6, torch 2.8.0 (CUDA 12.8)
 - ffmpeg 4.4.2
 
+## 교정 및 학습 파이프라인
+
+### 1. 이상 클립 리포트 (`audit.py`)
+
+```bash
+python3 audit.py                                       # 전체 15명 요약 및 상위 25개 의심 클립
+python3 audit.py --json audit.json                     # review_csv.py 연동용 JSON 저장
+python3 audit.py --speakers 남정현 Ian_Wagner --top 20
+```
+
+### 2. 교정용 CSV 변환 (`review_csv.py`, `rules.py`)
+
+```bash
+# manifest.jsonl -> 교정용 UTF-8-SIG CSV (규칙 정규화, glossary 치환, audit 플래그 병합)
+python3 review_csv.py export -o review.csv --audit-json audit.json
+python3 review_csv.py export --out-dir review_csvs --speakers 남정현 Ian_Wagner --relative-audio
+
+# 교정된 CSV -> manifest.jsonl (exclude 행 제외, corrected_text 우선 반영)
+python3 review_csv.py import review.csv --out-dir reviewed_dataset --normalize
+python3 review_csv.py import review_csvs/*.csv -o reviewed_manifest.jsonl --normalize
+```
+
+### 3. SenseVoice 데이터셋 변환 (`export_sensevoice.py`)
+
+발표자 단위로 train/val을 엄격히 분리하고 FunASR SenseVoice JSONL(`train.jsonl`, `val.jsonl`) 및 Kaldi 형식(`*_wav.scp`, `*_text.txt`)을 생성한다.
+
+```bash
+# 기본 val 발표자(남정현, Ian_Wagner)로 변환
+python3 export_sensevoice.py -o data/sensevoice
+
+# 교정본 기준 + GPU 서버 경로 재매핑 및 오디오 파일 존재 확인
+python3 export_sensevoice.py --dataset-dir reviewed_dataset -o data/sensevoice \
+  --val-speakers 남정현 Ian_Wagner --audio-root /home/elicer/yeoggwan-dev --check-audio
+```
+
+### 4. 평가 및 파인튜닝 (`eval_sensevoice.py`, `finetune.sh`)
+
+GPU 서버(`~/stt-venv`, `funasr` 설치 필요)에서 실행한다.
+
+```bash
+# 기준선(원본 SenseVoice-Small) val CER/WER 측정
+python3 eval_sensevoice.py data/sensevoice/val.jsonl \
+  --model iic/SenseVoiceSmall \
+  --out-json results/base.json \
+  --predictions-jsonl results/base_pred.jsonl
+
+# 파인튜닝 (환경변수로 하이퍼파라미터/경로 오버라이드 가능)
+EPOCHS=20 LR=2e-4 BATCH_BINS=20000 DEVICE=cuda:0 OUT_DIR=checkpoints/sensevoice-small-ft ./finetune.sh
+
+# 학습 후 val CER/WER 비교
+python3 eval_sensevoice.py data/sensevoice/val.jsonl \
+  --model checkpoints/sensevoice-small-ft \
+  --out-json results/ft.json \
+  --compare results/base.json
+```
+
+### 5. 테스트
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## TODO
 
 - [x] GPU 인스턴스 계정 생성 및 환경 설정
 - [x] 컨퍼런스 음성 데이터 수집
 - [x] 전사 규칙(`docs/transcription_guidelines.md`), 용어집(`glossary.csv`) v1
 - [x] 음성 자동 분할과 자동 전사 (15명)
-- [ ] 이상 클립 자동 리포트 (단어 반복, 환각 의심 클립 표시, 교정 우선순위용)
-- [ ] 교정용 CSV 변환 스크립트 (manifest ↔ CSV), `glossary.csv` 기반 자동 치환
-- [ ] `glossary.csv` 보강: 자동 전사에서 확인된 오인식 추가
-  (데뷔한→Debian, 포스폴→FOSS for All, 우브투→Ubuntu, 시즈봇→syzbot, 템폰키→Tampermonkey 등)
+- [x] 이상 클립 자동 리포트 (`audit.py`: 단어 반복, 환각 의심 클립 표시, 교정 우선순위용)
+- [x] 교정용 CSV 변환 스크립트 (`rules.py`, `review_csv.py`: manifest ↔ CSV, `glossary.csv` 기반 자동 치환)
+- [x] `glossary.csv` 보강: 자동 전사에서 확인된 오인식 추가 (87항목, 174개 변형)
 - [ ] 사람이 텍스트 교정 (전사 규칙 기준, 알아듣기 어려운 클립은 제외)
-- [ ] 발표자 기준 train/val 분리 (예: 한국어 1~2명, 영어 1명을 val로)
-- [ ] SenseVoice JSONL 변환 (언어 태그 `<|ko|>`/`<|en|>`, 숫자는 아라비아 숫자이므로 `<|withitn|>`)
-- [ ] 원본 SenseVoice-Small로 val CER 측정 (기준선)
-- [ ] 파인튜닝 (`finetune.sh`)
-- [ ] 학습 후 val CER 비교
+- [x] 발표자 기준 train/val 분리 (`export_sensevoice.py`, 기본 val: `남정현`, `Ian_Wagner`)
+- [x] SenseVoice JSONL 변환 (`export_sensevoice.py`: `<|ko|>`/`<|en|>`, `<|withitn|>`)
+- [ ] 원본 SenseVoice-Small로 val CER 측정 (기준선, `eval_sensevoice.py`)
+- [ ] 파인튜닝 실행 (`finetune.sh`)
+- [ ] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`)
