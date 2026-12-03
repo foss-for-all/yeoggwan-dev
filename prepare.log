@@ -1,7 +1,7 @@
-2026-12-03 13:09:10 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
+2026-12-03 13:22:33 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
 Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.6. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint ../stt-venv/lib/python3.10/site-packages/whisperx/assets/pytorch_model.bin`
-[1/4] 김종민: 16kHz mono 변환
-[2/4] 김종민: 전사
+[1/4] Harry_Yoo: 16kHz mono 변환
+[2/4] Harry_Yoo: 전사
 /home/elicer/stt-venv/lib/python3.10/site-packages/pyannote/audio/utils/reproducibility.py:74: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
 It can be re-enabled by calling
    >>> import torch
@@ -10,31 +10,16 @@ It can be re-enabled by calling
 See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
 
   warnings.warn(
-[3/4] 김종민: 단어 정렬 (60 segments)
-[4/4] 김종민: 클립 생성
-[done] 김종민: 165 clips, 5 dropped, 25.9 min
-[1/4] 남정현: 16kHz mono 변환
-[2/4] 남정현: 전사
-[3/4] 남정현: 단어 정렬 (56 segments)
-[4/4] 남정현: 클립 생성
-[done] 남정현: 164 clips, 10 dropped, 22.0 min
-[1/4] 유진의: 16kHz mono 변환
-[2/4] 유진의: 전사
-[3/4] 유진의: 단어 정렬 (69 segments)
-[4/4] 유진의: 클립 생성
-[done] 유진의: 181 clips, 7 dropped, 29.8 min
-[1/4] 이광춘: 16kHz mono 변환
-[2/4] 이광춘: 전사
-[3/4] 이광춘: 단어 정렬 (70 segments)
-[4/4] 이광춘: 클립 생성
-[done] 이광춘: 148 clips, 7 dropped, 27.8 min
-[1/4] 이성민: 16kHz mono 변환
-[2/4] 이성민: 전사
-[3/4] 이성민: 단어 정렬 (71 segments)
-[4/4] 이성민: 클립 생성
-[done] 이성민: 229 clips, 26 dropped, 27.5 min
-[1/4] 한영빈: 16kHz mono 변환
-[2/4] 한영빈: 전사
-[3/4] 한영빈: 단어 정렬 (72 segments)
-[4/4] 한영빈: 클립 생성
-[done] 한영빈: 195 clips, 16 dropped, 29.6 min
+[3/4] Harry_Yoo: 단어 정렬 (69 segments)
+[4/4] Harry_Yoo: 클립 생성
+[done] Harry_Yoo: 149 clips, 9 dropped, 26.4 min
+[1/4] Justin_Yoo: 16kHz mono 변환
+[2/4] Justin_Yoo: 전사
+[3/4] Justin_Yoo: 단어 정렬 (63 segments)
+[4/4] Justin_Yoo: 클립 생성
+[done] Justin_Yoo: 281 clips, 83 dropped, 25.6 min
+[1/4] 김인제: 16kHz mono 변환
+[2/4] 김인제: 전사
+[3/4] 김인제: 단어 정렬 (52 segments)
+[4/4] 김인제: 클립 생성
+[done] 김인제: 165 clips, 16 dropped, 18.3 min
