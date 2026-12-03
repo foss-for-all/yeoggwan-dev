@@ -1,0 +1,155 @@
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0000.wav", "text": "그러면 마지막 세션 시작하도록 하겠습니다.", "duration": 4.41, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0001.wav", "text": "마지막 세션은 더 히치하이플러스 가이드 투 리눅스 커널 컨트리뷰션이라는 주제로 김윤성님께서 발표해 주실 예정입니다.", "duration": 8.7, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0003.wav", "text": "히치하이커가 어떻게 컨트리뷰션을 하는지에 대해서 세션을 진행할 김윤성이고요.", "duration": 8.48, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0004.wav", "text": "저는 이렇게 보이시는 대로 데뷔한 팀에서 활동하고 있고요.", "duration": 6.06, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0005.wav", "text": "데뷔한 커널 팀에서 지금 컨트리뷰션 중이고 원래는 업스트림 커널 컨트리뷰션을 더 많이 그걸 위주로 하고 있거든요.", "duration": 11.15, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0007.wav", "text": "근데 데뷔안에서 매년 컨트리비션을 어떻게 할 수 있는지, 커널 컨트리비션을 어떻게 할 수 있는지 그런 지식을 공유를 하는데 그런 내용들이랑 더불어서", "duration": 13.86, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0008.wav", "text": "앞서 혜리님, 형군님 너무 좋은 세션을 해주셔서 같이 그 내용이랑 이렇게 하면 시너지가 좋을 것 같아요.", "duration": 8.87, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0009.wav", "text": "그래서 진행해 보겠습니다.", "duration": 1.5, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0010.wav", "text": "저는 취미로 커널 시큐리티 쪽 컨트리뷰션을 계속 하고 있고요.", "duration": 5.76, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0011.wav", "text": "그래서 보안 취약점 수정 중이고", "duration": 2.4, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0012.wav", "text": "그리고 작년에 프림스트 RT 커널이라고 하드리얼 타임을 지원하는 링스 커널의 피처가 머지가 되었는데 이게 조금 아직 문제가 많아요 그래서 이쪽 하드닝 요즘 많이 하고 있어요", "duration": 15.73, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0013_0.wav", "text": "그리고 네 앞서 말씀드린대로 업스트림 그리고 데뷔한 쪽 커널 팀의 컨트리미션 중입니다 하고 여기 들어가시면 제 그 k-잘록 이게 이제 또 리눅스 커널 메모리 할당 함수 거든요 그래서 외우시기 감사하니까 하면은 저랑 이제", "duration": 19.85, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0013_1.wav", "text": "뭐 링크드인 1초원 신청 주셔도 되고 그냥", "duration": 4.16, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0014.wav", "text": "메시지 주시면 제가 많이 도움을 드릴 수 있는 한 도움드리겠습니다.", "duration": 9.29, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0015.wav", "text": "그래서 이 부분은 이제 목차로 커널 환경 설정이랑 그리고 커널 패치를 보내기 전에 체크 패치라는 스크립트 어떻게 사용하는지 알아보고", "duration": 15.23, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0016_0.wav", "text": "그리고 이제 업스트림 커널에 패치를 보내는 방법을 이제 소개해 드리려고 해요 그리고 이제 마지막으로 이제 라이너스가 항상 말하는 니치한 익스폴트가 되라고 하거든요 그래서 이거 어떻게 하면 좋을까 저도 고민을 많이 하고", "duration": 19.39, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0016_1.wav", "text": "있는데 요거에 대해서도 조금 정리된 자료를 공유를 드리려고요 저는 이제", "duration": 8.84, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0017_0.wav", "text": "데비안 환경을 기준으로 설명을 드릴게요 데비안이나 데비안 우분투 같은 칼리리눅스도 데비안 베이스죠 그래서 그런 배포판에서 커널을 컨트리뷰션 하기 위해 어떤 환경을 설치해야 되는지 살펴봐", "duration": 19.15, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0017_1.wav", "text": "드릴게요 일단은 여기 나온 대로 그냥 쭉 따라 하시면 되는데요", "duration": 8.76, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0018_0.wav", "text": "우리가 볼 가이드는 이제 가상머신에서 테스트를 해 볼 거예요 가상머신에서 테스트를 해 볼 거고 그래서 여기 이제 나오는 이런 패키지들을 설치해 줘야 돼요 커널을 이제 빌드할 때 필요한 패키지들이랑 그리고", "duration": 19.76, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0018_1.wav", "text": "파이썬", "duration": 1.3, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0019_0.wav", "text": "vmv라는 툴을 쓸 거거든요 그래서 vmv-virtme-ng라는 툴을 쓸 건데 이거 관련해 가지고 설정을 해줘야 되거든요 그래서 이러한 툴들을 살펴볼 수가 있고", "duration": 19.68, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0019_1.wav", "text": "이렇게 하는 이유는 물론 커널을 인스탈해서 해도 되는데", "duration": 4.1, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0020_0.wav", "text": "처음 하다 보면 좀 실수 같은 거 하거든요 부팅이 안 돼요 디스플레이 안 되고 막 이런 경우가 있거든요 그래서 그런 거를 조금 이제 위험성을 낮추는 거죠 그러면 너무 번거롭잖아요 부팅이 안 되고 하면은", "duration": 17.1, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0020_1.wav", "text": "그래서 이거를 보시게 되면은 볼트미 쭉 설치하는 과정이에요", "duration": 5.3, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0021_0.wav", "text": "그래서 볼트 밀을 설치를 하고 이제 여기서 중요한 부분은 이제 항상 헬로월드가 중요하잖아요 네 커널에서 헬로월드를 찍어볼거에요 그래서 어 제 커널 공부하시면은 많이 이제 찾게 되는 함수인데", "duration": 20.17, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0021_1.wav", "text": "init에 main.c에", "duration": 2.94, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0022_0.wav", "text": "여기 보시면은 이제 rcu end in kernel boot라는 함수가 있는데 이 kernel init이라는 함수가 있거든요 여기에서 저기 함수 있는 부분에 after prerror로 open source contributor 이렇게 한번 헬로 골드를 찍어 본 거예요 이렇게 해 놓고", "duration": 19.01, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0023_0.wav", "text": "VNG 벌보스로 하면 커널 로그가 뜨거든요 거기서 이제 우리가 헬로월드 한게 뜨게 됩니다 이렇게 간단하게 벌트미 엔진만 설치해 가지고 빌드까지 다 알아서 해 주거든요 굉장히 편해요", "duration": 20.16, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0023_1.wav", "text": "그리고 이제 헬로월드 찍었으니까 뭔가 일을 해야 되잖아요 여기서 제가 이제", "duration": 5.78, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0024_0.wav", "text": "체크 패치라는 툴을 쓸 건데요 체크 패치가 패치를 체크하는 것도 되는데 이걸로 이제 기존의 커널 소스 파일을 이렇게 경로를 넣어서 체크를 하면 이게 정적 검사 기능도 있거든요 그래서 요거를 하면은 이제", "duration": 19.71, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0024_1.wav", "text": "제일 좋은 예시 같은 경우에는 저는 오탈자도 괜찮은데 처음 해볼 때는 함수 지우는 게 그게", "duration": 7.92, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0025_0.wav", "text": "우선순위가 높아요 커널을 안쓰는 함수 다 지우려고 하거든요 그런거는 빠꾸맞을 일이 없어요 오탈자는 빠꾸맞을 수 있거든요 이제 잘 안 받아주는데 안쓰는 함수 그냥 두고 있는 거는 무조건 받아줘요 그래서", "duration": 18.43, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0025_1.wav", "text": "이거는 컨트리뷰터라고 하면 다양한 방식이 있지만 일단 머지가 돼야 되잖아요", "duration": 8.09, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0026_0.wav", "text": "내가 작업한게 그래서 요걸 해서 이렇게 경로에 파일을 쫙 돌리다 보면은 이렇게 할 만한게 생기는데 이거는 지금 라인은 맞추지 않았는데 라인을 맞춰야 되거든요 이런 둘", "duration": 20.3, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0026_1.wav", "text": "다 이렇게 해가지고 근데 여기에서 요거는 엔터가 빠져있네요 아무튼 요렇게 해서 작업을 해가지고", "duration": 8.57, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0027_0.wav", "text": "일단은 서브젝트를 작성을 해야 되고요 커밋 메시지에 그리고 패치 내용을 이렇게 쫙 적으면 돼요 저는 이런 식으로 적었어요 그리고 커널은 항상 근거를 남겨야 되기 때문에 체크 패치 에러가 났다", "duration": 19.85, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0028.wav", "text": "나중에 더 살펴보겠지만 버그 같은 경우에도 버그 원인이 있고 이런 거를 명백하게 넣어야 돼요.", "duration": 9.14, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0029.wav", "text": "성능 개선이면 전후를 비교한 게 꼭 있어야 되고 얘도 이 문제가 있기 때문에 한다 이렇게 해야지 조금 설득력이 생기거든요.", "duration": 9.11, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0030.wav", "text": "항상 설득력이 중요한 것 같아요.", "duration": 2.12, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0031.wav", "text": "그래서 여기에 조금", "duration": 2.52, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0032.wav", "text": "장표에는 개행이 안 되어 있는데 글자 폭도 맞춰야 되고 이런 것도 다 체크 패치로 검증할 수 있어요.", "duration": 7.97, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0033.wav", "text": "체크 패치를 따로 뽑은 패치 파일에 적용을 하면 그래서 커널 패치를 보낼 때 크게 과정을 살펴보면", "duration": 13.69, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0034.wav", "text": "소스코드를 일단 아까 전에 벌트미 엔지 설정해 놓은 것처럼 소스코드 일단은 클론을 받고 그 다음에 벌트미 엔지 빌드로 이렇게 빌드 했잖아요 하고 잘 부팅되는지 확인해보고 빌드 테스트를 해보고", "duration": 17.15, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0035_0.wav", "text": "그 다음에 2번이 먼저인데 아까 전에 우리가 본 대로 이슈 찾아보고 빌드하고 그 다음에 패치 만든 다음에 그 다음에 요거를 보낼 사람을 찾아야 되잖아요 이런 과정이 있고 그 다음에 이제 패치를 보내는 거예요 그리고 뭐 이렇게 이렇게 해줬으면 좋겠는데 하고 피드백을 받으면", "duration": 19.98, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0035_1.wav", "text": "코드 리뷰를 받으면은 그거를 계속 이제 계속 돌다가 패치가 머지가 되거든요 이런 과정으로 이제 진행이 되고요", "duration": 9.64, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0036_0.wav", "text": "여기서 보면은 넥스트 트리도 클론을 받고 또 저는 뭐 그 기커널도 있는데 구글 소스에서 받아도 빨라요 구글 소스에서 받으셔도 좋고요 그리고", "duration": 19.61, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0036_1.wav", "text": "코드 스타일 이거 픽스하는 거는 처음에 해볼 때 좀 좋은 거고", "duration": 5.16, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0037.wav", "text": "그리고 이거 진행되는 과정을 알면 메일링 리스트를 슬쩍 봐요.", "duration": 4.72, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0038.wav", "text": "메일링 리스트를 슬쩍 보고 이제 아시겠지만 코드리뷰도 눈으로 하는 것보다 적용해서 돌려보는 게 제일 최고인 거는 다들 아시잖아요.", "duration": 12.19, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0039.wav", "text": "그리고 커널도 버그질라 운영하는데 이런 거 확인해봐도 좋고요.", "duration": 7.2, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0040.wav", "text": "그래서 남이 작업하고 있는 것도 한번 테스트해보면 좋고", "duration": 3.6, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0041.wav", "text": "그리고 패치, 아까 전에 커밋 메시지까지 작성했으니까 이어서 패치를 보내려고 하면", "duration": 6.99, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0042_0.wav", "text": "브랜치 만들어 놓고 여기서 작업한 다음에 그 다음에 디스태터스로 보고 어디 작업했는지 그 다음에 add에서 commit s 해가지고 signed off 넣고 포맷 패치 이렇게 해서 만들면 되거든요 그러면은 뭐 커밋이 여러 개 있으면은 원하는 데까지 넣어가지고 이렇게 작업을 하면", "duration": 19.77, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0042_1.wav", "text": "되고요 그리고 이렇게 signed off 꼭 넣어주시는 거 잊지 말고요 s로", "duration": 7.14, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0043.wav", "text": "그리고 저는 메일을 보낼 때 git send 이메일이라는 걸 많이 써요 그래서 여기에서 아까 전에 find maintainer 과정 있죠?", "duration": 11.48, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0044.wav", "text": "checkpatchpl로 패치 한번 테스트해보고 그 다음에 maintainer 얻고 그 다음에 git config로 이런 이메일 설정 넣어가지고 git send 이메일을 하는데", "duration": 16.44, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0045.wav", "text": "최근까지도 이렇게 했는데 before라는 툴이 있어요.", "duration": 4.63, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0046.wav", "text": "before라는 툴을 사용하면은 메일링 리스트에 있는 commit", "duration": 5.91, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0047_0.wav", "text": "패치들 적용하기도 쉽고 그 다음에 갭 메인테이너 이런 것도 다 자동으로 해줘요 그러니까 요거를 좀 많이 쓰려고 지금 노력 중이에요 예전에는 다 스텝을 나눠서 저렇게 했는데 이제 비포라는 툴을 쓰면 굉장히 작업하기가 편리해서 이런 툴이 있더라 알아주시면 좋고 처음 컨트리뷰션", "duration": 19.57, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0047_1.wav", "text": "하신다면 한번 이것도 사용해 보시면 좋을 것 같아요 특히 사람들이 말하는 게", "duration": 5.12, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0048.wav", "text": "커밋이 많은 시리즈 패치를 할 때 굉장히 편리하다고 얘기를 하더라고요.", "duration": 7.0, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0049.wav", "text": "그래서 비포 같은 경우에는 이렇게 프렙, 그리고 샌드 이런 기능들이 있고요.", "duration": 7.22, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0050.wav", "text": "그리고 AM 하면은 메일링 리스트에 올라온 다른 분들이 작업해놓은 것을 쉽게 적용할 수 있고 그리고 니치 익스포트인데 음...", "duration": 15.59, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0051.wav", "text": "시간이 많이 남겠는데요.", "duration": 1.84, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0052.wav", "text": "여기서는 좀 커널을 기어를 시작할 때 이거는 혜리님도 잘 말씀해주신 것 같은데 이렇게 패치를 일단은 보냈단 말이죠.", "duration": 14.21, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0053.wav", "text": "근데 제가 저렇게 보냈다고 메디아 서비스 시스템에 대해서 잘 아는 건 아니잖아요.", "duration": 5.62, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0054.wav", "text": "그래서 어느 정도 기초 지식을 쌓고 계속 공부를 해야 되고요.", "duration": 6.87, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0055.wav", "text": "커널 컨트리뷰션 하면서 운영체제적인 지식도 많이 배울 수 있거든요.", "duration": 6.83, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0056.wav", "text": "제 생각에는 공부를 다 해놓고 패치를 보내는 거는 그것도 좋은 방법은 아닌 것 같아요.", "duration": 8.15, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0057.wav", "text": "공부가 너무 끝이 없어서 게다가", "duration": 2.44, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0058_0.wav", "text": "새로운 논문이 나오면 몇 년 후에 적용되고 이런 경우도 많아요 커널에 그거를 하려면 공부만 해야 되잖아요 완전 아카데믹한데 근데 이거 스티븐 로스텝도 되게 좋은 얘기를 한 게 전에 LPC에 갔을", "duration": 17.31, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0058_1.wav", "text": "때 연구도 있지만 커널이 적용되기 때문에 그런 연구에서 적용되는 것까지가 굉장히", "duration": 10.35, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0059_0.wav", "text": "커널의 실적으로 적용되는 게 어렵고 그래서 저는 약간 필요에 의해서 이렇게 공부를 계속하면서 커널 컨트리뷰션을 하는 게 좋은 것 같거든요 그래서 다 알고 하기는 쉽지 않지만 일단은 어떤 콜트레이스나 이런 게 있으면 그거에 대해서", "duration": 19.99, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0059_1.wav", "text": "정확하게 이해하고 이렇게 하면 조금 재밌는 것 같아요", "duration": 3.64, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0060_0.wav", "text": "어떤 버그가 났다 그러면은 콜트레이스에서 이 서브 시스템이 어떻게 동작하는지를 일단 알고 그러면은 약간 퍼즐 맞추는 것처럼 지식이 좀 넓어지는 것 같아요 저는 그런 식으로 좀 공부를 하고 있고 그리고 이제 계속 꾸준히 하는 게 중요한 것", "duration": 20.03, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0060_1.wav", "text": "같거든요 그래서 처음에 이렇게 패치를 하나 보냈으면은", "duration": 7.06, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0061_0.wav", "text": "뭐 함수 지우는 걸로 패치를 보냈으면은 그쪽 서브 시스템에 대해서 좀 더 관심을 갖고 진행하면은 좋을 것 같습니다 근데 이제 또 어떻게 하느냐 그게 중요한 거잖아요 음 저는 한다면은 그", "duration": 19.84, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0061_1.wav", "text": "많이 보는게 그 cgbot이라는 그", "duration": 3.94, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0062_0.wav", "text": "퍼징 시스템이 있거든요 시즈봇이랑 그리고 커널 CI라는 또 툴이 있어요 다 대시보드인데 거기에서 내가 관심 있는 분야를 검색을 해가지고 그러면은 거기 있는 버그나 어떤 해결해야 될 부분들이 보이거든요 물론 메일링 리스트에서도 이제 사람들이 오가는 거 볼 수", "duration": 20.05, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0062_1.wav", "text": "있지만은 그런 거 하나 잡고 봐도 좋은 거 같아요 그래서", "duration": 6.32, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0063_0.wav", "text": "저는 그것도 해봤거든요 긴 기간 동안 imroot라는 스터디를 통해서 코드 먼저 보는 것도 했었어요 근데 그렇게 하는 것도 좋지만 문제 해결하는 식으로 하는 게 더 머리에 많이 남아요", "duration": 18.29, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0063_1.wav", "text": "그래서 문제 해결을", "duration": 4.2, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0064_0.wav", "text": "하는 방식으로 연구도 사실 문제 해결하려고 연구하는 거잖아요 어떤 문제가 있기 때문에 그거에 대해서 개선하고 그러니까 그냥 코드 먼저 다이빙하지 마시고요 제가 한다면은 항상 그 서브 시스템에 어떤 문제가 있어서 버그 콜트레이스가 났다던지 커널", "duration": 20.13, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0064_1.wav", "text": "패닝이 났다던지 요거부터 접근해 가는 게 좋은 거 같아요 그래서 그렇게 하다 보면은 또", "duration": 7.3, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0065.wav", "text": "저는 그런 거 많이 쓰는데 메일링 리스트에서 이 퀘스천이라고 붙여놓고 내가 갖고 있는 거나 아니면은 제가 갖고 있는 문제점이나 이 서비스 시스템을 봤을 때 아니면은 이거 이거 기능 있어?", "duration": 16.91, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0066.wav", "text": "약간 이렇게 물어보는 경우도 있고요.", "duration": 1.78, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0067.wav", "text": "그렇게 해가지고 약간 그 메인테이너들이 약간 이렇게 그 문제점에 대해서", "duration": 8.72, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0068.wav", "text": "어떻게 생각을 하는지를 한번 들어보려고 하거든요.", "duration": 3.4, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0069.wav", "text": "그래서 그런 부분도 좋은 것 같아요.", "duration": 4.5, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0070.wav", "text": "저는 약간 그 방식이 좋은 것 같아요.", "duration": 2.94, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0071.wav", "text": "단순 지식적인 질문보다 이 서브 시스템이 어떤 걸 해결하려고 하는지 그런 초점으로 맞추면 질문 답변을 잘 해주더라고요.", "duration": 12.97, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0072.wav", "text": "그렇게 하면 좋은 것 같고요.", "duration": 1.86, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0073_0.wav", "text": "그래서 커널에는 이렇게 다양한 역할이 있거든요 커널 컨트리뷰션을 할 때 그래서 그냥 기능만 개발하는 것만 있는 게", "duration": 19.1, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0073_1.wav", "text": "아니고 퍼포먼스에 대해서도 분석하시는 분들도 있고", "duration": 5.71, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0074_0.wav", "text": "코드 리뷰도 있고 그리고 시큐리티 관련된 것도 이거 초점을 맞춰서 보는 분들도 있고 그리고 스테이블 커널의 백보팅 보완적인 이슈나 문제점이 있을 때 그런 부분도 담당하시는 분들이 있고요 되게 여기 커뮤니티에서 찾아볼 수 있는 다양한 포지션들이 많거든요", "duration": 20.11, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0074_1.wav", "text": "특히 데뷔한 분들은 스테이블 커널 관리하시는 분들이 많아요 그래서 그런 부분도 많이 이제", "duration": 8.73, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0075_0.wav", "text": "보고 배우게 되고 메일링 리스트 보는 거는 항상 좋죠 근데 이제 저는 다 보기 힘들기 때문에 다이제스트 메일을 많이 봐요 다이제스트 메일을, 섭스크립을 걸러놔서", "duration": 18.75, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0075_1.wav", "text": "보고 있고요 그리고 코드리뷰 쪽은 약간 KSMBD?", "duration": 7.34, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0076.wav", "text": "Samba 쪽도 좀 많이 보고 있는", "duration": 2.28, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0078.wav", "text": "그리고 컨퍼런스 가면은 재밌더라고요.", "duration": 4.6, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0079.wav", "text": "그래서 컨퍼런스 자주 참여하시면은 그래도 다 이해는 못하지만은 되게 흥미로운 내용도 많고 그리고 이제 듣다 보면은 조금 알 것 같은 느낌이 들 때도 있어요.", "duration": 17.06, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0080.wav", "text": "이제 알 것 같은 느낌이 들죠.", "duration": 4.88, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0082_0.wav", "text": "제가 하나 좀 컨트리뷰션 할 때 도움이 될 만한 툴을 소개해 드리면 이거 제가 만든 건데요 그 특정 어플리케이션을 실행을 했을 때 커널 코드 어디 탔는지를 볼 수가 있거든요 그러니까 이거는 이제 아까 전에 벌트미 엔지에서 make dir 한 거예요 그래서", "duration": 19.91, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0082_1.wav", "text": "디렉토리 하나 만들었는데 그러면은 얘가 9p 파일 시스템이라는 걸 쓰거든요 그래서 그 9p 파일 시스템 탄 거를 쭉", "duration": 8.79, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0083_0.wav", "text": "볼 수가 있어요 그래서 요런 툴도 있고 그리고 얘는 이제 그 지금 커널에 디메세지랑 그 ls 모드로 현재 올라와 있는 커널 모듈을 확인을 해서", "duration": 17.94, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0083_1.wav", "text": "이거 관련된 그런 키워드로 서칭 해주는 거거든요 그래서 패치 이런 것도 볼 수가 있고 요런 툴도 한번 만들어 봤고요", "duration": 8.86, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0084_0.wav", "text": "네 그래서 여기에는 이제 좀 보시면 도움이 될 만한 이런 내용들을 조금 정리를 해 놨거든요 그래서 아까 말씀드린 시즈봇, 데시보드도 좋고 그리고 패치워크로 보면은", "duration": 19.99, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0084_1.wav", "text": "이제 메일링 리스트보다 조금 보기가 편해요 패치워크라는 툴을 보면은 약간 그래도", "duration": 7.14, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0085_0.wav", "text": "기터브처럼 만들어놨어요 보기 편하게 그런 부분이 있고 커널이 메일링 리스트로 패치를 주고받다 보니까 패치 버전도 찾아봐야 되고 이러는데 이걸 보면 버전별로 딱 나와요 패치워크에서 그런 부분 좀", "duration": 19.81, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0086.wav", "text": "이제 여기에는 제가 약간 컨퍼런스 관련된 것도 내용을 넣어놨는데요.", "duration": 9.67, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0087.wav", "text": "한국 커널 개발자 모임도 있고 한국 커널 개발자 모임 가면은 이제 커널 관련된 내용만 이렇게 지금 연사분들이 나오셔서 지식 공유를 하거든요.", "duration": 13.33, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0089_0.wav", "text": "그리고 커널 공부할 때는 Git도 잘 활용하면 좋은 것 같아요 특히 어떤 유저 툴이나 이런 게 있다 보면은 메인테이너들이 쓰는 툴들이 있거든요 그런 거를 Git 로고로 확인해 보면은 이 툴을 어떻게 쓰지", "duration": 20.22, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0089_1.wav", "text": "다양한 용도를 확인할 수가 있거든요 그래서 어드밴스드한 용도도 확인할 수 있고", "duration": 8.1, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0090_0.wav", "text": "긴 로그에 그런 부분이 많기 때문에 키워드를 잘 만드셔서 그런 툴들을 확인해 보면 이런 툴들로 컨트리뷰션 할 수 있구나 그런 부분도 알 수가 있고요 그리고 리눅스 디바이스 드라이버", "duration": 19.39, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0090_1.wav", "text": "3판 이게 옛날 커널 기준으로 되어 있는데 이것도 잘 찾아보시면 최근 커널에도", "duration": 8.54, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0091.wav", "text": "이 책에 있는 내용을 그대로 넣어서 볼 수 있게 만든 내용이 있거든요 도움이 되고 그 다음에 커널 도큐멘테이션 여기에도 좋은 내용이 많이 나와 있거든요 그래서 이쪽도 보시면 좋고요 그리고 커널 유비 같은 경우에는 이제 조금", "duration": 20.09, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0092_0.wav", "text": "뉴비인데 뉴비가 아닌 내용도 있긴 한데 이게 이제 릴리즈마다 어떤 기능들이 추가가 됐고 그리고 메이저한 기능들이 어떤 변동사항이 있는지 이런 걸 요약을 계속 해놓거든요 그래서 이 커널 뉴비를 보셔도 좋고요", "duration": 19.16, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0092_1.wav", "text": "그리고 이게 이제", "duration": 2.88, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0093_0.wav", "text": "벌트미 엔지 사용을 해서 이렇게 약간 컨트리뷰션을 해보는게 lk 캠프 튜토리얼 여기에 있었거든요 그래서 여기 내용도 한번 참고해 보시면 좋을 것 같습니다 그래서 요 내용을 가지고 데브콤프에서 내년 워크샵을", "duration": 19.91, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0093_1.wav", "text": "하거든요 그래서 커널 컨트리뷰션", "duration": 3.26, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0094_0.wav", "text": "에 대해서도 많은 사람들이 이렇게 관심 있는 사람들이 참여를 하고 있어요 그래서 패치 보내는 법 방법을 이제 헬렌 이라는 gpu 메인 테이너 분이 매년 해주시고 계시거든요 그래서 이 부분도 한번 자료를 참고해 보시면 좋을 것 같아요 4 4", "duration": 19.73, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0094_1.wav", "text": "그러면은 이렇게 발표는", "duration": 2.58, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0096.wav", "text": "헷갈렸네요.", "duration": 1.76, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0097_0.wav", "text": "아까 보시는 대로 Documentation 그리고 Kernel UV 한번 들어가 보시고 슬라이드는 구글 슬라이드로 모두 볼 수 있게 해놨으니까 참고하시면 좋을 것 같고 궁금한 거 있으시면 물어보셔도 좋을 것", "duration": 19.43, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0098.wav", "text": "개인적인 편견인데 터널이나 카데오 쪽 받으시는 분들은 AI 지원을 잘 안 쓰실 것 같은 이미지거든요.", "duration": 7.57, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0099.wav", "text": "터널 쪽에는 그렇게 AI를 직접 쓰고 있는 건가요?", "duration": 4.88, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0100.wav", "text": "저는 매우 많이 쓰고 있어요.", "duration": 1.78, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0101.wav", "text": "특히 영어 장문할 때.", "duration": 1.9, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0102.wav", "text": "그런 거 말고 코드 어시스턴스 같은 거 있잖아요.", "duration": 2.74, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0103.wav", "text": "내가 엄밀하게 직접 다야 시원한 그런 부분.", "duration": 5.44, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0104_0.wav", "text": "제가 그 부분에 대해서 마이크로소프트 다니시는 커널 메인테이너 중에 KSMBD 메인테이너 한 분이 스티블이 한 분 계신데 그분은 이게 코드 리뷰를 많이 받는 게 한계가 있으니까 아까 전에 혜리님도 말씀하셨잖아요 그래서", "duration": 19.47, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0105.wav", "text": "프롬프트라고 하나요?", "duration": 1.74, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0106.wav", "text": "그거를 해놔서 자기 코드를 항상 리뷰할 수 있게 한다고 하시더라고요.", "duration": 6.11, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0107.wav", "text": "그래서 그렇게 도움을 받으면 좋은 것 같아요.", "duration": 6.45, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0108.wav", "text": "저도 그래서 그 말을 듣고 한번 코파일럿을 써봤는데 코파일럿이 만든 코드를 바로 하면 안 될 것 같더라고요.", "duration": 10.45, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0109.wav", "text": "되게 위험하고 만약에 그냥 약간", "duration": 4.32, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0110_0.wav", "text": "충분히 이해하고 이게 문제점을 해결하는지 이런 건 파악하고 개선이 되는지 이거는 완벽하게 이해하고 해야 될 것 같고 요즘 오픈소스가 그것 때문에 난리라고 하더라고요 버그 리포팅 같은 걸 하는데 그냥 충분히", "duration": 19.41, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0110_1.wav", "text": "신중히 안 하고 그런 경우는 없어야 될 것 같습니다", "duration": 5.92, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0111.wav", "text": "리눅스의 대폭판들이 많잖아요.", "duration": 2.18, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0112.wav", "text": "그리고 대폭판들마다 그룹에 속한 그라이더들이 많거든요.", "duration": 5.5, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0113.wav", "text": "그룹마다 거기에 속한 사람들이 기여하는 성향 같은 게 있는 거죠.", "duration": 7.46, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0114.wav", "text": "예를 들어서 안정성에 집중하는 그라이더들이 많은 것 같아요.", "duration": 4.54, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0115.wav", "text": "평등에 집중하는 것 같아요.", "duration": 1.78, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0116_0.wav", "text": "저는 데뷔하는 이분들은 그 안정성에 많이 초점을 맞추시는 것 같아요 데뷔한 커널팀에 계신 분들은 그리고 스테이블 트리 메인테이너이신 분도 있거든요 그래서 하나 잡고 그거 메인테이닝 하시는 분도 있고", "duration": 20.19, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0116_1.wav", "text": "제가 생각했을 때 좀 실험적인 거는", "duration": 3.6, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0117_0.wav", "text": "신규 기능이 좀 실험적인 게 많지 않을까 싶긴 해요 아까 말씀하신 러스트 같은 경우에도 그렇고 아까 발표하신 것 중에 패치를 보내 적절한 메인 주소를 찾아야 된다 이런 얘기가 있었고", "duration": 19.75, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0117_1.wav", "text": "도와주는 툴도 있었는데 그거를 찾는 어떤 기준 같은 게 있는지 궁금해요", "duration": 9.31, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0118.wav", "text": "서브시스템 메인테이너를 찾는 거거든요.", "duration": 3.26, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0119.wav", "text": "그 소스랑 연관된.", "duration": 1.4, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0120.wav", "text": "그리고 거기에 작업한 사람들도 이렇게 참조로 넣을 수 있게 알려주더라고요.", "duration": 6.08, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0121.wav", "text": "코드의 커밋을 이렇게 확인을 해서 커밋 비율을 그런 역할을 하더라고요.", "duration": 9.24, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0122.wav", "text": "또 질문 있으신가요?", "duration": 1.36, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0125.wav", "text": "네트워킹이 좋은 것 같아요 데뷔한 분들이 너무 좋아요 그리고 저는 사용자 입장이 궁금하더라고요 항상 그래서 봤는데 깜짝 놀랐죠 데뷔한 커널팀에서 완전히 시각이 달라서", "duration": 18.14, "speaker": "김윤성"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김윤성/clips/0126.wav", "text": "그러면 발표를 마무리하겠습니다", "duration": 4.53, "speaker": "김윤성"}
