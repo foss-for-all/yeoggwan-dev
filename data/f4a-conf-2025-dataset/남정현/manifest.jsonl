@@ -1,0 +1,164 @@
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0001.wav", "text": "스크린 오른쪽으로 보이시는 QR코드를 사용하셔서 AI 번역 사용이 가능하니 많은 이용 부탁드립니다.", "duration": 8.16, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0002.wav", "text": "이번 섹션은 남정현님께서 십작포 프로젝트에 대해서 소개해주실 텐데요.", "duration": 9.26, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0003.wav", "text": "큰 박수로 환영 부탁드립니다.", "duration": 6.66, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0004.wav", "text": "반갑습니다.", "duration": 1.3, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0005.wav", "text": "우선 오늘", "duration": 2.0, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0006.wav", "text": "사실 광흥대학교까지 오는 게 쉽지 않고 많이 거리가 먼 편인데 이렇게 함께 세션 들어주시기 위해서 참여해주신 점 다시 한번 감사드리고요.", "duration": 13.32, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0007.wav", "text": "이번 세션은 식탁보 프로젝트 4년간의 여정, 바뀐 것과 바뀌지 않은 것이라는 주제로 제가 발표를 맡게 됐습니다.", "duration": 8.04, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0008.wav", "text": "저는 사실 대외적으로 많이 활동을 하고 있는 게 많았어서 저를 다양한 방법으로 많이 보셨을 텐데 오늘은 제가 식탁보 프로젝트 개발자라고 소개를 드리고 인사드려야 될 것 같습니다.", "duration": 13.95, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0009.wav", "text": "저는 2009년부터 시작해서 마이크로소프트 MVP로 현재까지 계속 매년 어워드를 받고 있고 단내 개발자 커뮤니티 운영진이기도 하고", "duration": 9.73, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0010.wav", "text": "회사는 메가존 클라우드라고 국내에서 클라우드 가장 많이 파는 회사 중 하나죠.", "duration": 4.18, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0011.wav", "text": "여기서 소프트웨어 엔지니어로 일하고 있습니다.", "duration": 4.4, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0012.wav", "text": "오늘 말씀드리는 건 크게 네 가지인데요.", "duration": 2.08, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0013.wav", "text": "하나는 식탁보 프로젝트 소개, 그 다음에 지금 뭘 요즘 새로 하고 있는지 그리고 식탁보 프로젝트가 기본적으로는 보안 관련 유틸리티이긴 하지만 다양한 변화를 추구하고 있는데 그 와중에도 계속 지키고자 하는 게 뭔지 그리고 앞으로의 로드맵에 대해서 말씀드릴까 합니다.", "duration": 17.93, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0014.wav", "text": "식탁보 프로젝트가 뭐냐 이거를 잘 모르시는 분들도 계실 것 같아서 간단하게 소개를 좀 드리려고 합니다.", "duration": 8.9, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0015.wav", "text": "그런 경험들 다들 있으실 거예요.", "duration": 2.44, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0016.wav", "text": "인터넷 뱅킹 같은 거 하려고 하다 보면은 공동인증서 받는 거는 기본이고 보안 플러그인이라던가 이런 것들 때문에 신나게 설치했는데 컴퓨터가 망가진다거나 느려진다던가 하는 여러가지", "duration": 14.58, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0017_0.wav", "text": "불편한 점들이 많이 있으셨을 텐데 이걸 극복을 하기 위해서 원래는 이제 여러분들 나름대로 버추얼 박스 라던가 뭐 vm웨어 라던가 뭐 하이퍼브이 라던가 이런거로 별도 가상 pc 를 만들어서 뱅킹 전용 pc 같은거 만들어 보신 경우 다들 있으실텐데 그럼에도 불구하고 사실은 추가로", "duration": 19.95, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0017_1.wav", "text": "관리해야 되는 컴퓨터가 늘어나는 것에 불과하기 때문에", "duration": 2.88, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0019.wav", "text": "근데 이제 윈도우 10 1주년 업데이트 이후로 그리고 지금 윈도우 10은 단종됐죠?", "duration": 5.84, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0020.wav", "text": "윈도우 11 기준으로는 윈도우 샌드박스라고 해서 한 번 쓰고 버리는 가상 컴퓨터가 기본 내장이 되어 있습니다.", "duration": 6.8, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0021.wav", "text": "이걸 활용해서 인터넷 뱅킹 환경을 간편하게 만들어 준다는 게 이 프로젝트의 골자고요.", "duration": 5.54, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0022.wav", "text": "라이선스는 AGPL VC 라이선스를 사용합니다.", "duration": 5.48, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0023.wav", "text": "그래서 어떤 기능이 되냐?", "duration": 1.46, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0024.wav", "text": "보통 우리가 인터넷 뱅킹 접속할 때 어떻게 하죠?", "duration": 2.54, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0025.wav", "text": "사실 뭐 뭐 설치해야 되는지 알 수가 없으니까 일단 들어가 봅니다.", "duration": 3.68, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0026.wav", "text": "들어가면 그 다음에 이제 인터넷 뱅킹에서 이제 뭐 설치해주세요 뭐 해주세요 하는 거를 플로그인부터 설치를 하고 막 이렇게 안내를 하는데 그 과정에서 뭐 브라우저를 열고 닫는 일들도 빈번하게 일어나고 하죠.", "duration": 13.91, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0027.wav", "text": "불편하기도 하고.", "duration": 1.44, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0028.wav", "text": "그게 아니라 사실 어차피 뭐 설치해야 될지는 자주 바뀌지도 않을 정도로 대체로 정해져 있거든요.", "duration": 6.09, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0029.wav", "text": "그렇기 때문에 설치 후에 브라우저를 열고 닫는 그런 불편함 없이 처음부터 미리 정해진 대로 소프트웨어들을 일괄적으로 설치를 해주고", "duration": 9.15, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0030.wav", "text": "빠르게 웹사이트에 서비스에 접속할 수 있게 도와준다는 게 특성입니다.", "duration": 5.18, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0031.wav", "text": "그리고 이제 호스트 컴퓨터의 로컬 드라이브나 USB 메모리 상에도 사실은 공동 인증서가 어디에 저장될지 대충 정해져 있습니다.", "duration": 7.9, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0032.wav", "text": "이것을 샌드박스 안으로 그대로 위치에 맞춰서 복사해서 넣어주는 그런 기능도 제공을 하고요.", "duration": 6.14, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0033.wav", "text": "그 외에도 이제 몇몇 기관들 같은 경우는 공동 인증서나 보안 플러그인 정도를 넘어서서", "duration": 6.24, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0034.wav", "text": "진짜로 실물 프린터가 있어야 인쇄를 할 수 있다던가 이런 식의 강력한 요구사항들을 많이 얘기를 하는데 문서 위변조 방지라는 관점에서는 필요할 수는 있겠지만 엔드 유저 입장에서는 불편한 게 사실이거든요.", "duration": 14.41, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0035.wav", "text": "그래서 이런 부분들을 해소를 하기 위해서 모두의 프린터라고 하는 실물 프린터인 것처럼 흉내내는 가상 프린터 소프트웨어가 있습니다.", "duration": 8.71, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0036.wav", "text": "이것도 굉장히 인기 있는 프로그램인데 오픈소스는 아니지만", "duration": 3.76, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0037.wav", "text": "모드웨어 프린터 개발자분과 제가 콜라보를 해서 식탁보 안에서 모드웨어 프린터를 설치할 수 있게끔 지원해주는 것도 포함을 하고 있습니다.", "duration": 9.63, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0038.wav", "text": "그리고 기술적으로 뭘 요구하냐 일단은 지금은 거의 쓰시는 분들은 없겠지만 꼭 인텔맥을 사용하시는 경우에는 부트캠프가 필요하고요.", "duration": 11.21, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0039.wav", "text": "아니면 중적 가상화를 켠 패러레일즈나 VM웨어 퓨전 VM이 필요합니다.", "duration": 5.4, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0040.wav", "text": "안타깝게도 애플 실리콘 맥에서는 식탁보호에서 중저가 상하를 쓰기가 어렵기 때문에 지원되지는 않고요.", "duration": 7.64, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0041.wav", "text": "클라우드 PC를 사용하는 경우도 마찬가지입니다.", "duration": 2.56, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0042.wav", "text": "그리고 요즘 윈도우 랩탑들 보면은 이제 퀄컴 탑재 프로세서, 인텔 탑재 프로세서 이렇게 있는데 둘 다 지원이 되고요.", "duration": 8.45, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0043.wav", "text": "그 다음에 OS는 윈도우 10이나 11 프로 혹은 그 이상 에디션이 필요하고 식탁보 개발하면서 진짜 많이 듣는 리퀘스트이긴 한데 해결이 어려운 게 바로 홈 에디션 지원입니다.", "duration": 13.43, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0044.wav", "text": "이 부분은 아쉽게도 공식적으로 샌드박스 지원이 되지 않기 때문에", "duration": 4.76, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0045.wav", "text": "이 부분은 알려진 한계점이긴 합니다만 어떻게든 해결하기 위해서 노력을 하고 있습니다.", "duration": 5.95, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0046.wav", "text": "그러면 식탁보는 요즘 새 버전을 제가 릴리즈 하지 않은지 좀 한참 됐는데 어떤 새로운 시도를 하고 있는지 좀 이야기를 드릴까 해요.", "duration": 12.19, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0047.wav", "text": "2021년 7월 14일날 처음 릴리즈를 해서 지금 한 4년 좀 넘었는데", "duration": 5.64, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0048.wav", "text": "많은 분들께서 입소문을 내주시고 또 프로젝트에 관심을 많이 보여주신 덕분에 스타가 1029개, 이거 작성할 당시에 1029개가 됐더라고요.", "duration": 10.75, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0049.wav", "text": "그리고 누적 다운로드는 8만 4천 번 정도 됐습니다.", "duration": 3.52, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0050.wav", "text": "그리고 한 1년간 쉬었지만 어쨌든 당시에 디스콰이엇의 주간 프로덕트로 선정이 되기도 했었습니다.", "duration": 7.32, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0051.wav", "text": "그리고 커뮤니티에서는 공동인증서 기반의 인터넷 뱅킹을", "duration": 3.86, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0052.wav", "text": "이제 이용할 때 꼭 사용해야 되는 필수 유틸리티로 자리매김 했다는 여론은 많이 확인할 수 있어서 감사했습니다 그래서", "duration": 9.83, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0053.wav", "text": "이러한 프로젝트를 통해서 저는 생활 속에서 기술적인 어려움을 겪고 계신 많은 분들께 도움이 되고 싶었고 개인적으로는 일생에서 저를 대표하고 설명하는 작품으로서 이 식탁볼을 생각을 하게 됐습니다.", "duration": 16.33, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0054.wav", "text": "그래서 이걸 바탕으로 저는 저 나름대로의 마일스톤을 세우고 싶다는 아주 지극히 개인적인", "duration": 6.52, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0055.wav", "text": "그런 니즈가 있었는데 이런 많은 분들의 격려와 관심 덕분에 여기까지 올 수 있게 돼서 다시 한번 감사드리고 있습니다.", "duration": 8.05, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0056.wav", "text": "그럼 이제 이걸 어떻게 마일스톤을 세울 것인지에 대해서 요즘의 계획을 얘기를 드려보려고 합니다.", "duration": 6.83, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0057.wav", "text": "오픈소스 프로젝트의 상표권이라고 하실 수 있는데 저는 이 프로젝트를 계속해서 일단 시작을 했으니 발전시켜 나가고 싶다는 그런 깊은 생각을 갖고 있습니다.", "duration": 11.67, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0058.wav", "text": "그런데 이제 이 프로젝트는 단순히 저만의 프로젝트가 아니고 이 프로젝트에 기여해 주신 많은 분들과 유저들이 함께 나누어야 될 공동의 자산이라고 생각을 합니다.", "duration": 11.23, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0059.wav", "text": "그래서 이 프로젝트가", "duration": 1.78, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0060.wav", "text": "쉽게 복제당하거나 혹은 하이즈킹 당하지 않게끔 지켜야 될 최소한의 방비책이 필요하다고 생각을 했기에 식탁보 상표권을 등록을 하게 됐습니다.", "duration": 10.59, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0061.wav", "text": "추후 이 프로젝트를 관리하여 재단을 만들게 되거나 함께할 재단을 찾게 된다면 당연히 상표권을 이전할 생각이 있습니다.", "duration": 7.59, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0062.wav", "text": "그리고 이제 본격적으로 윈도우 서버 기반의 샌드박스 구현을 지난 1년간은 여기에 제가 집중을 많이 했습니다.", "duration": 8.97, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0063.wav", "text": "기술적으로 말씀드리면 윈도우 서버 같은 경우는 옛날이랑 다르게 윈도우 데스크탑이랑은 판이하게 다릅니다.", "duration": 7.92, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0064.wav", "text": "구성이나 모든 면에 있어서.", "duration": 1.54, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0065.wav", "text": "그런데 이것을 클라우드 상에서 샌드박스를 만들 수 있게끔 하겠다는 취지에서", "duration": 5.8, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0066.wav", "text": "윈도우 서버를 데스크탑 OS처럼 메이크오버 하기 위한 다양한 수단들이 필요했는데, 그러한 것들을 오픈소스로 여럿 만들어서 지금 나중에 발표 자료로 공유 드리겠지만 여기 나와 있는 게 다 개별 프로젝트들이거든요.", "duration": 13.95, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0067.wav", "text": "제가 1년 동안 작업했었던 프로젝트들인데 여기 있는 거를 이용해서 최종적으로 상용 프로젝트를 만들려던 게 원래 계획이었습니다.", "duration": 10.95, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0070.wav", "text": "그래서 이제 이렇게 클라우드 상에 샌드박스를 띄운 상태에서 샌드박스 배정을 받으면 과카롤리라고 하는 아파치 오픈소스가 있는데 그걸 써서 이렇게 그 RDP를 RDP 클라우드 없이 웹브라우저만으로 접속을 한 겁니다.", "duration": 15.19, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0071.wav", "text": "많이 보시던 화면이죠.", "duration": 1.36, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0072.wav", "text": "인터넷 뱅킹 로그인하고", "duration": 1.68, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0073.wav", "text": "그리고 이제 이렇게 아까 QR 코드 보여드린 걸로 아이패드에 들어가서도 똑같은 사용자 경험을 웹브라우저로 제공을 해드리겠다 라고 하는 프로토타입을 여기까지 만들었는데 결정적인 문제가 하나 있었습니다.", "duration": 14.44, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0074.wav", "text": "뒤에도 말씀드리겠지만 윈도우 서버, 정확하게는 윈도우 데스크탑은 서버 버전이든 RDP를 썼든 안 썼든 중계가 발생할 경우에 RDS 라이선스 그리고 스플라 라이선스가 요구가 됩니다.", "duration": 14.14, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0075.wav", "text": "그러니까 이 제품을 클라우드 상으로 호스팅할 수 있는 자격이 당신이나 당신 업체에게 있는가 이런 거를 따지고 묻는 굉장히 복잡하고 까다로운 계약인데 이걸 통과하기가 사실 쉽지가 않았습니다.", "duration": 13.07, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0076.wav", "text": "그렇기 때문에 기술적으로는 굉장히 많은 업적을 이루긴 했으나 아쉽게도 사업화를 하지 못한 상태로 지금은 홀딩 상태고요.", "duration": 9.59, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0077.wav", "text": "내부적으로는 아까 보여드렸던 그 RDP 중계 화면을 아파치 과카몰리 를 이용을 해서 이 안에", "duration": 6.5, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0078.wav", "text": "구아 CD라고 하는 대문이 있습니다.", "duration": 2.44, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0079.wav", "text": "리눅스 전용 대문인데 이걸 WSL1에서 실행하도록 해서 계속 상시 실행이 될 수 있도록 해주고 그 다음에 내부적으로는 ASP.NET Core의 캐스트랠 서버를 이용해서 웹서버를 띄우고 웹소키 파일을 닷넷 버전으로 제가 리비전한 게 있습니다.", "duration": 17.53, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0080.wav", "text": "그걸로 RDP 연결을 중계를 한 거고 내부 인프라는 마이크로소프트 Azure를 썼고", "duration": 5.04, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0081.wav", "text": "그 외에도 문서화 되지 않은 되게 복잡하고 감춰진 내용 중에 윈도우즈 서버를 데스크톱화하기 위한 그룹팔리시 분석 프레임워크랑 이런 것들 그리고 시스프랩이라고 해서 컴퓨터 처음 노트북 같은 거 사자마자 리드 열면 나오는 화면들 있죠.", "duration": 18.47, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0082.wav", "text": "그게 시스프랩인데 그 시스프랩을 서버에도 똑같이 적용을 해야 됩니다.", "duration": 4.06, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0083.wav", "text": "이걸 어떻게 효과적으로 적용할 수 있을지에 대한 고민까지 진행을 했었죠.", "duration": 4.3, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0084.wav", "text": "그래서 기술적인 리서치 단계에서 진행을 하다가 라이선스 문제에 걸려서 사실은 더 이상 진행할 수 없었던 좀 아쉬운 프로젝트입니다.", "duration": 8.49, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0085.wav", "text": "그렇지만 이렇게 만들었던 경험과 노하우를 귀중한 자산으로 남겨두려고 하고 프로젝트를 나중에라도 상업적으로 재개할 수 있는 여건이 된다면 분명히 다시 활용할 겁니다.", "duration": 11.91, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0086.wav", "text": "그리고 마찬가지로 Linux LXD에서도 VNC나 RDP가 지원이 되기 때문에 더 나아가서는 Linux 버전도 인터넷 뱅킹 플러그인들이 있기 때문에 이 버전의 LXD 버전의 RND도 계속해서 지금 진행을 하고 있습니다.", "duration": 17.17, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0087.wav", "text": "어쩌면 이게 상용화가 된다면 여기가 더 매력적일 수도 있겠네요.", "duration": 3.82, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0088.wav", "text": "그리고 이제 식탁보 런처를 설치 없이 한번 만들어 볼 수 있지 않을까 그리고 이와 맞물려서 대 AI 시대가 열렸는데 식탁보는 사실 크게 두 파트로 구분이 됩니다.", "duration": 11.89, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0089.wav", "text": "하나는 윈도우 샌드박스를 실행시켜주는 런처 파트가 있고요.", "duration": 4.04, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0090.wav", "text": "또 하나가 샌드박스 안에서 아까 잠깐 지나가듯이 보여드렸지만 보안 플러그인이나 공동인증서 배포를 자동화해주는 인스톨러가 있었죠.", "duration": 8.98, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0092.wav", "text": "샌드박스 런처 부분만 간소화할 수 있어도 경험이 개선되지 않을까라는 생각으로 시작을 하게 된 게 식탁보 라이트라는 프로젝트였습니다.", "duration": 8.24, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0094.wav", "text": "식탁보 라이트를 한참 개발을 하다가 LLM이나 AI나 이런 것들이 많이 나오게 되면서 식탁보 AI라는 브랜드로 새롭게 전향을 해서 현재 개발을 하고 있습니다.", "duration": 12.3, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0095.wav", "text": "기술적으로는 생소하실 수 있는데", "duration": 2.64, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0096.wav", "text": "웹 어셈블리로 C샵 코드를 컴파일해주는 블레이저 웹 어셈블리라고 하는 기술 스택이 있습니다.", "duration": 7.07, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0097.wav", "text": "이걸로 만들었고 기터 페이지 이용해서 스태틱 페이지로 호스팅을 했기 때문에 이거는 별도의 서버를 전혀 사용하지 않는다.", "duration": 8.82, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0098.wav", "text": "그리고 AI 기술 같은 경우는 마이크로소프트 익스텐션 AI라고 하는 패키지를 써서 오픈 AI 관련 그 계열 API는 전부 다 일괄 지원할 수 있는 그런 프레임워크를 사용하고 있고", "duration": 12.33, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0099.wav", "text": "저는 사실 가난합니다.", "duration": 1.64, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0100.wav", "text": "돈이 없기 때문에 AI를 돈 내고 사용하는 걸 호스팅을 받을 생각은 하기가 어려워요.", "duration": 5.64, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0101.wav", "text": "그래서 사용자에게 오픈 라우터를 통해서 로그인을 하게 하고 웹앱에서나 어디서나 키는 저장하지 않고 오픈 라우터의 PKC 인증을 가지고서 로그인을 하도록 하는 그런 체계를 구현을 했습니다.", "duration": 16.23, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0102.wav", "text": "이 와중에 사용하는 건 내부적으로 GPT OSS 20B 프리 모델을 사용하고 있고요.", "duration": 5.82, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0103_0.wav", "text": "이것도 동영상 준비했습니다 이렇게 오플라우터로 처음에 로그인을 하게 되고요 그 다음에 일반적인 질문들을 입력을 하실 수 있겠죠 예를 들어서 연말정산은 어디서 업무를 볼", "duration": 20.15, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0103_1.wav", "text": "수 있나요 같은 질문을 했다고 칠게요 그러면 이렇게 내용이 나오고 보통은 여기서 웹사이트를 들어가려고 클릭을 하게 되면은", "duration": 8.58, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0104.wav", "text": "그냥 웹 브라우저가 열리는 건데 여기서는 이렇게 샌드박스 WSB 파일을 자동 생성해주는 로직이 내장이 돼 있어서 그거로 타고 들어가는 거고 기존처럼 이렇게 내가 특정 사이트를 들어가고 싶다고 했을 때도 똑같이 들어갈 수가 있습니다.", "duration": 15.47, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0105.wav", "text": "그리고 이 안에서 로그인을 할 때에는 미리 플러그인들이 전부 설치가 되어 있기 때문에", "duration": 9.88, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0106.wav", "text": "이렇게 플러그인 설치 없이 바로 화면에 접근하는 것까지 이루어지게 됩니다.", "duration": 6.67, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0107.wav", "text": "그리고 이렇게 식탁보 자체에 대해서도 라이트 버전, AI 버전을 만든 거랑은 별개로 식탁보 본판에 대해서는 식탁보 3.0이라고 하는 캐치프레이즈로", "duration": 13.31, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0108.wav", "text": "아발로니아라고 하는 크로스 플랫폼 프레임워크 이것도 오픈소스거든요.", "duration": 4.1, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0109.wav", "text": "그래서 이걸 써서 윈도우즈 뿐만이 아니라 일단은 런처 부분까지도 맥OS까지 지원할 수 있도록 확장하면서 일관된 UX를 제공하기 위한 통합 데스크톱 런처를 현재 준비를 하고 있습니다.", "duration": 18.21, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0110.wav", "text": "이렇게 시작이 되고요.", "duration": 1.94, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0111.wav", "text": "그래서 이 Avalonia라고 하는 건 뭐냐면 닷넷 하신 분들은 아마 WPF라는 걸 들어보신 적이 있으실 거예요.", "duration": 7.48, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0112_0.wav", "text": "이 WPF를 구글 스키아 기반으로 해서 WPF 문법이라든가 제멀 렌더링 엔진을 그대로 스키아 기반으로 재구현을 한 오픈소스 프로젝트인데 이뿐만이 아니라 지금 닷넷 같은 경우는 예나 지금이나 사실 좀 아쉬운 부분이 닷넷 런타임 자체를 통으로 배포를", "duration": 20.05, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0112_1.wav", "text": "하거나 미리 설치해줘야 되기 때문에", "duration": 2.3, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0113.wav", "text": "사실 전반적인 애플리케이션 사이즈가 크게 불어난다는 문제점이 있습니다.", "duration": 4.88, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0114.wav", "text": "그런데 이런 부분들을 AOT, 미리 컴파일해서 필요한 코드만 남겨놓고 다 잘라내는 처리를 하는 그런 기법이 있는데 이 기법을 보통은 지어의 애플리케이션에 적용하기가 어렵습니다.", "duration": 13.03, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0115.wav", "text": "그런데 이제 아발로니아 기반으로 맥OS와 리눅스까지 지원을 하면서도 최소 사이즈로 바이너리를 만들 수가 있기 때문에 이 방면으로 URL을 재설계하는", "duration": 10.0, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0116.wav", "text": "작업을 진행하고 있고 여기 나와 있는 리포젝터리 주소가 땅 주소입니다.", "duration": 4.72, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0117.wav", "text": "그리고 이제 이 프로젝트를 저 혼자서만 만든 건 아니고요.", "duration": 3.46, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0118.wav", "text": "저희 닷넷데브 운영진으로 합류하셨던 송영재님의 컨트리뷰션으로 방금 보여드렸던 그런 화려한 UI가 애니메이션이 함께 적용이 될 수 있었습니다.", "duration": 9.32, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0119.wav", "text": "그래서 이 자리를 빌어서 다시 한번 감사의 말씀을 전하고 싶습니다.", "duration": 3.72, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0120.wav", "text": "그리고 이제 어쩌면 제가 제일 이번에 공유하고 싶었던 내용인데", "duration": 5.44, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0121.wav", "text": "식탁보호에 맥버전 없냐라고 그렇게 많이들 얘기를 해주셨어요.", "duration": 4.29, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0122.wav", "text": "근데 아시겠지만 인텔맥의 경우에는 이게 별로 해당사항이 없었는데 정말 흥미롭게도 애플이 애플 실리콘으로 전환을 하고 난 다음에 Virtualization Framework라고 하는 걸 OS에 내장을 했습니다.", "duration": 13.84, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0124.wav", "text": "리눅스나 맥OS를 가상 컴퓨터 인스턴스를 Swift API를 가지고서 만들고 화면이나 이런 것들을 가상 터미널 콘솔 이런 걸 화면을 코코아 윈도우로 띄워가지고 붙이는 이런 API들을 제공을 합니다.", "duration": 19.52, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0125.wav", "text": "이뿐만이 아니라 맥OS가 본인들 CDN 서버에 접근할 수 있는 권한까지 쥐어주면서 맥OS 이미지를", "duration": 7.66, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0126.wav", "text": "현재 내가 사용하고 있는 동일 버전으로 다운로드를 IPSW로 받을 수 있게끔 해주는 그런 그 피처를 내장하고 있습니다.", "duration": 7.5, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0127.wav", "text": "이제 이런 걸 이용을 해서 일회용 샌드박스를 정확히 맥 OS 버전으로 만들 수 있을 것이다 라는 가설을 세웠고 최근에 나온 코드 어시스턴트의 도움을 저는 그래서 적극적으로 받았습니다.", "duration": 12.01, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0128.wav", "text": "그래서 저는 사실 스위프트를 할 줄 모릅니다.", "duration": 3.04, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0129.wav", "text": "근데 이걸 만들고 싶거든요.", "duration": 2.04, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0131.wav", "text": "Swift를 가지고 Virtualization Framework를 다루는 코드를 만든 다음에 이렇게 만들어진 Swift를 C 언어용 pure name mangling이 되지 않은 아무 언어에서나 갖다 쓸 수 있는 형태로 만든 DLL을 만드는, 정확히는 DLL이죠.", "duration": 16.82, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0132.wav", "text": "이걸 만들어서 최종적으로는 아까 보여드렸던 식탁보, Avalonia 기반으로 UI를 연결한 데에다가 연동하려는 그런 거를 지금 진행을 하고 있습니다.", "duration": 12.02, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0133.wav", "text": "이렇게 돌아가는 거고요.", "duration": 1.48, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0134.wav", "text": "일단은 지금은 맥 OS의 현재 내가 쓰고 있는 OS랑 동일 버전의 이미지를 받아야 샌드박스를 구축할 수 있을 테니까 다운로드 해주는 다운로더를 먼저 만들어 봤는데 AI의 도움을 받아서 굉장히 잘 만들 수 있었다라는 점을", "duration": 15.87, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0135_0.wav", "text": "공유 드리고 싶었습니다 그래서 이제 이러한 모든 내용들을 조합을 해서 이제 나중에는 이제 맥 OS에서도 윈도우 샌드박스와 동일한 기능 집합을 제공을 하고 그리고 WSB라고 하는 파일이 있는데 이 파일이 크게 복잡하지 않습니다 스펙이 간단하기 때문에 이 WSB 파일을", "duration": 20.24, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0135_1.wav", "text": "맥에서도 그대로 열어서 재생할 수 있다면 일관성도 확보가 되고 아주 좋을 것이다 라고 생각을 하고 있어서", "duration": 6.68, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0136.wav", "text": "이런 부분들까지 현재 프로젝트를 진행하고 있고 일부 코드를 지금 식탁보호 프로젝트에 일부러 공개를 해놓은 상태입니다.", "duration": 10.68, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0137.wav", "text": "그 외에도 이제 식탁보에도 MCP 서버를 만들 수 있지 않을까 라는 생각을 가지고서 프로토타이핑이나 디자인 설계 실험을 계속 진행을 하고 있습니다.", "duration": 9.8, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0138.wav", "text": "그리고 리눅스 버전에 맞추어서 윈도우즈 11 홈 사용자들이나 리눅스 사용자들을 위한 샌드박스 버전도", "duration": 8.32, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0139.wav", "text": "기술적인 가능성을 확인해가면서 현재 준비를 하고 있습니다.", "duration": 5.74, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0140.wav", "text": "바뀌지 않은 것에 대해서 이야기를 해보려고 하는데요.", "duration": 4.96, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0141.wav", "text": "공교롭게도 최근에 굉장히 많은 보안 침해 사고들이 연달아 터지고 있습니다.", "duration": 5.42, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0142.wav", "text": "이 모든 것들이 결국은 뭘까요?", "duration": 3.14, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0143.wav", "text": "어디서 기인한 걸까요?", "duration": 2.38, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0144.wav", "text": "결국 제가 보기에는 공격 표면을 너무 열어제쳤다는 데에 문제가 있다고 생각합니다.", "duration": 5.48, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0145.wav", "text": "그래서 공격 표면을 어떻게 하면 최소화를 하고 필요 없을 땐 분명히 닿는 액션을 잘 할 수 있도록 할 거냐.", "duration": 6.8, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0146.wav", "text": "이게 번거로우면 번거로워질수록 보안이랑은 거리가 멀어질 텐데요.", "duration": 3.92, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0147.wav", "text": "그래서 이러한 부분을 잘 해소할 수 있도록 도와주는 것이 바로 샌드박스의 존재 의의라고 생각을 합니다.", "duration": 7.22, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0148.wav", "text": "그래서 식탁보가 시작된 이래로 변화 제한 철학이 있다면 바로 안전한 경유와 보안이 될 거고요.", "duration": 6.26, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0149.wav", "text": "샌드박스는 단순한 기술이 아니라 사용자를 지키는 약속이라고 믿습니다.", "duration": 3.96, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0150.wav", "text": "그리고 수많은 변화 속에서도 안전한 공간 위에서 자유롭게 실행한다는 가치는 흔들리지 않을 거라고 생각하고요.", "duration": 7.24, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0151.wav", "text": "앞으로도 식탁보는 보안과 자유로운 컴퓨팅 환경을 지켜나간과 동시에 사용자에게 최대한의 편의를 제공하는 그런 오픈소스 프로젝트로 자리매김해 나가고 싶습니다.", "duration": 10.62, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0152.wav", "text": "이제 마무리 하려고 하는데요.", "duration": 2.06, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0153.wav", "text": "식탁보는 이제 플랫폼을 아까 또 보여드렸던 것처럼 윈도우나 일부 환경에만 국한시키지 않고 맥OS나 리눅스까지 지원을 확대해 나갈 예정이고 AI나 클라우드 설치 업무 런처 이런 부분들도 계속해서 접목을 할 겁니다.", "duration": 17.18, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0155.wav", "text": "오픈소스 커뮤니티와 계속해서 협력하고 연대하고 싶고요.", "duration": 3.73, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0156.wav", "text": "상표권이나 재단 설립까지 추후에는 시도를 해서 장기적으로 지속가능한 프로젝트를 만들어 나가고자 합니다.", "duration": 8.51, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0157.wav", "text": "네, 그래서 많은 것이 변했지만 사실 철학은 변하지 않았다라고 말씀드릴 수 있겠고 보안과 자유로운 컴퓨팅 환경이 제 식탁부의 중심 가치인 것은 변함이 없습니다.", "duration": 11.27, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0158.wav", "text": "그리고 샌드박스는 단순한 기술이 아니라 사용자를 지키는 약속이고요.", "duration": 4.32, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0159.wav", "text": "그리고 우리가 공격 표면을 최소화하기 위해서 매번 컴퓨터를 포맷을 할 수는 없습니다.", "duration": 5.32, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0161.wav", "text": "그렇기 때문에 샌드박스를 이용해서 똑똑하지만", "duration": 3.44, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0162.wav", "text": "확실하고 효과적으로 공격 표면을 줄이는 그런 방법을 계속해서 발전시켜 나가고 싶습니다.", "duration": 7.22, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0163.wav", "text": "그리고 무엇보다도 이 모든 것들이 함께하는 오픈소스 커뮤니티가 있게 가능한 식탁보의 성장 동력이라고 믿습니다.", "duration": 10.92, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0164.wav", "text": "그래서 앞으로도 식탁보는 안정성과 편의성을 동시에 지켜나가는 그런 프로젝트가 되고자 하고 앞으로도 많이 배우면서 성장해 나가고 싶습니다.", "duration": 10.64, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0165.wav", "text": "네, 제가 준비한 내용은 여기까지고요.", "duration": 2.56, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0166.wav", "text": "개인적으로 궁금한 점 있으시거나 하면 잠깐 질문 받도록 하겠습니다.", "duration": 5.67, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0167.wav", "text": "제가 마이크는 내려놓고 연단 밑에서 그냥 있을게요.", "duration": 3.48, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0168.wav", "text": "편하게 프리토킹 하거나 궁금한 점 있으시면 자유롭게 의견 주시면 감사하겠습니다.", "duration": 6.23, "speaker": "남정현"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/남정현/clips/0169.wav", "text": "발표 들어주셔서 고맙습니다.", "duration": 1.5, "speaker": "남정현"}
