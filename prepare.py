@@ -11,6 +11,22 @@ MAX = 20.0
 device = "cuda"
 
 
+def merge_short(segs, short=3.0, gap=1.0):
+    """짧은 세그먼트(short초 미만)를 간격 gap초 이내의 인접 세그먼트와 합침 (합친 길이 ≤ MAX)"""
+    out = []
+    for s in segs:
+        p = out[-1] if out else None
+        if (p and "start" in s and "start" in p and s["start"] - p["end"] <= gap
+                and s["end"] - p["start"] <= MAX
+                and (p["end"] - p["start"] < short or s["end"] - s["start"] < short)):
+            out[-1] = {"start": p["start"], "end": s["end"],
+                       "text": p["text"].strip() + " " + s["text"].strip(),
+                       "words": p.get("words", []) + s.get("words", [])}
+        else:
+            out.append(s)
+    return out
+
+
 def split_long(seg):
     """MAX초 초과 세그먼트를 단어 경계에서 나눔. 반환: [(start, end, text)]"""
     if seg["end"] - seg["start"] <= MAX or not seg.get("words"):
@@ -49,6 +65,8 @@ for src in sys.argv[1:]:
     result = model.transcribe(audio, batch_size=32, language=LANG)
     print(f"[3/4] {name}: 단어 정렬 ({len(result['segments'])} segments)", flush=True)
     result = whisperx.align(result["segments"], align_model, meta, audio, device)
+    if LANG == "en":  # 영어는 문장이 잘게 쪼개져 1초 미만 조각이 많이 버려짐
+        result["segments"] = merge_short(result["segments"])
 
     print(f"[4/4] {name}: 클립 생성", flush=True)
     wav = AudioSegment.from_wav(wav_path)
