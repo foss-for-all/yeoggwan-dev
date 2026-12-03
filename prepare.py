@@ -5,7 +5,8 @@ from pydub import AudioSegment
 
 OUT = os.path.expanduser("~/yeoggwan-dev/data/f4a-conf-2025-dataset")
 PAD = 0.15
-LANG = "ko"
+LANG = os.environ.get("STT_LANG", "ko")  # 영어 발표: STT_LANG=en
+CPS = {"ko": (1.5, 12), "en": (4, 25)}[LANG]  # 초당 글자 수 허용 범위 (공백 제외)
 MAX = 20.0
 device = "cuda"
 
@@ -61,13 +62,13 @@ for src in sys.argv[1:]:
             if not text or dur < 1.0 or dur > 30:
                 dropped += 1; continue
             cps = len(text.replace(" ", "")) / dur
-            if cps < 1.5 or cps > 12:  # 한국어 대략값, 결과 보고 조정
+            if cps < CPS[0] or cps > CPS[1]:
                 dropped += 1; continue
             st = max(0, int((start - PAD) * 1000))
             en = min(total_ms, int((end + PAD) * 1000))
             path = f"{d}/clips/{i:04d}.wav" if len(parts) == 1 else f"{d}/clips/{i:04d}_{j}.wav"
             wav[st:en].export(path, format="wav")
-            rows.append({"audio": path, "text": text, "duration": round((en - st) / 1000, 2), "speaker": name})
+            rows.append({"audio": path, "text": text, "duration": round((en - st) / 1000, 2), "speaker": name, "language": LANG})
 
     with open(f"{d}/manifest.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
