@@ -6,7 +6,29 @@ from pydub import AudioSegment
 OUT = os.path.expanduser("~/yeoggwan-dev/data/f4a-conf-2025-dataset")
 PAD = 0.15
 LANG = "ko"
+MAX = 20.0
 device = "cuda"
+
+
+def split_long(seg):
+    """MAX초 초과 세그먼트를 단어 경계에서 나눔. 반환: [(start, end, text)]"""
+    if seg["end"] - seg["start"] <= MAX or not seg.get("words"):
+        return [(seg["start"], seg["end"], seg["text"].strip())]
+    chunks, cur, t0 = [], [], None
+    for w in seg["words"]:
+        if "start" not in w:  # 타임스탬프 없는 단어(숫자 등)는 현재/앞 조각에 붙임
+            (cur if cur or not chunks else chunks[-1]).append(w); continue
+        if t0 is not None and w["end"] - t0 > MAX:
+            chunks.append(cur); cur, t0 = [], None
+        if t0 is None: t0 = w["start"]
+        cur.append(w)
+    if cur: chunks.append(cur)
+    out = []
+    for c in chunks:
+        timed = [w for w in c if "start" in w]
+        if timed:
+            out.append((timed[0]["start"], timed[-1]["end"], " ".join(w["word"] for w in c).strip()))
+    return out
 
 model = whisperx.load_model("large-v3", device, compute_type="float16", language=LANG)
 align_model, meta = whisperx.load_align_model(language_code=LANG, device=device)
@@ -31,20 +53,21 @@ for src in sys.argv[1:]:
     wav = AudioSegment.from_wav(wav_path)
     total_ms, rows, dropped = len(wav), [], 0
     for i, s in enumerate(result["segments"]):
-        text = s.get("text", "").strip()
         if "start" not in s or "end" not in s:
             dropped += 1; continue
-        dur = s["end"] - s["start"]
-        if not text or dur < 1.0 or dur > 30:
-            dropped += 1; continue
-        cps = len(text.replace(" ", "")) / dur
-        if cps < 1.5 or cps > 12:  # 한국어 대략값, 결과 보고 조정
-            dropped += 1; continue
-        st = max(0, int((s["start"] - PAD) * 1000))
-        en = min(total_ms, int((s["end"] + PAD) * 1000))
-        path = f"{d}/clips/{i:04d}.wav"
-        wav[st:en].export(path, format="wav")
-        rows.append({"audio": path, "text": text, "duration": round((en - st) / 1000, 2), "speaker": name})
+        parts = split_long(s)
+        for j, (start, end, text) in enumerate(parts):
+            dur = end - start
+            if not text or dur < 1.0 or dur > 30:
+                dropped += 1; continue
+            cps = len(text.replace(" ", "")) / dur
+            if cps < 1.5 or cps > 12:  # 한국어 대략값, 결과 보고 조정
+                dropped += 1; continue
+            st = max(0, int((start - PAD) * 1000))
+            en = min(total_ms, int((end + PAD) * 1000))
+            path = f"{d}/clips/{i:04d}.wav" if len(parts) == 1 else f"{d}/clips/{i:04d}_{j}.wav"
+            wav[st:en].export(path, format="wav")
+            rows.append({"audio": path, "text": text, "duration": round((en - st) / 1000, 2), "speaker": name})
 
     with open(f"{d}/manifest.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
