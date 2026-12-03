@@ -1,0 +1,165 @@
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0000.wav", "text": "발표 자리를 만들어 주셔서 굉장히 감사드리고요.", "duration": 3.18, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0001.wav", "text": "저희가 1층에 부스도 만들게 해주셔서 이 기계가 굉장히 소중해요.", "duration": 4.68, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0002.wav", "text": "그래서 굉장히 감사드립니다.", "duration": 3.16, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0003.wav", "text": "제 소개부터 약간 드리면 저는 지금 데뷔한 개발자로서 활동을 하고 있습니다.", "duration": 7.14, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0004.wav", "text": "데뷔한해서 레이지깃이라는 패키지를 메인테이밍 하고 있고요.", "duration": 4.42, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0005_0.wav", "text": "현실에서 저는 랜드플래시 관련된 연구에서 팀 디드를 하면서 연구를 하고 있습니다 오늘의 발표는 제가 데뷔안에서 기여를 하면서 지금까지 느꼈던 것들 정확히는 데뷔안이 어떤", "duration": 20.01, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0005_1.wav", "text": "건지 그리고 데뷔안 안에서 어떤 식으로 컨트리뷰터를 할 수 있는지", "duration": 4.6, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0006_0.wav", "text": "그리고 개중에서 쉽게 잊혀질 수 있는 컨트리뷰션들이 있었습니다 그 컨트리뷰션들이 어떤 게 있었는지 그리고 어떻게 개선을 하고 있는지를 말씀드리고자 합니다 데비안, 아까 다들", "duration": 19.89, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0006_1.wav", "text": "아신다고 하셨죠?", "duration": 1.6, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0007.wav", "text": "네, 다들 아신다고 하셨습니다 데비안의 이름은", "duration": 4.22, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0008.wav", "text": "최초의 데뷔안을 만드는 이안 모독이랑 데브라 여자친구예요.", "duration": 7.24, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0009.wav", "text": "결혼을 했다고 합니다.", "duration": 2.56, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0010.wav", "text": "그리고 이혼도 했어요.", "duration": 1.52, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0011.wav", "text": "저희는 그래서 여자친구 이름으로 프로젝트에 이르러 온 게 쉽지 않죠.", "duration": 5.96, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0012.wav", "text": "쉽지 않아요.", "duration": 3.48, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0013.wav", "text": "데뷔안 홈페이지입니다.", "duration": 1.3, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0015.wav", "text": "저는 메인 홈페이지가 데뷔안의", "duration": 2.24, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0016.wav", "text": "가장 중요한 관점을 동시에 보여주고 있다고 생각을 합니다.", "duration": 5.78, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0017.wav", "text": "데뷔안은 하나가 커뮤니티고요.", "duration": 2.64, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0018.wav", "text": "하나는 데뷔안이 오퍼레이팅 시스템이다.", "duration": 5.06, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0019.wav", "text": "OS의 관점에서 데뷔안을 설명드리면 데뷔안은 데뷔안 패키지의 집합이다.", "duration": 6.54, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0020.wav", "text": "라고 말씀드릴 수 있겠습니다.", "duration": 1.8, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0021.wav", "text": "현재 7만 개의 패키지들이 데뷔안 안에 있다고 합니다.", "duration": 4.08, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0022_0.wav", "text": "개종에 커널 같은 커널 패키지도 있고 데스크트 환경 패키지도 있고 저희가 설명을 말해서 리눅스 커널 패키지를 깔면 리눅스 배포판이 되는 거고 허드 커널 패키지를 깔면 대변 허드 패키지가 되는", "duration": 19.53, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0022_1.wav", "text": "겁니다 한편으로 데스크트 환경도 Gnome, KDE 아무거나 골라서 깔 수 있어요", "duration": 8.56, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0023_0.wav", "text": "대비하는 패키지들이 집합입니다 한편으로 대비하는 커뮤니티이기도 합니다 지금 이 지도는 전 세계에서 대비한 개발자들이 있는 위치입니다 주로 이제 미국과 유럽 쪽에 가장 많이 몰려 있는 것", "duration": 20.16, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0023_1.wav", "text": "같긴 해요 한편으로 한국과 일본에도 중국에도 다른 곳에도 많습니다", "duration": 7.8, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0024_0.wav", "text": "커뮤니티들이 매년마다 저희가 일반적으로 자유소프트웨어 활동을 하다보면 온라인으로만 활동을 많이 하잖아요 데뷔안에서는 매년마다 오프라인에서 2주정도 모입니다 그 컨퍼런스를 진행합니다", "duration": 19.37, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0024_1.wav", "text": "이외에도 다양한 오프라인 커뮤니티 행사들을 많이 하고 있어요 데뷔안에서요 데뷔안 기여자분들이 모여서", "duration": 8.61, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0025.wav", "text": "대변의 생일을 축하를 한다거나 8월 16일이고요.", "duration": 5.44, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0026.wav", "text": "데브컴프 방금 말씀드린 컨퍼런스를 연다거나 혹은 뜻이 맞는 사람들끼리 모여서 스프린트를 한다거나 해서 패키징 스프린트를 한다거나 그런 이벤트들이 국지적으로 되게 많이 일어나고 있습니다.", "duration": 17.73, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0027.wav", "text": "현재 전 세계에서 가장 데뷔한 활동이 활발하다.", "duration": 4.02, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0028_0.wav", "text": "라고 생각되는 그룹을 제가 세 개를 꼽아봤어요 첫 번째로 데뷔한 일본 데뷔한 JP 프로젝트 두 번째와 세 번째는 비교적 JP 프로젝트는 굉장히 오래된 프로젝트로 알고 있습니다 저는 비교적 최근에 데뷔한 활동을", "duration": 19.81, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0028_1.wav", "text": "시작해가지고 잘은 모르지만요 뒤에 있는 데뷔한 브라질과 데뷔한 인디아 이 두 쪽은 굉장히 활발하게 최근에 활동하고 있습니다", "duration": 10.37, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0029.wav", "text": "그 QR코드 들어가시면 이제 로컬 그룹들 리몽룩과 한국의 로컬 그룹도 확인하실 수 있으십니다.", "duration": 8.57, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0030.wav", "text": "이제 제가 생각하는 데뷔안의 기어를 종류화 시키면 범주화를 시키면 이렇게 4분면이 나온다고 생각을 합니다.", "duration": 14.11, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0031.wav", "text": "데비안은 패키지의 집합이잖아요.", "duration": 3.04, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0032.wav", "text": "그래서 패키지를 만드는 것 그리고 그 패키지를 아카이브에 업로드하는 것 이게 굉장히 중요합니다.", "duration": 7.46, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0033.wav", "text": "그 자체가 데비안이라는 운영체제의 핵심이니까 그래서 업로드할 수 있는 권한이 있는 사람 업로딩과 그 활동하는 사람들이 업로딩 쪽에 그런 활동이 아닌 다른 활동들도 굉장히 많습니다.", "duration": 13.49, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0034.wav", "text": "그쪽을 이제 논 업로딩 쪽으로 이렇게 좌우로 두고", "duration": 4.16, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0035_0.wav", "text": "위에는 온라인 활동들, 밑에는 현장 활동들 이렇게 범주화를 시켜보았습니다 하나하나 살펴보도록 하겠습니다 먼저 업로딩, 즉 패키징 관련 활동이면서 온라인으로 할 수 있는 활동은", "duration": 18.18, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0035_1.wav", "text": "패키지를 직접 만드는 겁니다 데뷔한 개발자가 실제로 하는 일입니다", "duration": 5.36, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0036_0.wav", "text": "커널이라던가 데스크트 환경이라던가 이런 것들을 데뷔안에서 만드는 건 아니잖아요 그 커널 프로젝트 혹은 근원 프로젝트 이런 데서 가져와서 업스트림으로부터 가져와서 이걸 데뷔안 개발자가 패키징을 합니다 패키징을 하고 데뷔안 아카이브에", "duration": 19.29, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0036_1.wav", "text": "업로드하죠 업로드하면 데뷔안 아카이브에서 오토빌더 시스템에 업로드한 걸 갖다줘서 오토빌더가", "duration": 9.43, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0037.wav", "text": "지금 마우스가 보이시죠?", "duration": 1.68, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0038.wav", "text": "오토빌더가 빌드를 해서 데뷔한 바이너리 패키지로 만들어줍니다.", "duration": 4.36, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0039.wav", "text": "이게 이제 전 세계의 미러 서버로 다 배포가 되어서 저희 컴퓨터에서 인스톨할 수 있게 되는 이런 구조입니다.", "duration": 7.89, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0040.wav", "text": "데뷔한 개발자의 역할은 패키징하고 주기적으로 업데이트를 하거나 버그 패치를 하거나 이런 역할을 하는 거죠.", "duration": 7.5, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0041.wav", "text": "해서 아카이브에 업로드한다.", "duration": 2.0, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0042.wav", "text": "이게 업로드의 기여 방법입니다.", "duration": 2.58, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0043_0.wav", "text": "근데 아카이버에 업로드한다 이건 곧 아카이버에 업로드 권한이 있어야 된다는 말이거든요 데뷔안을 처음으로 기여하면 권한이 없잖아요 권한 없는 분들이 위한 사이트가 있습니다 데뷔안에서 mentors.debian.net 이라는 사이트를 운영을 하고 있고요", "duration": 20.14, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0043_1.wav", "text": "저희가 하나 만든 패키지를 여기다 올리면", "duration": 3.98, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0044.wav", "text": "업로드 권한이 있으신 분들이 스폰서를 해줍니다.", "duration": 5.22, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0045.wav", "text": "대신 올려주는 거죠.", "duration": 1.52, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0046.wav", "text": "그리고 리뷰도 코멘트처럼 이렇게 오른쪽에 보이시는 리뷰도 이렇게 달려서 계산할 수 있게도 그런 장을 지금 보여드립니다.", "duration": 10.68, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0047.wav", "text": "한편으로 이렇게 멘토링하는 것과 스폰서링하는 것도 데뷔한 개발자 권한 있는 사람 입장에서는 다 기여 활동이 되는 거죠.", "duration": 9.38, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0048_0.wav", "text": "다음으로 업로딩이면서 패키징이면서 현장에서 할 수 있는 활동들 되게 오래된 사진처럼 보입니다만 이게 2019년도 사진입니다 2019년에 인도에서", "duration": 18.53, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0048_1.wav", "text": "QR코드가 있는데 하여간 인도에서 패키징 워크샵을 이렇게 여는 거고요", "duration": 8.82, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0049.wav", "text": "아마도 여기서 Ubuntu 패키징을 해보시거나 대변 패키징을 해보신 분들이 꽤 있으실 거예요.", "duration": 8.79, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0050.wav", "text": "그런 패키징을 아예 안 해보신 분들도 패키징 워크샵에서 교육받고 아카이브에 올려보는 것까지 만약에 퀄리티가 좋으면 올릴 수 있는 것까지 연계해서 패키징 워크샵을 전 세계에서 이벤트가 열리곤 합니다.", "duration": 17.41, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0051.wav", "text": "다음으로 BSP라는 건데요 이건 버그 스쿼싱 파티라고 특정 기간을 정해가지고 그 기간 동안에 데뷔 안에서 산재 있는 버그들이 있잖아요 그 버그들을 없애자!", "duration": 14.96, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0052.wav", "text": "데뷔 안에서 버그들을 날려버리자!", "duration": 3.3, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0053.wav", "text": "그래서 버그를 잡는 파티 이벤트라고 보시면 되겠습니다 이건 버그를 잡아서 패치를 해가지고 업로딩을 해야 되니까", "duration": 8.9, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0054.wav", "text": "앞서서의 워크샵과 BSP의 경우에는 권한이 있는 업로더의 도움이 굉장히 필요하다고 보실 수 있겠습니다.", "duration": 9.32, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0055.wav", "text": "BSP는 한국에서 아직 열린 적은 한 번도 없지만 내년마다 2025년에 7건, 2024년에 3건, 내년마다 이렇게 많이 열리고 있습니다.", "duration": 9.86, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0056.wav", "text": "이런 식으로 업로딩 쪽의 기업 방법을 저희가 살펴봤고요.", "duration": 5.88, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0057.wav", "text": "다음으로 업로딩이 아니더라도 온라인에서 기여할 수 있고 오프라인에서 기여를 할 수 있어요.", "duration": 11.49, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0058.wav", "text": "한국인만 할 수 있는 기여 방법으로 트랜슬레이터 저희 데뷔안을 쓰시면 느끼실 수도 있지만 한국어 번역이 안 되어 있는 부분들이 생각보다 많을", "duration": 15.07, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0059_0.wav", "text": "거예요 이 번역을 직접 해보실 수 있습니다 여기 보시는 그 대변의 컨트롤 파일 이라고 제가 알고 있는데 그 대변 주로 이제 lpt 에서 저희가 뭐 서치를 한다거나 할 때 앱의 정보들이 있잖아요 그 앱의 정보가", "duration": 19.19, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0059_1.wav", "text": "그 한국어로 했을 때 앱의 정보가 번역이 돼 하여간 여기 QR 코드 e 사이트는 ddtp 라고", "duration": 9.16, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0060.wav", "text": "그 대비하는 컨트롤 파일을 번역할 수 있는 웹사이트를 만들어 놨습니다.", "duration": 3.46, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0061.wav", "text": "이 DDTP에서 직접 번역을 해보실 수 있습니다.", "duration": 3.42, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0062.wav", "text": "이외에도 실제 각 앱들, 애플리케이션들도 번역이 다 필요하죠.", "duration": 8.54, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0063.wav", "text": "이 번역은 각 앱들의 업스트림에서 번역을 해주는 게 가장 좋은 거고 역으로 저희가 그 업스트림에", "duration": 9.16, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0064_0.wav", "text": "번역을 해서 제출을 하면 되죠 그 제출할 수 있도록 이제 쉽게 만들어 놓은 사이트가 있습니다 데뷔한 안의 모든 PO 파일들 즉 번역 관련 파일들을 쫙 모아놨어요 모든 패키지들 그 모아놓은 데가 이제 오른쪽에 보이는 좀", "duration": 18.65, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0064_1.wav", "text": "잘렸는데 제 PPT 원본 보시면 QR코드가 남아있습니다 오른쪽에 보이는 이 두 사이트가", "duration": 8.56, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0065.wav", "text": "데뷔한 모든 패키지들의 PO 파일들의 목록을 나열해놨다고 보시면 됩니다.", "duration": 6.71, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0066_0.wav", "text": "예를 들어 여기 작아서 util-linux라는 패키지 안에 po-main 안에 무슨 po파일이 있다 그 밑에 gnupg 안에 무슨 po파일이 있다 이렇게 위치를 다 찍어 놔서 저희가 특정 패키지에서 번역을 해야겠다 하면 이 웹사이트 오른쪽 QR코드의", "duration": 19.8, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0066_1.wav", "text": "웹사이트에서 그 파일을 찍어가지고 업스트림에 번역을 해서 제출하면 되는 구조입니다", "duration": 6.76, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0067_0.wav", "text": "이렇게 번역에 기여를 하실 수 있습니다 다음으로 테크니컬 라이터로 기여를 하실 수 있습니다 데뷔 안에도 모든 프로젝트들이 다 그렇지만 데뷔 안에도 문서들이 굉장히 많습니다 크게 이제 유저 매뉴얼과 개발자들이 봐야 되는 개발자 매뉴얼", "duration": 19.61, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0067_1.wav", "text": "개발자는 데뷔한 개발자 유저 매뉴얼도", "duration": 3.46, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0068.wav", "text": "쓰는 사람이 필요하고 그리고 대변에 업데이트 될 때마다 업데이트 해줘야 되는 사람들이 필요합니다.", "duration": 6.06, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0069.wav", "text": "이런 메인테이닝 활동을 직접 여러분들께서 도와주실 수 있습니다.", "duration": 6.82, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0070.wav", "text": "그 오른쪽에 유저 매뉴얼의 QR 코드와 그리고 디벨로퍼 매뉴얼도 여러분들께서 대변 패키징을 하실 때 봐야 되는 문서들인데 이것도", "duration": 11.45, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0071.wav", "text": "매번 마다 그 패키지, 저희 도구가 바뀐다던가 그럴 때마다 업데이트가 되어야 되기에 이것도 사람이 많이 필요한 걸로 알고 있습니다.", "duration": 9.99, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0072.wav", "text": "역시 오른쪽 QR 코드에서 기어할 수 있는 위치를 보실 수 있습니다.", "duration": 6.33, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0073.wav", "text": "그리고 거의 모든 프로젝트들이 역시 위키베이지도 가지고 있을 겁니다.", "duration": 5.5, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0074.wav", "text": "위키대리안도 가장 쉽게 접근할 수 있는 기어 방법으로 위키가 있고요.", "duration": 5.08, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0075.wav", "text": "위키를 가입하셔서 에딧하는 위키 에디터로서 기어를 하실 수 있습니다.", "duration": 7.47, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0076.wav", "text": "특히 저희가 특정 패키지... 네, 그렇게 기어를 하실 수 있습니다.", "duration": 6.86, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0077.wav", "text": "그리고 데뷔한 뉴스에도 수정이라던가 번역이라던가 아니면 뉴스 자체에도 기여를 하실 수 있는 위치가 있고요.", "duration": 12.65, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0078.wav", "text": "이 뉴스들은 데뷔한 퍼블리시티 팀이라고 따로 팀이 마련되어 있어요.", "duration": 5.76, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0079.wav", "text": "이 팀 안에서 기여를 하실 수 있어요.", "duration": 2.18, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0080.wav", "text": "그 이외에도 데뷔한 개발자만 할 수 있는 걸로 알고 있는데 데뷔한에 머신들이 굉장히 많습니다.", "duration": 8.38, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0081.wav", "text": "이 머신들을 관리하고 그리고 데뷔한이 AS 코드도 받아놨고 그 네트워크 관련된 작업들도 굉장히 크게 해야 되는 걸로 알고 있어요.", "duration": 14.07, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0082.wav", "text": "그런 머신들 그리고 네트워크들 관장하는 팀이 DSA라는 팀이고요.", "duration": 5.78, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0083_0.wav", "text": "데비안 시스템 어드민 팀이고요 여기서 이제 코드 관련은 아니고 패키징 관련도 아니지만 머신 관리, 네트워크 관리 이런 걸 하고 있죠 이 모든", "duration": 19.49, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0083_1.wav", "text": "활동들이 데비안 컨트리뷰터라고 이 사이트 contributions.debian.org라는 사이트에 모두 다 종합적으로 모이게 됩니다", "duration": 10.62, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0084.wav", "text": "그래서 이 웹사이트는 이제 기여자 목록이자 어떤 사람이 어떤 기여를 했다라는 증적의 장소라고 보시면 되겠습니다.", "duration": 11.62, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0085.wav", "text": "오른쪽에 FTP라고 되어 있는 거 이거는 패키지로 올렸다.", "duration": 4.7, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0086.wav", "text": "아카이버를 올렸다.", "duration": 1.86, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0087.wav", "text": "이런 기여 증적이고요.", "duration": 1.84, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0088.wav", "text": "멘토스는 멘토링을 했다.", "duration": 2.38, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0090.wav", "text": "혹은 내가 패키지로 올렸다.", "duration": 2.36, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0091.wav", "text": "내가 첫 기여자로서 패키지로 올렸다.", "duration": 3.72, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0092.wav", "text": "이런 증적입니다.", "duration": 1.74, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0093.wav", "text": "위키는 저희가 위키에서 기여를 했으면 이게 올라가는 증적이고 DSA는 마지막으로 보여드린 시스템 관리의 기여 증적입니다.", "duration": 10.85, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0094.wav", "text": "즉, 저희가 오픈사이트 업로딩 관련된 것과 오픈사이트 논 업로딩 관련된 것과 패키지를 만들거나 번역하거나 혹은 시스템 관리를 하거나 대비안 안에서 시스템 관리를 하거나 모두 다 컨트리뷰", "duration": 17.47, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0095_0.wav", "text": "뷰터스 사이트에 다 모인다고 보시면 되겠습니다 하지만 이 웹사이트에서 커버를 하지 못한 영역이 좀 있습니다 쉽게 이제 잊혀질 수 있는", "duration": 19.66, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0095_1.wav", "text": "기여가 있다고 저는 생각이 들어서 사실 이번 발표를 하게 되었고요", "duration": 5.76, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0096_0.wav", "text": "논 업로딩, 패키징이 아니면서 현장에서 하는 작업들 있잖아요 저희 포스4올의 자원봉사자 분들께서 하시는 봉사 그런 활동이라던가 아니면 오그나이징 활동이라던가 데뷔한에도 데브컴프가 있어요 데브컴프에서 오그나이징하고 볼론티어링하고", "duration": 20.17, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0096_1.wav", "text": "스피커링하고 발표하고 이런 것들이 특히 오그나이저 쪽에서 좀 쉽게 잊혀질 수 있는", "duration": 9.16, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0097_0.wav", "text": "그런 게 있다라고 생각이 들었습니다 데브컴프는 매년마다 모든... 모든은 아니겠지만 많은 데뷔한 개발자들이 한데 모여서 모이는 컨퍼런스예요 매년마다요 2024년에 저희가", "duration": 19.83, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0097_1.wav", "text": "부경대 부산 부경대에서 유치를 해서 부경대에서 이렇게 사진을 찍었습니다", "duration": 7.12, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0098.wav", "text": "주로 DevComp는 첫 주차에 DevCamp라고 이 기간 동안 데뷔한 개발자들이 1년에 한 번씩 모일 일이 얼마나 많겠습니까?", "duration": 9.12, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0099.wav", "text": "더군다나 많은 데뷔한 개발자들이 이렇게 한 곳에서 모이게 되면 팀 활동들 개발 활동들, 패키징 활동들 그런 활동들을 하는 기간들이 DevCamp고 DevComp는 이제 강연", "duration": 19.73, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0100_0.wav", "text": "혹은 보스, 워크샵 이런 걸 하는 기간이라고 보시면 되겠습니다 2주 동안 이렇게 컨퍼런스 하는 게 흔치 않다고 알고 있어요 특히 자유소프트웨어 관련 활동에서요 원래 2024년에는 이스라엘에서 하기로 결정이", "duration": 20.23, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0100_1.wav", "text": "더 있었습니다 이스라엘에서 이제", "duration": 4.52, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0101.wav", "text": "전쟁이 발발하게 되어서 비딩이 다시, 입찰을 다시 받게 되었고 저희가 부산에서 그 입찰에 붙어서 부산의 부경대에서 하게 되었는데요.", "duration": 16.89, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0102.wav", "text": "그 당시에 데뷔한, 입찰할 때 데뷔한 기여자는 두 명 있었어요.", "duration": 7.46, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0103.wav", "text": "저랑 이방에 저 끝에 계신 분,", "duration": 4.26, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0104.wav", "text": "류창호라는 데뷔한 개발자 분이신데 이렇게 두 명 있었습니다.", "duration": 6.06, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0105.wav", "text": "근데 이후에는 이렇게 팀이 많이 꾸려졌어요.", "duration": 5.34, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0106.wav", "text": "여기에 도움을 저희가 많이 받은 기관들, 커뮤니티들이 있습니다.", "duration": 6.34, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0107.wav", "text": "Ubuntu 한국 커뮤니티와 C++ Korea 그 오픈 인프라 유저 그룹 이쪽에서", "duration": 7.32, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0108.wav", "text": "저희 데뷔한 기여자가 최초의 아니었음에도 불구하고 데뷔한 데브컴프 오그나이저로서 활동을 많이 해주셨습니다.", "duration": 10.21, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0109.wav", "text": "최종적으로는 한국군 기여자분들 데브컴프 기여자분들 오그나이저분들이 22명으로서 저희가 활동을 했습니다.", "duration": 10.33, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0110.wav", "text": "이외의 글로벌팀까지 다 합치면 40명 넘어가게 되고요.", "duration": 4.32, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0111_0.wav", "text": "꽤 큰 규모로 이렇게 데뷔한 오그라이저를 구성해서 데브컴프를 진행했습니다 그리고 지금 와서 이제 생각해보니 이슈가 3, 4가지 있었습니다 첫 이슈는 이 오그라이즈 컨트리뷰션들이 기록이 안", "duration": 19.05, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0111_1.wav", "text": "되었습니다 아까 컨트리뷰터라는 사이트를 제가 소개를 드렸어요 이 사이트가 기본적인 동작 방식이", "duration": 8.34, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0113_0.wav", "text": "살짝 길랩이 있다 길랩에 누가 올렸다 하면 그 올린 기록이 컨트리뷰터 사이트에 푸쉬를 하는 구조라서 저희가 현장에서 이렇게 어그네이저 활동하는 것들은 사이트에 푸쉬를 못하잖아요 그러다 보니까 체계적인 기록 방식이 없었다", "duration": 19.83, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0113_1.wav", "text": "그래서 데브컴프24 때 저 어그네이저분들의 레코드가 기록이 안 되었습니다", "duration": 6.38, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0114.wav", "text": "이걸 이제 좀 해결하고자 하는 방안으로 직접 올리면 되죠.", "duration": 4.24, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0115.wav", "text": "직접 올리면 되고 DevConf 열릴 행사에 한해서는 그걸 좀 센터 중앙 집중적으로 이제 특정 팀이 관리하고자 하던데 이외의 좀 지역적으로 하는 미니 DevConf라고 있어요.", "duration": 15.03, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0116.wav", "text": "미니 DevConf는 이렇게 각자의 데이터 소스를 만들어서", "duration": 5.68, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0117_0.wav", "text": "관리를 하는 움직임이 있더라고요 작년부터 이렇게 등록을 해보고 있더라고요 한편으로 데뷔한 컨퍼런스 데브컴프24 저희가 북영대에서 했던 활동들도 기여자들을 시트로 모아서 중앙집중적으로 관리하는", "duration": 20.13, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0117_1.wav", "text": "팀에 넘어가서 그쪽에서 리뷰를 하고 있습니다 최종적으로는 컨트리뷰터스 사이트에", "duration": 7.12, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0118_0.wav", "text": "실시간은 아니더라도 이제 끝나고 나서 올리게 되는 수작업으로 기어를 기록하게 되는 구조인데요 이게 어떻게 개선이 되어야 될지 이게 참 숙제입니다 두 번째로는 Short-term 팀, Long-term 팀 Short-term", "duration": 20.06, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0118_1.wav", "text": "팀은 단기적으로 1년만 하는 팀 Long-term 팀은 대부 컴퓨터를 매년마다 하니까 매년마다 하는 팀", "duration": 8.59, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0119_0.wav", "text": "이라고 구분을 지어 볼게요 데브컴프의 전통적인 팀 롤이 이렇게 쫙 있어요 쇼턴팀에 가까운 팀이 비자팀이 보입니다 매년마다 위치가 국가가 다르니까 비자의 정책도 다르고 그러다 보니까 팀을 매년마다 다시", "duration": 19.96, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0119_1.wav", "text": "고려해야 되는 거죠 그리고 Facility 레종이라고 이건 이제 베뉴팀인데 매년마다 이제 베뉴도 달라지잖아요", "duration": 8.91, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0121.wav", "text": "베뉴 관련돼서 이 팀도 이제 달라지고요.", "duration": 3.96, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0122.wav", "text": "나머지 팀들은 대체로 매년마다 흡사한 롱텀 팀이라고 보시면 되겠습니다.", "duration": 9.14, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0123.wav", "text": "저희는 이제 데브컴프24 오그라이저들은 저보다 대변 컨트리뷰터라고 보시면 되겠습니다.", "duration": 8.4, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0124.wav", "text": "개종이 인프라 팀이라고 있었습니다.", "duration": 3.34, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0125.wav", "text": "여기 보이시는 이 리스트에 없는 팀이에요.", "duration": 2.9, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0126.wav", "text": "이 팀이 이때까지 데브컴퍼는 다 학교에 구축되어 있는 인프라 가지고 활용을 했는데 저희는 크레오넷과 코렌이라는 두 가지 연구 시험망을 저희가 스폰서로서 확보를 했어요.", "duration": 16.06, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0127.wav", "text": "그러다 보니까 망을 깔아야 되고 네트워크 설비를 직접 해야 되고 와이파이도 직접 구축을 딱 다 해야 되는 상황이 되다 보니 인프라 팀을 따로 꾸렸습니다.", "duration": 11.88, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0128_0.wav", "text": "그 인프라팀 인원들이고요 이렇게 인프라팀이 열심히 노동을 하셨습니다 하지만 데브컴프에 전통적으로 있는 팀이 아니에요 비디오팀이라고 있거든요 비디오팀에서 이미 학교에 깔려 있는데", "duration": 19.57, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0128_1.wav", "text": "인프라를 활용해서 비디오팀 인터넷이라던가 비디오라던가 스트리밍이라던가 다 하는 거죠", "duration": 9.97, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0129_0.wav", "text": "그러다 보니까 인프라팀이 Short-term팀으로 남게 되어서 그 다음해 2025년 그리고 내년의 DevConfer에서 할 수 있는 활동 영역이 좀 줄어들었다는 이슈가 있습니다 세 번째는", "duration": 17.95, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0129_1.wav", "text": "동기의 좀 줄어든 동기저하인데요 18년도, 22년도, 24년도에", "duration": 8.51, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0130_0.wav", "text": "데브컴프 인원들이 이제 준비를 할 동안에는 8명 뭐 이렇게 이 숫자가 다 대변 컨트리뷰터들의 숫자예요 이 숫자가 다 줄어들더라고요 그리고", "duration": 19.06, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0130_1.wav", "text": "19년도와 23년도에는 오히려 확장 엄청 늘어났습니다 그 23명의 디디가 대변 개발자가 28명으로 늘어난다던가", "duration": 9.64, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0131.wav", "text": "왜 이렇게 늘어났냐 하고 보았을 때 미니데브컴프라는 활동이 영향을 많이 미쳤습니다.", "duration": 8.77, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0132.wav", "text": "위에는 브라질에서 미니데브컴프를 매년 이렇게 활동하고 있는 거고 밑에는 인도에서 미니데브컴프를 매년 이렇게 활동하고 있는 겁니다.", "duration": 10.45, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0133_0.wav", "text": "이 미니데브컴프가 곧 데뷔한 기여자분들께 본기를 계속 부여를 해줄 것이다 해서 저희가 부산국립부경대학교에서 2주 뒤에 미니데브컴프 이틀간 열어보고자 합니다", "duration": 18.96, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0133_1.wav", "text": "한편으로 이 데이터 소스도 저희 컨트리뷰터 사이트에 등록을 하려고 하고 있고요", "duration": 6.51, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0134.wav", "text": "이외에 조그만 이슈인데 이것도 좀 크리티컬한 이슈 같기도 하고요.", "duration": 4.44, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0135.wav", "text": "저희가 외부에서 이렇게 스피킹하는 톡들이 있습니다.", "duration": 5.06, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0136.wav", "text": "UST2024, 우브콘코리아2024 이게 데뷔한 관련 활동이 아닌데 데뷔한 톡이에요.", "duration": 7.64, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0137.wav", "text": "그리고 저희가 오늘 FORCE4ALL 부스라던가 FORCE 아이시아의 부스라던가 이런 데서 하는 활동들은 데뷔한", "duration": 10.72, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0138_0.wav", "text": "데비안이 직접 하는 기여 활동으로 기록이 안 되고 있는 거죠 아까 컨트리뷰터스 사이트에서 기록이 안 되고 있는 거죠 이런 것들을 기록하고 기여자분들에게 좀 모티브를 줄 수 있는 방안 이것도 숙제라고 봅니다 여러분들", "duration": 19.65, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0138_1.wav", "text": "이 로고를 오늘 좀 보셨을 겁니다 이 로고는 참고로 데비안 로고 옛날 로고입니다", "duration": 8.99, "speaker": "김종민"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/김종민/clips/0139_0.wav", "text": "최초에는 왼쪽의 로고였고 중심의 로고가 몇 달 임시로 쓰였던 로고 같아요 오른쪽은 현재 쓰이고 있는 로고고요 이상으로 제가 고찰했던 내용을 마무리하고자 합니다", "duration": 20.15, "speaker": "김종민"}
