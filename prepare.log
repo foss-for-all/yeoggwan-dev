@@ -1,0 +1,15 @@
+2026-12-03 12:13:16 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
+Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.6. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint ../stt-venv/lib/python3.10/site-packages/whisperx/assets/pytorch_model.bin`
+[1/4] 김성진: 16kHz mono 변환
+[2/4] 김성진: 전사
+/home/elicer/stt-venv/lib/python3.10/site-packages/pyannote/audio/utils/reproducibility.py:74: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
+It can be re-enabled by calling
+   >>> import torch
+   >>> torch.backends.cuda.matmul.allow_tf32 = True
+   >>> torch.backends.cudnn.allow_tf32 = True
+See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
+
+  warnings.warn(
+[3/4] 김성진: 단어 정렬 (67 segments)
+[4/4] 김성진: 클립 생성
+[done] 김성진: 167 clips, 14 dropped, 26.8 min
