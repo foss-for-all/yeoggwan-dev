@@ -1,7 +1,7 @@
-2026-12-03 13:22:33 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
+2026-12-03 14:29:59 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
 Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.6. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint ../stt-venv/lib/python3.10/site-packages/whisperx/assets/pytorch_model.bin`
-[1/4] Harry_Yoo: 16kHz mono 변환
-[2/4] Harry_Yoo: 전사
+[1/4] Ian_Wagner: 16kHz mono 변환
+[2/4] Ian_Wagner: 전사
 /home/elicer/stt-venv/lib/python3.10/site-packages/pyannote/audio/utils/reproducibility.py:74: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
 It can be re-enabled by calling
    >>> import torch
@@ -10,16 +10,26 @@ It can be re-enabled by calling
 See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
 
   warnings.warn(
-[3/4] Harry_Yoo: 단어 정렬 (69 segments)
-[4/4] Harry_Yoo: 클립 생성
-[done] Harry_Yoo: 149 clips, 9 dropped, 26.4 min
-[1/4] Justin_Yoo: 16kHz mono 변환
-[2/4] Justin_Yoo: 전사
-[3/4] Justin_Yoo: 단어 정렬 (63 segments)
-[4/4] Justin_Yoo: 클립 생성
-[done] Justin_Yoo: 281 clips, 83 dropped, 25.6 min
-[1/4] 김인제: 16kHz mono 변환
-[2/4] 김인제: 전사
-[3/4] 김인제: 단어 정렬 (52 segments)
-[4/4] 김인제: 클립 생성
-[done] 김인제: 165 clips, 16 dropped, 18.3 min
+[3/4] Ian_Wagner: 단어 정렬 (79 segments)
+[4/4] Ian_Wagner: 클립 생성
+[done] Ian_Wagner: 231 clips, 10 dropped, 26.9 min
+[1/4] Joey: 16kHz mono 변환
+[2/4] Joey: 전사
+[3/4] Joey: 단어 정렬 (35 segments)
+[4/4] Joey: 클립 생성
+[done] Joey: 79 clips, 4 dropped, 11.4 min
+[1/4] Mac_Taylor: 16kHz mono 변환
+[2/4] Mac_Taylor: 전사
+[3/4] Mac_Taylor: 단어 정렬 (65 segments)
+[4/4] Mac_Taylor: 클립 생성
+[done] Mac_Taylor: 179 clips, 3 dropped, 23.0 min
+[1/4] Masafumi_Ohta: 16kHz mono 변환
+[2/4] Masafumi_Ohta: 전사
+[3/4] Masafumi_Ohta: 단어 정렬 (68 segments)
+[4/4] Masafumi_Ohta: 클립 생성
+[done] Masafumi_Ohta: 162 clips, 6 dropped, 23.3 min
+[1/4] Matthias_Geisler: 16kHz mono 변환
+[2/4] Matthias_Geisler: 전사
+[3/4] Matthias_Geisler: 단어 정렬 (83 segments)
+[4/4] Matthias_Geisler: 클립 생성
+[done] Matthias_Geisler: 232 clips, 11 dropped, 28.1 min
