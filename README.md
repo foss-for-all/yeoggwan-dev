@@ -10,7 +10,7 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | `data/f4a-conf-2025-dataset/<발표자>/` | 자동 분할·전사 결과 (15명, 클립 2,616개, 약 6.2시간) |
 | `prepare.py` | 데이터셋 생성 스크립트 |
 | `docs/transcription_guidelines.md` | 전사 규칙 |
-| `glossary.csv` | 용어집 (87항목) |
+| `glossary.csv` | 용어집 (107항목) |
 | `audit.py` | 이상 클립 자동 점검 및 교정 우선순위 리포트 |
 | `rules.py` | 전사 규칙 정규화 및 `glossary.csv` 치환 모듈 |
 | `review_csv.py` | 교정용 CSV 변환 (`manifest.jsonl` ↔ CSV) |
@@ -82,6 +82,7 @@ python3 audit.py --speakers 남정현 Ian_Wagner --top 20
 # manifest.jsonl -> 교정용 UTF-8-SIG CSV (규칙 정규화, glossary 치환, audit 플래그 병합)
 python3 review_csv.py export -o review.csv --audit-json audit.json
 python3 review_csv.py export --out-dir review_csvs --speakers 남정현 Ian_Wagner --relative-audio
+python3 review_csv.py export -o flagged.csv --audit-json audit.json --flagged-only  # audit/규칙 위반 클립만 우선 추출
 
 # 교정된 CSV -> manifest.jsonl (exclude 행 제외, corrected_text 우선 반영)
 python3 review_csv.py import review.csv --out-dir reviewed_dataset --normalize
@@ -136,7 +137,7 @@ python3 -m unittest discover -s tests -v
 - [x] 음성 자동 분할과 자동 전사 (15명)
 - [x] 이상 클립 자동 리포트 (`audit.py`: 단어 반복, 환각 의심 클립 표시, 교정 우선순위용)
 - [x] 교정용 CSV 변환 스크립트 (`rules.py`, `review_csv.py`: manifest ↔ CSV, `glossary.csv` 기반 자동 치환)
-- [x] `glossary.csv` 보강: 자동 전사에서 확인된 오인식 추가 (87항목, 174개 변형)
+- [x] `glossary.csv` 보강: 자동 전사에서 확인된 오인식 추가 (107항목, 204개 변형)
 - [ ] 사람이 텍스트 교정 (전사 규칙 기준, 알아듣기 어려운 클립은 제외)
 - [x] 발표자 기준 train/val 분리 (`export_sensevoice.py`, 기본 val: `남정현`, `Ian_Wagner`)
 - [x] SenseVoice JSONL 변환 (`export_sensevoice.py`: `<|ko|>`/`<|en|>`, `<|withitn|>`)

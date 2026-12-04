@@ -519,6 +519,117 @@ class TestEndToEndPipeline(unittest.TestCase):
                     [reviewed_dir], tmp / "bad2", val_speakers=["남정현"], check_audio=True
                 )
 
+    def test_export_flagged_only(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            ds = tmp / "dataset"
+            sp_dir = ds / "tester"
+            sp_dir.mkdir(parents=True)
+            manifest_rows = [
+                # Clean clip: no flags at all.
+                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0001.wav", "text": "정상 문장입니다.", "duration": 2.0, "speaker": "tester"},
+                # Plain auto_changed + glossary_applied only: must be excluded by --flagged-only.
+                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0002.wav", "text": "데뷔한 10 GB 테스트!", "duration": 3.0, "speaker": "tester"},
+                # Audit-flagged clip that also has glossary replacement: must be kept with all flags.
+                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0003.wav", "text": "포스폴 반복 반복 반복 테스트", "duration": 3.0, "speaker": "tester"},
+                # Remaining violation (empty_text after normalization) without audit flag: must be kept.
+                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0004.wav", "text": "   ", "duration": 2.0, "speaker": "tester"},
+            ]
+            (sp_dir / "manifest.jsonl").write_text(
+                "\n".join(json.dumps(r, ensure_ascii=False) for r in manifest_rows) + "\n",
+                encoding="utf-8",
+            )
+            audit_json = tmp / "synth_audit.json"
+            audit_json.write_text(
+                json.dumps(
+                    {
+                        "clips": [
+                            {
+                                "speaker": "tester",
+                                "clip_id": "0003",
+                                "audio": manifest_rows[2]["audio"],
+                                "flags": ["repeat_ngram"],
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            out_csv = tmp / "synth_flagged.csv"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = review_csv.main(
+                    [
+                        "export",
+                        "--dataset-dir",
+                        str(ds),
+                        "--audit-json",
+                        str(audit_json),
+                        "-o",
+                        str(out_csv),
+                        "--flagged-only",
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            self.assertTrue(out_csv.read_bytes().startswith(b"\xef\xbb\xbf"))
+            with out_csv.open("r", encoding="utf-8-sig", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual([r["clip_id"] for r in rows], ["0003", "0004"])
+            self.assertEqual(
+                set(rows[0]["flags"].split(";")),
+                {"repeat_ngram", "auto_changed", "glossary_applied"},
+            )
+            self.assertEqual(rows[0]["auto_text"], "FOSS for All 반복 테스트")
+            self.assertIn("empty_text", rows[1]["flags"].split(";"))
+
+            # Without --audit-json, only remaining-violation rows are exported.
+            out_no_audit = tmp / "synth_no_audit.csv"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = review_csv.main(
+                    ["export", "--dataset-dir", str(ds), "-o", str(out_no_audit), "--flagged-only"]
+                )
+            self.assertEqual(rc, 0)
+            with out_no_audit.open("r", encoding="utf-8-sig", newline="") as fh:
+                no_audit_rows = list(csv.DictReader(fh))
+            self.assertEqual([r["clip_id"] for r in no_audit_rows], ["0004"])
+
+            # Verify --flagged-only on the real 15-speaker manifests matches audit.json 1:1.
+            real_audit = tmp / "real_audit.json"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(
+                    audit.main(["--dataset-dir", str(DATASET_DIR), "--json", str(real_audit), "--top", "0"]),
+                    0,
+                )
+            real_flagged_csv = tmp / "real_flagged.csv"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(
+                    review_csv.main(
+                        [
+                            "export",
+                            "--dataset-dir",
+                            str(DATASET_DIR),
+                            "--audit-json",
+                            str(real_audit),
+                            "-o",
+                            str(real_flagged_csv),
+                            "--flagged-only",
+                        ]
+                    ),
+                    0,
+                )
+            audit_clips = json.loads(real_audit.read_text(encoding="utf-8"))["clips"]
+            with real_flagged_csv.open("r", encoding="utf-8-sig", newline="") as fh:
+                flagged_rows = list(csv.DictReader(fh))
+            self.assertEqual(len(flagged_rows), len(audit_clips))
+            for r in flagged_rows:
+                rflags = set(r["flags"].split(";")) - {"auto_changed", "glossary_applied"}
+                self.assertTrue(rflags, f"Unexpected plain-auto row in --flagged-only output: {r['clip_id']}")
+
 
 class TestEvalSenseVoice(unittest.TestCase):
     def test_metrics_and_aggregation(self) -> None:

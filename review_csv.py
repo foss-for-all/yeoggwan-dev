@@ -4,6 +4,7 @@
 Usage:
   python3 review_csv.py export -o review.csv
   python3 review_csv.py export --out-dir review_csvs --audit-json audit.json
+  python3 review_csv.py export -o flagged.csv --audit-json audit.json --flagged-only
   python3 review_csv.py import review.csv --out-dir reviewed_dataset --normalize
   python3 review_csv.py import review_csvs/*.csv -o reviewed_manifest.jsonl
 """
@@ -165,6 +166,7 @@ def export_csv(
     audit_json: Path | None = None,
     audio_root: str | None = None,
     relative_audio: bool = False,
+    flagged_only: bool = False,
 ) -> dict[str, Any]:
     """Export manifest.jsonl clips to combined and/or per-speaker UTF-8-SIG CSVs."""
     if output is None and out_dir is None:
@@ -210,13 +212,18 @@ def export_csv(
                 rule_only = rules.apply_rules(raw_text, lang=lang, replacements=None)
                 auto_text = rules.apply_rules(raw_text, lang=lang, replacements=replacements)
 
-                row_flags: list[str] = []
                 matched_audit = (
                     audit_by_key.get((speaker, clip_id))
                     or audit_by_audio.get(raw_audio)
                     or audit_by_audio.get(rules.remap_audio_path(raw_audio, None))
                     or []
                 )
+                post_violations = rules.find_violations(auto_text, replacements=replacements, lang=lang)
+
+                if flagged_only and not (matched_audit or post_violations):
+                    continue
+
+                row_flags: list[str] = []
                 if matched_audit:
                     audit_flagged += 1
                     row_flags.extend(matched_audit)
@@ -228,7 +235,6 @@ def export_csv(
                     glossary_applied += 1
                     row_flags.append("glossary_applied")
 
-                post_violations = rules.find_violations(auto_text, replacements=replacements, lang=lang)
                 if post_violations:
                     remaining_violations += 1
                     row_flags.extend(post_violations)
@@ -465,6 +471,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Output directory for per-speaker <speaker>.csv files.",
     )
+    p_exp.add_argument(
+        "--flagged-only",
+        action="store_true",
+        help="Export only rows with audit flags or remaining guideline violations.",
+    )
     _add_common_options(p_exp)
 
     p_imp = sub.add_parser("import", help="Import reviewed CSV(s) into manifest.jsonl file(s).")
@@ -502,6 +513,7 @@ def main(argv: list[str] | None = None) -> int:
                 audit_json=args.audit_json,
                 audio_root=args.audio_root,
                 relative_audio=args.relative_audio,
+                flagged_only=args.flagged_only,
             )
             print(
                 f"Exported {stats['clips']} clips ({stats['speakers']} speakers): "
