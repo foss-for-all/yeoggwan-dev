@@ -1,0 +1,15 @@
+services:
+  review:
+    build:
+      context: .
+      dockerfile: review_app/Dockerfile
+    image: yeoggwan-review
+    # Write manifest.jsonl as the host user so edited files keep their owner.
+    # Linux: set REVIEW_UID/REVIEW_GID (or put them in .env) if yours are not 1000.
+    user: "${REVIEW_UID:-1000}:${REVIEW_GID:-1000}"
+    ports:
+      - "127.0.0.1:${REVIEW_PORT:-8000}:8000"
+    volumes:
+      - ./data/f4a-conf-2025-dataset:/data
+      - ./glossary.csv:/app/glossary.csv:ro
+    restart: unless-stopped

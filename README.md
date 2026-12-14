@@ -14,6 +14,7 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | `audit.py` | 이상 클립 자동 점검 및 교정 우선순위 리포트 |
 | `rules.py` | 전사 규칙 정규화 및 `glossary.csv` 치환 모듈 |
 | `review_csv.py` | 교정용 CSV 변환 (`manifest.jsonl` ↔ CSV) |
+| `review_app/`, `docker-compose.yml` | 웹 교정 도구 (음성 듣고 `manifest.jsonl` 바로 수정) |
 | `export_sensevoice.py` | 발표자 기준 train/val 분리 및 SenseVoice JSONL 변환 |
 | `eval_sensevoice.py` | SenseVoice CER/WER 평가 및 기준선 비교 |
 | `finetune.sh` | FunASR `train_ds.py` 기반 SenseVoice-Small 파인튜닝 |
@@ -89,6 +90,24 @@ python3 review_csv.py import review.csv --out-dir reviewed_dataset --normalize
 python3 review_csv.py import review_csvs/*.csv -o reviewed_manifest.jsonl --normalize
 ```
 
+### 2-1. 웹 교정 도구 (`review_app/`)
+
+클립을 들으면서 전사문을 고치면 해당 발표자의 `manifest.jsonl`에 바로 저장된다. Docker만 있으면 된다.
+
+```bash
+docker compose up -d --build    # http://localhost:8000
+docker compose down             # 종료
+REVIEW_PORT=9000 docker compose up -d   # 포트 변경
+```
+
+- 발표자 선택, 보기 필터(전체, 미검토, 검토 완료, 제외, 규칙 위반), 재생 속도 0.75~2배 (pitch 유지)
+- `glossary.csv`와 `rules.py` 기준 자동 수정 제안을 보여 주고, 버튼을 누르면 적용된다.
+- 단축키: `Ctrl+Enter` 저장 후 다음 클립 (자동 재생), `Alt+P` 재생/정지, `Alt+R` 처음부터, `Alt+X` 제외, `Alt+↑/↓` 이동, `Alt+,`/`Alt+.` 속도
+- 저장하면 그 줄만 바뀐다. `text`에 교정문, `auto_text`에 1차 전사(처음 저장할 때 보존), `reviewed: true`가 들어가고, 제외한 클립에는 `exclude: true`가 들어간다. `export_sensevoice.py`는 `exclude` 클립을 건너뛴다.
+- 데이터는 git으로 추적되므로 `git diff data/`로 교정 내역을 확인할 수 있다.
+- 컨테이너는 UID/GID 1000으로 파일을 쓴다. Linux에서 계정 UID가 다르면 `REVIEW_UID=$(id -u) REVIEW_GID=$(id -g) docker compose up -d`로 실행한다.
+- Docker 없이 실행: `python3 review_app/server.py --port 8000`
+
 ### 3. SenseVoice 데이터셋 변환 (`export_sensevoice.py`)
 
 발표자 단위로 train/val을 엄격히 분리하고 FunASR SenseVoice JSONL(`train.jsonl`, `val.jsonl`) 및 Kaldi 형식(`*_wav.scp`, `*_text.txt`)을 생성한다.
@@ -138,6 +157,7 @@ python3 -m unittest discover -s tests -v
 - [x] 이상 클립 자동 리포트 (`audit.py`: 단어 반복, 환각 의심 클립 표시, 교정 우선순위용)
 - [x] 교정용 CSV 변환 스크립트 (`rules.py`, `review_csv.py`: manifest ↔ CSV, `glossary.csv` 기반 자동 치환)
 - [x] `glossary.csv` 보강: 자동 전사에서 확인된 오인식 추가 (107항목, 204개 변형)
+- [x] 웹 교정 도구 (`review_app/`, `docker compose up`)
 - [ ] 사람이 텍스트 교정 (전사 규칙 기준, 알아듣기 어려운 클립은 제외)
 - [x] 발표자 기준 train/val 분리 (`export_sensevoice.py`, 기본 val: `남정현`, `Ian_Wagner`)
 - [x] SenseVoice JSONL 변환 (`export_sensevoice.py`: `<|ko|>`/`<|en|>`, `<|withitn|>`)

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전사 교정</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="row">
+      <label>발표자
+        <select id="speaker"></select>
+      </label>
+      <label>보기
+        <select id="filter">
+          <option value="all">전체</option>
+          <option value="todo">미검토</option>
+          <option value="done">검토 완료</option>
+          <option value="excluded">제외</option>
+          <option value="issues">규칙 위반</option>
+        </select>
+      </label>
+      <div class="speeds" id="speeds" role="group" aria-label="재생 속도"></div>
+      <label class="check"><input type="checkbox" id="autoplay" checked> 저장 후 다음 클립 자동 재생</label>
+    </div>
+    <div class="row meta">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <span id="stats"></span>
+      <span class="keys">
+        <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 저장 후 다음 ·
+        <kbd>Alt</kbd>+<kbd>P</kbd> 재생/정지 ·
+        <kbd>Alt</kbd>+<kbd>R</kbd> 처음부터 ·
+        <kbd>Alt</kbd>+<kbd>X</kbd> 제외 ·
+        <kbd>Alt</kbd>+<kbd>↑↓</kbd> 이동 ·
+        <kbd>Alt</kbd>+<kbd>,</kbd><kbd>.</kbd> 속도
+      </span>
+    </div>
+  </header>
+  <main id="list"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <template id="card-tpl">
+    <article class="card" tabindex="-1">
+      <div class="head">
+        <span class="id"></span>
+        <span class="dur"></span>
+        <span class="badge"></span>
+        <span class="dirty" hidden>수정 중</span>
+      </div>
+      <audio controls preload="none"></audio>
+      <textarea rows="2" spellcheck="false"></textarea>
+      <div class="suggest" hidden>
+        <span class="label">규칙 제안</span>
+        <span class="stext"></span>
+        <button type="button" class="apply">적용</button>
+        <div class="issues"></div>
+      </div>
+      <div class="orig" hidden><span class="label">1차 전사</span> <span class="otext"></span></div>
+      <div class="actions">
+        <button type="button" class="save primary">저장</button>
+        <button type="button" class="exclude">제외</button>
+        <button type="button" class="revert">1차 전사로 되돌리기</button>
+      </div>
+    </article>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>
