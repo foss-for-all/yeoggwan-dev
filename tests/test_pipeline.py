@@ -211,7 +211,7 @@ class TestRules(unittest.TestCase):
         cls.repls = rules.load_replacements(GLOSSARY_CSV)
 
     def test_normalization_and_boundaries(self) -> None:
-        nfd = unicodedata.normalize("NFD", "데뷔한 커널 팀에서 10 GB 사용!")
+        nfd = unicodedata.normalize("NFD", "데비안 커널 팀에서 10 GB 사용!")
         self.assertEqual(rules.apply_rules(nfd, lang="ko", replacements=self.repls), "Debian 커널 팀에서 10GB 사용.")
 
         # Leading-dot domains/dotfiles must preserve preceding space.
@@ -231,7 +231,7 @@ class TestRules(unittest.TestCase):
 
         # Longest-first glossary matching & Hangul left-boundary protection.
         self.assertEqual(
-            rules.apply_rules("미니데브컴프에서 K8s를 쓰고 트러스트한다.", lang="ko", replacements=self.repls),
+            rules.apply_rules("미니데브콘프에서 K8s를 쓰고 트러스트한다.", lang="ko", replacements=self.repls),
             "MiniDebConf에서 Kubernetes를 쓰고 트러스트한다.",
         )
         self.assertEqual(
@@ -529,9 +529,9 @@ class TestEndToEndPipeline(unittest.TestCase):
                 # Clean clip: no flags at all.
                 {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0001.wav", "text": "정상 문장입니다.", "duration": 2.0, "speaker": "tester"},
                 # Plain auto_changed + glossary_applied only: must be excluded by --flagged-only.
-                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0002.wav", "text": "데뷔한 10 GB 테스트!", "duration": 3.0, "speaker": "tester"},
+                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0002.wav", "text": "데비안 10 GB 테스트!", "duration": 3.0, "speaker": "tester"},
                 # Audit-flagged clip that also has glossary replacement: must be kept with all flags.
-                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0003.wav", "text": "포스폴 반복 반복 반복 테스트", "duration": 3.0, "speaker": "tester"},
+                {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0003.wav", "text": "포스포올 반복 반복 반복 테스트", "duration": 3.0, "speaker": "tester"},
                 # Remaining violation (empty_text after normalization) without audit flag: must be kept.
                 {"audio": "/home/elicer/yeoggwan-dev/data/tester/clips/0004.wav", "text": "   ", "duration": 2.0, "speaker": "tester"},
             ]
