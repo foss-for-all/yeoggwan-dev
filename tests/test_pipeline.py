@@ -261,12 +261,14 @@ class TestRules(unittest.TestCase):
                 if not line.strip():
                     continue
                 row = json.loads(line)
+                count += 1
+                if row.get("exclude"):
+                    continue
                 lang = row.get("language") or "ko"
                 once = rules.apply_rules(row["text"], lang=lang, replacements=self.repls)
                 twice = rules.apply_rules(once, lang=lang, replacements=self.repls)
                 self.assertEqual(twice, once)
                 self.assertEqual(rules.find_violations(once, replacements=self.repls, lang=lang), [])
-                count += 1
         self.assertEqual(count, 2616)
 
 
@@ -380,11 +382,15 @@ class TestEndToEndPipeline(unittest.TestCase):
                     matched += 1
             self.assertEqual(matched, len(audit_flags))
 
+            # Clips already excluded in the web review app come through as exclude=1.
+            pre_excluded = sum(1 for r in rows if r["exclude"])
+            free = [i for i, r in enumerate(rows) if not r["exclude"]]
+
             # Simulate team review: exclude 5 rows with all truthy forms, manually edit 2 rows.
-            for idx, marker in enumerate(("1", "y", "YES", "True", "x")):
+            for idx, marker in zip(free, ("1", "y", "YES", "True", "x")):
                 rows[idx]["exclude"] = marker
-            rows[10]["corrected_text"] = "Kubernetes와 PyTorch 10 GB 테스트!"
-            rows[11]["corrected_text"] = "FOSS for All 발표입니다."
+            rows[free[10]]["corrected_text"] = "Kubernetes와 PyTorch 10 GB 테스트!"
+            rows[free[11]]["corrected_text"] = "FOSS for All 발표입니다."
 
             edited_csv = tmp / "edited.csv"
             with edited_csv.open("w", encoding="utf-8-sig", newline="") as fh:
@@ -408,11 +414,15 @@ class TestEndToEndPipeline(unittest.TestCase):
                     ]
                 )
             self.assertEqual(rc, 0)
-            self.assertIn("kept=2611, excluded=5, empty_dropped=0, edited=2, warnings=0", buf.getvalue())
+            kept = 2616 - 5 - pre_excluded
+            self.assertIn(
+                f"kept={kept}, excluded={5 + pre_excluded}, empty_dropped=0, edited=2, warnings=0", buf.getvalue()
+            )
             merged_rows = [json.loads(line) for line in merged_manifest.read_text(encoding="utf-8").splitlines()]
-            self.assertEqual(len(merged_rows), 2611)
-            self.assertEqual(merged_rows[5]["text"], "Kubernetes와 PyTorch 10GB 테스트.")
-            self.assertEqual(merged_rows[6]["text"], "FOSS for All 발표입니다.")
+            self.assertEqual(len(merged_rows), kept)
+            merged_texts = {r["text"] for r in merged_rows}
+            self.assertIn("Kubernetes와 PyTorch 10GB 테스트.", merged_texts)
+            self.assertIn("FOSS for All 발표입니다.", merged_texts)
 
             # Export to SenseVoice from both per-speaker dir and merged manifest with NFD val speaker.
             sv_dir = tmp / "sensevoice_dir"
@@ -434,7 +444,7 @@ class TestEndToEndPipeline(unittest.TestCase):
                     ]
                 )
             self.assertEqual(rc, 0)
-            self.assertIn("total: 2611 clips", buf.getvalue())
+            self.assertIn(f"total: {kept} clips", buf.getvalue())
             buf = io.StringIO()
             with redirect_stdout(buf):
                 rc = export_sensevoice.main(
@@ -495,7 +505,7 @@ class TestEndToEndPipeline(unittest.TestCase):
                     self.assertEqual(tl, f"{entry['key']} {entry['target']}")
                     split_speakers[split].add(entry["key"].split("__", 1)[0])
 
-            self.assertEqual(total_exported, 2611)
+            self.assertEqual(total_exported, kept)
             self.assertTrue(split_speakers["train"].isdisjoint(split_speakers["val"]))
             self.assertEqual(split_speakers["val"], {"남정현", "Ian_Wagner"})
             self.assertEqual(len(split_speakers["train"]), 13)

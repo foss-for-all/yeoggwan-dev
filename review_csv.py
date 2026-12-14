@@ -41,6 +41,15 @@ REQUIRED_IMPORT_COLUMNS = frozenset(
 EXCLUDE_TRUTHY = frozenset({"1", "y", "yes", "true", "x"})
 
 
+def _manifest_excluded(item: dict[str, Any]) -> bool:
+    """True when a manifest row was marked excluded (e.g. by review_app)."""
+    for field in ("exclude", "excluded"):
+        val = item.get(field)
+        if val is True or (isinstance(val, str) and val.strip().lower() in EXCLUDE_TRUTHY):
+            return True
+    return False
+
+
 def parse_speakers(raw: list[str] | None) -> list[str]:
     if not raw:
         return []
@@ -208,6 +217,7 @@ def export_csv(
 
                 clip_id = Path(raw_audio).stem
                 audio = _format_audio(raw_audio, audio_root, relative_audio)
+                excluded = _manifest_excluded(item)
 
                 rule_only = rules.apply_rules(raw_text, lang=lang, replacements=None)
                 auto_text = rules.apply_rules(raw_text, lang=lang, replacements=replacements)
@@ -218,7 +228,10 @@ def export_csv(
                     or audit_by_audio.get(rules.remap_audio_path(raw_audio, None))
                     or []
                 )
-                post_violations = rules.find_violations(auto_text, replacements=replacements, lang=lang)
+                # Clips excluded in the web review app are dropped at export time; nothing to fix.
+                post_violations = (
+                    [] if excluded else rules.find_violations(auto_text, replacements=replacements, lang=lang)
+                )
 
                 if flagged_only and not (matched_audit or post_violations):
                     continue
@@ -249,7 +262,7 @@ def export_csv(
                     "raw_text": raw_text,
                     "auto_text": auto_text,
                     "corrected_text": "",
-                    "exclude": "",
+                    "exclude": "1" if excluded else "",
                     "note": "",
                 }
                 all_rows.append(csv_row)

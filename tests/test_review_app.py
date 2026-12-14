@@ -10,6 +10,7 @@ import unittest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "review_app"))
+sys.path.insert(0, str(REPO_ROOT))
 
 import server  # noqa: E402
 
@@ -60,6 +61,23 @@ class DatasetUpdateTest(unittest.TestCase):
                 self.ds.audio_path("화자", bad)
         with self.assertRaises(KeyError):
             self.ds.audio_path("..", "0001")
+
+
+class ReviewCsvInteropTest(unittest.TestCase):
+    setUp = DatasetUpdateTest.setUp
+    tearDown = DatasetUpdateTest.tearDown
+
+    def test_export_keeps_web_exclusion(self):
+        import csv
+        import review_csv
+
+        self.ds.update("화자", "0000", {"text": "", "exclude": True, "reviewed": True})
+        out = Path(self.tmp.name) / "review.csv"
+        stats = review_csv.export_csv(dataset_dir=Path(self.tmp.name), output=out)
+        rows = {r["clip_id"]: r for r in csv.DictReader(out.open(encoding="utf-8-sig"))}
+        self.assertEqual(rows["0000"]["exclude"], "1")
+        self.assertEqual(rows["0001"]["exclude"], "")
+        self.assertEqual(stats["remaining_violations"], 0)
 
 
 class ReferenceDataTest(unittest.TestCase):
