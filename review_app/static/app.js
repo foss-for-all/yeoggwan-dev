@@ -406,10 +406,10 @@ async function loadGlossary() {
 function renderGlossary() {
   const q = $("#gloss-q").value.trim().toLowerCase();
   const rows = (state.glossary || []).filter((g) => !q
-    || [g.preferred, g.note, ...g.variants].some((v) => v.toLowerCase().includes(q)));
+    || [g.preferred, g.note, ...g.variants, ...(g.exceptions || [])].some((v) => v.toLowerCase().includes(q)));
   $("#gloss-body").replaceChildren(...rows.map((g) => {
     const tr = document.createElement("tr");
-    for (const text of [g.preferred, g.variants.join(", "), g.note]) {
+    for (const text of [g.preferred, g.variants.join(", "), (g.exceptions || []).join(", "), g.note]) {
       tr.append(Object.assign(document.createElement("td"), { textContent: text }));
     }
     return tr;

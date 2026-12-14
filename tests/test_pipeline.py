@@ -99,7 +99,7 @@ class TestRepoConventions(unittest.TestCase):
         with GLOSSARY_CSV.open("r", encoding="utf-8-sig", newline="") as fh:
             rows = list(csv.reader(fh))
         self.assertGreater(len(rows), 4)
-        self.assertEqual(rows[0], ["선호표기", "비선호표기", "비고"])
+        self.assertEqual(rows[0], ["선호표기", "비선호표기", "비고", "예외"])
         self.assertEqual(rows[1][0], "Kubernetes")
         self.assertEqual(rows[2][0], "LLM")
         self.assertEqual(rows[3][0], "PyTorch")
@@ -107,7 +107,7 @@ class TestRepoConventions(unittest.TestCase):
         seen_pref: set[str] = set()
         seen_var: set[str] = set()
         for idx, row in enumerate(rows[1:], 2):
-            self.assertEqual(len(row), 3, f"glossary.csv:{idx} must have 3 columns")
+            self.assertEqual(len(row), 4, f"glossary.csv:{idx} must have 4 columns")
             pref = rules.normalize_nfc(row[0].strip())
             self.assertTrue(pref, f"glossary.csv:{idx} empty preferred term")
             self.assertNotIn(pref, seen_pref, f"Duplicate preferred term: {pref}")
@@ -118,6 +118,12 @@ class TestRepoConventions(unittest.TestCase):
                 self.assertNotEqual(var, pref, f"Self-replacement: {var}")
                 self.assertNotIn(var, seen_var, f"Duplicate variant: {var}")
                 seen_var.add(var)
+            for word in [rules.normalize_nfc(w.strip()) for w in row[3].split(",") if w.strip()]:
+                self.assertTrue(
+                    any(word.startswith(v) for v in variants),
+                    f"glossary.csv:{idx} exception {word} must start with one of its variants",
+                )
+                self.assertNotIn(word, variants, f"glossary.csv:{idx} exception {word} is also a variant")
 
         repls = rules.load_replacements(GLOSSARY_CSV)
         for pref in seen_pref:
@@ -228,6 +234,13 @@ class TestRules(unittest.TestCase):
         en_out = rules.apply_rules(en, lang="en", replacements=self.repls)
         self.assertEqual(en_out, "don't break RISC-V, llama.cpp, or Apache-2.0 v1 Right?")
         self.assertEqual(rules.find_violations(en_out, replacements=self.repls, lang="en"), [])
+
+        # 예외 column: 메타 -> Meta, but 메타데이터 and 메타버스 stay and are not violations.
+        meta = "메타에서 만든 메타데이터와 메타버스"
+        self.assertEqual(
+            rules.apply_rules(meta, lang="ko", replacements=self.repls), "Meta에서 만든 메타데이터와 메타버스"
+        )
+        self.assertEqual(rules.find_violations("메타데이터와 메타버스", replacements=self.repls, lang="ko"), [])
 
         # Longest-first glossary matching & Hangul left-boundary protection.
         self.assertEqual(

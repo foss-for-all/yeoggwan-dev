@@ -88,8 +88,9 @@ def suggestion(text: str, lang: str) -> tuple[str | None, list[str]]:
 def glossary() -> list[dict]:
     if rules is None:
         return []
+    exceptions = rules.load_exceptions(glossary_path())
     return [
-        {"preferred": pref, "variants": bads, "note": note}
+        {"preferred": pref, "variants": bads, "note": note, "exceptions": exceptions.get(pref, [])}
         for pref, bads, note in rules.load_glossary(glossary_path())
     ]
 

@@ -6,7 +6,8 @@ Implements docs/transcription_guidelines.md v1:
     contractions (don't) and technical hyphens/dots (RISC-V, llama.cpp, Apache-2.0)
   - Convert exclamation marks to periods
   - Remove standalone fillers (ko: 음/어, en: uh/um/uhm/erm/hmm) and short immediate stutters
-  - Apply glossary.csv replacements longest-first with safe boundaries
+  - Apply glossary.csv replacements longest-first with safe boundaries, leaving
+    the words in the 예외 column untouched (메타데이터 stays when 메타 -> Meta)
   - Attach units to Arabic numerals (10 GB -> 10GB, 3 개 -> 3개, 2026 년 -> 2026년)
   - Clean punctuation spacing
 """
@@ -93,13 +94,35 @@ def load_glossary(csv_path: Path | str | None = DEFAULT_GLOSSARY_PATH) -> list[t
     return entries
 
 
+def load_exceptions(csv_path: Path | str | None = DEFAULT_GLOSSARY_PATH) -> dict[str, list[str]]:
+    """Load the 예외 column as {preferred: [words that must not be replaced]}."""
+    if csv_path is None or not Path(csv_path).exists():
+        return {}
+    out: dict[str, list[str]] = {}
+    with Path(csv_path).open("r", encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            pref = normalize_nfc((row.get("선호표기") or row.get("preferred") or "").strip())
+            raw = row.get("예외") or row.get("exceptions") or ""
+            words = [normalize_nfc(w.strip()) for w in raw.split(",") if w.strip()]
+            if pref and words:
+                out[pref] = words
+    return out
+
+
 def load_replacements(csv_path: Path | str | None = DEFAULT_GLOSSARY_PATH) -> dict[str, str]:
-    """Build {deprecated: preferred} sorted longest-first from glossary.csv."""
+    """Build {deprecated: preferred} sorted longest-first from glossary.csv.
+
+    Exception words map to themselves. Because matching is longest-first, a
+    longer exception such as 메타데이터 wins over the variant 메타 and is kept as is.
+    """
     pairs: dict[str, str] = {}
     for pref, bads, _ in load_glossary(csv_path):
         for bad in bads:
             if bad and bad != pref and bad not in pairs:
                 pairs[bad] = pref
+    for words in load_exceptions(csv_path).values():
+        for word in words:
+            pairs.setdefault(word, word)
     return dict(sorted(pairs.items(), key=lambda kv: (-len(kv[0]), kv[0])))
 
 
@@ -131,12 +154,8 @@ def _compile_replacements(
 ) -> tuple[re.Pattern[str], dict[str, str]] | None:
     if not replacements:
         return None
-    normalized = tuple(
-        (normalize_nfc(k), normalize_nfc(v))
-        for k, v in replacements.items()
-        if k and k != v
-    )
-    if not normalized:
+    normalized = tuple((normalize_nfc(k), normalize_nfc(v)) for k, v in replacements.items() if k)
+    if all(k == v for k, v in normalized):
         return None
     return _compile_replacements_cached(normalized)
 
@@ -239,6 +258,8 @@ def find_violations(
         for match in pattern.finditer(nfc_text):
             bad = match.group(0)
             pref = lookup[bad]
+            if bad == pref:  # exception word, protected from replacement
+                continue
             pair = (bad, pref)
             if pair not in seen_glossary:
                 seen_glossary.add(pair)
