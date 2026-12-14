@@ -8,6 +8,12 @@
 </head>
 <body>
   <header class="toolbar">
+    <nav class="row tabs" role="tablist">
+      <button type="button" role="tab" data-tab="review">교정</button>
+      <button type="button" role="tab" data-tab="guide">전사 규칙</button>
+      <button type="button" role="tab" data-tab="glossary">용어집</button>
+    </nav>
+    <div class="tab-review">
     <div class="row">
       <label>발표자
         <select id="speaker"></select>
@@ -36,8 +42,25 @@
         <kbd>Alt</kbd>+<kbd>,</kbd><kbd>.</kbd> 속도
       </span>
     </div>
+    <div class="row rule-hint">
+      <span><b>영어로</b> 고유명사·약어·코드 식별자 (Kubernetes, LLM, git rebase), 표기는 용어집 기준</span>
+      <span><b>한글로</b> 그 밖의 영어 단어는 들리는 대로 (코딩 스타일 픽스, 커밋, 리뷰)</span>
+      <span class="en-only">영어 발표는 전부 영어로</span>
+    </div>
+    </div>
+    <div class="tab-glossary row" hidden>
+      <input type="search" id="gloss-q" placeholder="용어 검색 (선호표기, 비선호표기, 비고)" autocomplete="off">
+      <span id="gloss-count" class="meta"></span>
+    </div>
   </header>
-  <main id="list"></main>
+  <main id="list" class="tab-review"></main>
+  <main id="guide" class="tab-guide doc" hidden></main>
+  <main class="tab-glossary" hidden>
+    <table class="gloss">
+      <thead><tr><th>선호표기</th><th>비선호표기 (자동으로 바뀜)</th><th>비고</th></tr></thead>
+      <tbody id="gloss-body"></tbody>
+    </table>
+  </main>
   <div id="toast" role="status" aria-live="polite"></div>
 
   <template id="card-tpl">

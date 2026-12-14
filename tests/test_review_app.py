@@ -62,5 +62,13 @@ class DatasetUpdateTest(unittest.TestCase):
             self.ds.audio_path("..", "0001")
 
 
+class ReferenceDataTest(unittest.TestCase):
+    def test_glossary_and_guidelines(self):
+        entries = server.glossary()
+        self.assertEqual(entries[0]["preferred"], "Kubernetes")
+        self.assertIn("쿠버네티스", entries[0]["variants"])
+        self.assertIn("고유명사", server.guidelines())
+
+
 if __name__ == "__main__":
     unittest.main()

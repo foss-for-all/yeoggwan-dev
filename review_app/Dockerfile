@@ -5,6 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 COPY rules.py ./
+COPY docs/transcription_guidelines.md ./docs/
 COPY review_app/server.py ./
 COPY review_app/static ./static
 

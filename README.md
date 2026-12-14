@@ -100,6 +100,7 @@ docker compose down             # 종료
 REVIEW_PORT=9000 docker compose up -d   # 포트 변경
 ```
 
+- 탭: 교정, 전사 규칙(`docs/transcription_guidelines.md`), 용어집(`glossary.csv`, 검색 가능). 교정 화면 위에 영어/한글 표기 기준을 항상 표시한다.
 - 발표자 선택, 보기 필터(전체, 미검토, 검토 완료, 제외, 규칙 위반), 재생 속도 0.75~2배 (pitch 유지)
 - `glossary.csv`와 `rules.py` 기준 자동 수정 제안을 보여 주고, 버튼을 누르면 적용된다.
 - 단축키: `Ctrl+Enter` 저장 후 다음 클립 (자동 재생), `Alt+P` 재생/정지, `Alt+R` 처음부터, `Alt+X` 제외, `Alt+↑/↓` 이동, `Alt+,`/`Alt+.` 속도

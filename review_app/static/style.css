@@ -31,6 +31,7 @@
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg);
@@ -110,6 +111,41 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 }
 #toast.show { opacity: .95; }
 #toast.error { background: var(--bad); color: #fff; }
+
+.tabs { gap: 4px; margin-bottom: 10px; }
+.tabs button {
+  border: 0; background: transparent; padding: 4px 12px; border-radius: 6px;
+  cursor: pointer; color: var(--muted); font-weight: 600;
+}
+.tabs button[aria-selected="true"] { background: var(--bg); color: var(--text); }
+.rule-hint {
+  font-size: 13px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 10px; gap: 4px 16px;
+}
+.rule-hint b { color: var(--accent); margin-right: 4px; }
+.rule-hint .en-only { color: var(--muted); }
+.rule-hint.en span:not(.en-only) { opacity: .45; }
+.rule-hint.en .en-only { color: var(--text); font-weight: 600; }
+#gloss-q {
+  flex: 1; min-width: 200px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 10px;
+}
+
+.doc { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 24px 20px; }
+.doc h1 { font-size: 20px; }
+.doc ol { padding-left: 22px; }
+.doc li { margin: 10px 0; }
+.doc ul { padding-left: 18px; color: var(--muted); }
+.doc ul li { margin: 2px 0; }
+.doc code, .gloss code { font: 13px ui-monospace, monospace; background: var(--bg); padding: 0 4px; border-radius: 3px; }
+
+.gloss { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.gloss th, .gloss td { text-align: left; padding: 6px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.gloss th { font-size: 13px; color: var(--muted); background: var(--bg); position: sticky; top: 0; }
+.gloss td:first-child { font-weight: 600; white-space: nowrap; }
+.gloss td:nth-child(2) { color: var(--muted); }
+.gloss td:last-child { font-size: 13px; color: var(--muted); }
+.gloss tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 640px) {
   .keys { display: none; }

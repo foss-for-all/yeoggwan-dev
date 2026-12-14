@@ -32,11 +32,15 @@ STATIC_DIR = APP_DIR / "static"
 CLIP_ID_RE = re.compile(r"^[0-9]+(?:_[0-9]+)?$")
 CHUNK = 256 * 1024
 
-# rules.py lives at the repo root (copied next to server.py in the Docker image).
+# rules.py and docs/ live at the repo root (next to server.py in the Docker image).
 for candidate in (APP_DIR, APP_DIR.parent):
     if (candidate / "rules.py").is_file():
         sys.path.insert(0, str(candidate))
         break
+GUIDELINES = next(
+    (p for p in (d / "docs" / "transcription_guidelines.md" for d in (APP_DIR, APP_DIR.parent)) if p.is_file()),
+    None,
+)
 try:
     import rules
 except ImportError:  # suggestions are optional
@@ -75,6 +79,19 @@ def suggestion(text: str, lang: str) -> tuple[str | None, list[str]]:
     suggested = rules.apply_rules(text, lang=lang, replacements=repl)
     issues = rules.find_violations(text, replacements=repl, lang=lang)
     return (suggested if suggested != text else None), issues
+
+
+def glossary() -> list[dict]:
+    if rules is None:
+        return []
+    return [
+        {"preferred": pref, "variants": bads, "note": note}
+        for pref, bads, note in rules.load_glossary(rules.DEFAULT_GLOSSARY_PATH)
+    ]
+
+
+def guidelines() -> str:
+    return GUIDELINES.read_text(encoding="utf-8") if GUIDELINES else ""
 
 
 class Dataset:
@@ -217,6 +234,10 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parts = self.parts()
         try:
+            if parts == ["api", "glossary"]:
+                return self.send_json(glossary())
+            if parts == ["api", "guidelines"]:
+                return self.send_json({"markdown": guidelines()})
             if parts == ["api", "speakers"]:
                 return self.send_json(self.dataset.summary())
             if len(parts) == 4 and parts[:2] == ["api", "speakers"] and parts[3] == "clips":

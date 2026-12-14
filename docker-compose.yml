@@ -12,4 +12,5 @@ services:
     volumes:
       - ./data/f4a-conf-2025-dataset:/data
       - ./glossary.csv:/app/glossary.csv:ro
+      - ./docs:/app/docs:ro
     restart: unless-stopped

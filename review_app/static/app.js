@@ -20,6 +20,8 @@ const state = {
   cards: new Map(), // clip_id -> card element
   active: null,     // clip_id
   rate: store.get("rate", 1),
+  tab: "review",
+  glossary: null,
 };
 
 function toast(msg, isError = false) {
@@ -102,6 +104,8 @@ async function selectSpeaker(name) {
   store.set("speaker", name);
   history.replaceState(null, "", `#${enc(name)}`);
   $("#list").replaceChildren(Object.assign(document.createElement("p"), { className: "empty", textContent: "불러오는 중…" }));
+  const info = state.speakers.find((s) => s.name === name);
+  $(".rule-hint").classList.toggle("en", info?.language === "en");
   state.clips = await api(`/api/speakers/${enc(name)}/clips`);
   renderList();
   updateStats();
@@ -317,10 +321,107 @@ async function toggleExclude(id) {
   }
 }
 
+/* ---------- tabs: guidelines, glossary ---------- */
+
+const TABS = ["review", "guide", "glossary"];
+const loaded = {};
+
+function showTab(tab) {
+  if (!TABS.includes(tab)) tab = "review";
+  state.tab = tab;
+  store.set("tab", tab);
+  for (const b of document.querySelectorAll(".tabs button")) {
+    b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+  }
+  for (const t of TABS) {
+    for (const el of document.querySelectorAll(`.tab-${t}`)) el.hidden = t !== tab;
+  }
+  if (tab !== "review") for (const a of document.querySelectorAll("audio")) a.pause();
+  const load = { guide: loadGuide, glossary: loadGlossary }[tab];
+  if (load && !loaded[tab]) {
+    loaded[tab] = true;
+    load().catch((e) => { loaded[tab] = false; toast(`불러오기 실패: ${e.message}`, true); });
+  }
+}
+
+// Minimal Markdown for docs/transcription_guidelines.md: headings, lists, **bold**, `code`.
+function inline(text) {
+  const frag = document.createDocumentFragment();
+  for (const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) {
+    if (!part) continue;
+    if (part.startsWith("**")) frag.append(Object.assign(document.createElement("strong"), { textContent: part.slice(2, -2) }));
+    else if (part.startsWith("`")) frag.append(Object.assign(document.createElement("code"), { textContent: part.slice(1, -1) }));
+    else frag.append(part);
+  }
+  return frag;
+}
+
+function renderMarkdown(md) {
+  const root = document.createDocumentFragment();
+  let ol = null;
+  let li = null;
+  let ul = null;
+  for (const raw of md.split("\n")) {
+    const line = raw.trimEnd();
+    let m;
+    if (!line.trim()) continue;
+    if ((m = line.match(/^(#{1,3})\s+(.*)$/))) {
+      const h = document.createElement(`h${m[1].length}`);
+      h.append(inline(m[2]));
+      root.append(h);
+      ol = li = ul = null;
+    } else if ((m = line.match(/^\d+\.\s+(.*)$/))) {
+      if (!ol) { ol = document.createElement("ol"); root.append(ol); }
+      li = document.createElement("li");
+      li.append(inline(m[1]));
+      ol.append(li);
+      ul = null;
+    } else if ((m = line.match(/^\s*-\s+(.*)$/)) && li) {
+      if (!ul) { ul = document.createElement("ul"); li.append(ul); }
+      const item = document.createElement("li");
+      item.append(inline(m[1]));
+      ul.append(item);
+    } else if (li) {
+      li.append(document.createElement("br"), inline(line.trim()));
+    } else {
+      const para = document.createElement("p");
+      para.append(inline(line));
+      root.append(para);
+    }
+  }
+  return root;
+}
+
+async function loadGuide() {
+  const { markdown } = await api("/api/guidelines");
+  $("#guide").replaceChildren(markdown ? renderMarkdown(markdown)
+    : Object.assign(document.createElement("p"), { className: "empty", textContent: "전사 규칙 문서를 찾지 못했습니다." }));
+}
+
+async function loadGlossary() {
+  state.glossary = await api("/api/glossary");
+  renderGlossary();
+}
+
+function renderGlossary() {
+  const q = $("#gloss-q").value.trim().toLowerCase();
+  const rows = (state.glossary || []).filter((g) => !q
+    || [g.preferred, g.note, ...g.variants].some((v) => v.toLowerCase().includes(q)));
+  $("#gloss-body").replaceChildren(...rows.map((g) => {
+    const tr = document.createElement("tr");
+    for (const text of [g.preferred, g.variants.join(", "), g.note]) {
+      tr.append(Object.assign(document.createElement("td"), { textContent: text }));
+    }
+    return tr;
+  }));
+  const total = (state.glossary || []).length;
+  $("#gloss-count").textContent = q ? `${rows.length} / ${total}개` : `${total}개`;
+}
+
 /* ---------- keyboard ---------- */
 
 document.addEventListener("keydown", (e) => {
-  if (e.isComposing) return;
+  if (e.isComposing || state.tab !== "review") return;
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
     e.preventDefault();
     if (state.active) save(state.active, { next: true });
@@ -353,9 +454,12 @@ $("#filter").addEventListener("change", (e) => {
   renderList();
 });
 $("#autoplay").checked = store.get("autoplay", true);
+for (const b of document.querySelectorAll(".tabs button")) b.addEventListener("click", () => showTab(b.dataset.tab));
+$("#gloss-q").addEventListener("input", renderGlossary);
 $("#autoplay").addEventListener("change", (e) => store.set("autoplay", e.target.checked));
 
 (async () => {
+  showTab(store.get("tab", "review"));
   renderSpeeds();
   $("#filter").value = store.get("filter", "all");
   try {

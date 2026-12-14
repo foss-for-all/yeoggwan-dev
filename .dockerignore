@@ -1,4 +1,5 @@
 *
 !rules.py
+!docs/transcription_guidelines.md
 !review_app/server.py
 !review_app/static/
