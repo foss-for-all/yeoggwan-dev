@@ -9,8 +9,12 @@ services:
     user: "${REVIEW_UID:-1000}:${REVIEW_GID:-1000}"
     ports:
       - "127.0.0.1:${REVIEW_PORT:-8000}:8000"
+    environment:
+      GLOSSARY_PATH: /repo/glossary.csv
+      GUIDELINES_PATH: /repo/docs/transcription_guidelines.md
     volumes:
       - ./data/f4a-conf-2025-dataset:/data
-      - ./glossary.csv:/app/glossary.csv:ro
-      - ./docs:/app/docs:ro
+      # Mount the repo directory, not single files: git checkout and editors
+      # replace files with new inodes, which a single-file mount never sees.
+      - .:/repo:ro
     restart: unless-stopped

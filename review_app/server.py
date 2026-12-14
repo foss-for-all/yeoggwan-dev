@@ -37,7 +37,7 @@ for candidate in (APP_DIR, APP_DIR.parent):
     if (candidate / "rules.py").is_file():
         sys.path.insert(0, str(candidate))
         break
-GUIDELINES = next(
+GUIDELINES = Path(os.environ["GUIDELINES_PATH"]) if os.environ.get("GUIDELINES_PATH") else next(
     (p for p in (d / "docs" / "transcription_guidelines.md" for d in (APP_DIR, APP_DIR.parent)) if p.is_file()),
     None,
 )
@@ -58,10 +58,14 @@ def clean_text(text: str) -> str:
     return " ".join(nfc(text).split())
 
 
+def glossary_path() -> Path:
+    return Path(os.environ.get("GLOSSARY_PATH") or rules.DEFAULT_GLOSSARY_PATH)
+
+
 def replacements() -> dict[str, str] | None:
     if rules is None:
         return None
-    path = Path(rules.DEFAULT_GLOSSARY_PATH)
+    path = glossary_path()
     try:
         mtime = path.stat().st_mtime
     except OSError:
@@ -86,12 +90,12 @@ def glossary() -> list[dict]:
         return []
     return [
         {"preferred": pref, "variants": bads, "note": note}
-        for pref, bads, note in rules.load_glossary(rules.DEFAULT_GLOSSARY_PATH)
+        for pref, bads, note in rules.load_glossary(glossary_path())
     ]
 
 
 def guidelines() -> str:
-    return GUIDELINES.read_text(encoding="utf-8") if GUIDELINES else ""
+    return GUIDELINES.read_text(encoding="utf-8") if GUIDELINES and GUIDELINES.is_file() else ""
 
 
 class Dataset:
