@@ -162,6 +162,8 @@ function buildCard(clip) {
   });
   card.querySelector(".apply").addEventListener("click", () => {
     const c = currentClip(clip.clip_id);
+    // The suggestion is based on the saved text, so it would drop unsaved edits.
+    if (isDirty(card) && !confirm("직접 수정한 내용이 있습니다. 자동 수정 제안으로 덮어쓸까요?")) return;
     if (c.suggestion) { ta.value = c.suggestion; autosize(ta); updateDirty(card); ta.focus(); }
   });
 
