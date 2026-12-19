@@ -1,0 +1,107 @@
+{
+  "model": "checkpoints/eval-best",
+  "val_jsonl": "data/sensevoice/val.jsonl",
+  "elapsed_s": 24.72,
+  "overall": {
+    "clips": 393,
+    "char_edits": 2130,
+    "ref_chars": 30002,
+    "cer": 0.070995
+  },
+  "by_language": {
+    "en": {
+      "clips": 230,
+      "char_edits": 961,
+      "ref_chars": 22115,
+      "cer": 0.043455,
+      "word_edits": 436,
+      "ref_words": 5281,
+      "wer": 0.08256
+    },
+    "ko": {
+      "clips": 163,
+      "char_edits": 1169,
+      "ref_chars": 7887,
+      "cer": 0.148219
+    }
+  },
+  "by_speaker": {
+    "Ian_Wagner": {
+      "language": "en",
+      "clips": 230,
+      "char_edits": 961,
+      "ref_chars": 22115,
+      "cer": 0.043455,
+      "word_edits": 436,
+      "ref_words": 5281,
+      "wer": 0.08256
+    },
+    "남정현": {
+      "language": "ko",
+      "clips": 163,
+      "char_edits": 1169,
+      "ref_chars": 7887,
+      "cer": 0.148219
+    }
+  },
+  "comparison": {
+    "baseline_model": "iic/SenseVoiceSmall",
+    "current_model": "checkpoints/eval-best",
+    "overall": {
+      "cer": {
+        "before": 0.082428,
+        "after": 0.070995,
+        "delta": -0.011433,
+        "rel_pct": -13.87
+      }
+    },
+    "by_language": {
+      "en": {
+        "cer": {
+          "before": 0.04255,
+          "after": 0.043455,
+          "delta": 0.000905,
+          "rel_pct": 2.13
+        },
+        "wer": {
+          "before": 0.075175,
+          "after": 0.08256,
+          "delta": 0.007385,
+          "rel_pct": 9.82
+        }
+      },
+      "ko": {
+        "cer": {
+          "before": 0.194244,
+          "after": 0.148219,
+          "delta": -0.046025,
+          "rel_pct": -23.69
+        }
+      }
+    },
+    "by_speaker": {
+      "Ian_Wagner": {
+        "cer": {
+          "before": 0.04255,
+          "after": 0.043455,
+          "delta": 0.000905,
+          "rel_pct": 2.13
+        },
+        "wer": {
+          "before": 0.075175,
+          "after": 0.08256,
+          "delta": 0.007385,
+          "rel_pct": 9.82
+        }
+      },
+      "남정현": {
+        "cer": {
+          "before": 0.194244,
+          "after": 0.148219,
+          "delta": -0.046025,
+          "rel_pct": -23.69
+        }
+      }
+    }
+  }
+}
