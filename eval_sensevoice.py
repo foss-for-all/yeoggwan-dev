@@ -25,12 +25,12 @@ def strip_tags(text: str) -> str:
     return _TAG_RE.sub(" ", text)
 
 
-def normalize_text(text: str) -> str:
-    """Strip SenseVoice tags, normalize to NFC, lowercase, and strip punctuation."""
+def normalize_text(text: str, ignore_words: frozenset[str] = frozenset()) -> str:
+    """Strip SenseVoice tags, normalize to NFC, lowercase, strip punctuation, drop ignore_words."""
     cleaned = strip_tags(text)
     cleaned = unicodedata.normalize("NFC", cleaned).lower()
     cleaned = _PUNCT_RE.sub(" ", cleaned)
-    return " ".join(cleaned.split())
+    return " ".join(w for w in cleaned.split() if w not in ignore_words)
 
 
 def levenshtein(a: Sequence[str], b: Sequence[str]) -> int:
@@ -47,17 +47,17 @@ def levenshtein(a: Sequence[str], b: Sequence[str]) -> int:
     return prev[-1]
 
 
-def char_errors(ref: str, hyp: str) -> tuple[int, int]:
+def char_errors(ref: str, hyp: str, ignore_words: frozenset[str] = frozenset()) -> tuple[int, int]:
     """Return (edit_distance, ref_char_count) on normalized text without spaces."""
-    ref_chars = normalize_text(ref).replace(" ", "")
-    hyp_chars = normalize_text(hyp).replace(" ", "")
+    ref_chars = normalize_text(ref, ignore_words).replace(" ", "")
+    hyp_chars = normalize_text(hyp, ignore_words).replace(" ", "")
     return levenshtein(ref_chars, hyp_chars), len(ref_chars)
 
 
-def word_errors(ref: str, hyp: str) -> tuple[int, int]:
+def word_errors(ref: str, hyp: str, ignore_words: frozenset[str] = frozenset()) -> tuple[int, int]:
     """Return (edit_distance, ref_word_count) on whitespace-tokenized normalized text."""
-    ref_words = normalize_text(ref).split()
-    hyp_words = normalize_text(hyp).split()
+    ref_words = normalize_text(ref, ignore_words).split()
+    hyp_words = normalize_text(hyp, ignore_words).split()
     return levenshtein(ref_words, hyp_words), len(ref_words)
 
 
@@ -104,12 +104,12 @@ def infer_speaker(row: dict) -> str:
     return "unknown"
 
 
-def score_record(row: dict, hyp: str) -> dict:
+def score_record(row: dict, hyp: str, ignore_words: frozenset[str] = frozenset()) -> dict:
     ref = str(row.get("target", ""))
     lang = extract_language(row)
     speaker = infer_speaker(row)
-    c_edits, c_len = char_errors(ref, hyp)
-    w_edits, w_len = word_errors(ref, hyp)
+    c_edits, c_len = char_errors(ref, hyp, ignore_words)
+    w_edits, w_len = word_errors(ref, hyp, ignore_words)
     return {
         "key": str(row.get("key") or Path(str(row.get("source", ""))).stem),
         "speaker": speaker,
@@ -117,8 +117,8 @@ def score_record(row: dict, hyp: str) -> dict:
         "source": str(row.get("source", "")),
         "ref": ref,
         "hyp": hyp,
-        "ref_norm": normalize_text(ref),
-        "hyp_norm": normalize_text(hyp),
+        "ref_norm": normalize_text(ref, ignore_words),
+        "hyp_norm": normalize_text(hyp, ignore_words),
         "char_edits": c_edits,
         "ref_chars": c_len,
         "cer": round(_safe_rate(c_edits, c_len), 6),
@@ -298,6 +298,7 @@ def evaluate_model(
     language_mode: str = "from-manifest",
     batch_size_s: int = 60,
     limit: int = 0,
+    ignore_words: frozenset[str] = frozenset(),
 ) -> tuple[dict, list[dict]]:
     rows = load_val_jsonl(val_jsonl)
     if limit > 0:
@@ -338,7 +339,7 @@ def evaluate_model(
         raw_hyp = ""
         if isinstance(res, list) and res and isinstance(res[0], dict):
             raw_hyp = str(res[0].get("text", ""))
-        records.append(score_record(row, raw_hyp))
+        records.append(score_record(row, raw_hyp, ignore_words))
 
     elapsed_s = round(time.monotonic() - t0, 2)
     summary = {
@@ -348,6 +349,23 @@ def evaluate_model(
         **aggregate_metrics(records),
     }
     return summary, records
+
+
+def rescore_predictions(
+    pred_jsonl: Path, ignore_words: frozenset[str] = frozenset()
+) -> tuple[dict, list[dict]]:
+    """Re-score a saved --predictions-jsonl file without running the model."""
+    preds = load_val_jsonl(pred_jsonl)
+    records = [
+        score_record(
+            {"key": p["key"], "speaker": p["speaker"], "language": p["language"],
+             "source": p.get("source", ""), "target": p["ref"]},
+            p["hyp"],
+            ignore_words,
+        )
+        for p in preds
+    ]
+    return {"model": f"rescore:{pred_jsonl}", "val_jsonl": str(pred_jsonl), **aggregate_metrics(records)}, records
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -407,6 +425,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="Baseline --out-json file to print before/after CER delta.",
     )
+    ap.add_argument(
+        "--rescore",
+        type=Path,
+        default=None,
+        help="Re-score this saved --predictions-jsonl file instead of running the model.",
+    )
+    ap.add_argument(
+        "--ignore-words",
+        nargs="+",
+        default=[],
+        help="Whole words removed from both ref and hyp before scoring (e.g. fillers: 이제 뭐 막).",
+    )
     return ap.parse_args(argv)
 
 
@@ -419,14 +449,21 @@ def main(argv: list[str] | None = None) -> int:
                 raise FileNotFoundError(f"Baseline summary JSON not found: {args.compare}")
             baseline = json.loads(args.compare.read_text(encoding="utf-8"))
 
-        summary, records = evaluate_model(
-            val_jsonl=args.val_jsonl,
-            model_name_or_dir=args.model,
-            device=args.device,
-            language_mode=args.language,
-            batch_size_s=args.batch_size_s,
-            limit=args.limit,
-        )
+        ignore = frozenset(unicodedata.normalize("NFC", w).lower() for w in args.ignore_words)
+        if args.rescore is not None:
+            summary, records = rescore_predictions(args.rescore, ignore)
+        else:
+            summary, records = evaluate_model(
+                val_jsonl=args.val_jsonl,
+                model_name_or_dir=args.model,
+                device=args.device,
+                language_mode=args.language,
+                batch_size_s=args.batch_size_s,
+                limit=args.limit,
+                ignore_words=ignore,
+            )
+        if ignore:
+            summary["ignore_words"] = sorted(ignore)
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

@@ -655,6 +655,25 @@ class TestEndToEndPipeline(unittest.TestCase):
 
 
 class TestEvalSenseVoice(unittest.TestCase):
+    def test_ignore_words_and_rescore(self) -> None:
+        ig = frozenset({"이제", "뭐"})
+        # Only whole words are dropped; "이제부터" stays.
+        self.assertEqual(eval_sensevoice.normalize_text("그래서 이제, 뭐 이제부터 해요.", ig), "그래서 이제부터 해요")
+        self.assertEqual(eval_sensevoice.cer("그래서 해요", "<|ko|>그래서 이제 해요"), 2 / 5)
+        self.assertEqual(eval_sensevoice.char_errors("그래서 해요", "그래서 이제 해요", ig), (0, 5))
+        with tempfile.TemporaryDirectory() as td:
+            pred = Path(td) / "pred.jsonl"
+            rec = eval_sensevoice.score_record(
+                {"key": "남정현__0001", "text_language": "<|ko|>", "target": "그래서 해요", "source": "a.wav"},
+                "<|ko|>그래서 이제 해요",
+            )
+            pred.write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
+            plain, _ = eval_sensevoice.rescore_predictions(pred)
+            ignored, _ = eval_sensevoice.rescore_predictions(pred, ig)
+        self.assertEqual(plain["overall"]["char_edits"], 2)
+        self.assertEqual(ignored["overall"]["char_edits"], 0)
+        self.assertEqual(ignored["by_speaker"]["남정현"]["clips"], 1)
+
     def test_metrics_and_aggregation(self) -> None:
         raw = "<|ko|><|NEUTRAL|><|Speech|><|withitn|>" + unicodedata.normalize("NFD", "안녕하세요!")
         self.assertEqual(eval_sensevoice.normalize_text(raw), "안녕하세요")
