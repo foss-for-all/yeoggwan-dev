@@ -34,6 +34,7 @@ command -v python3 >/dev/null 2>&1 || die "python3 not found in PATH"
 [[ -f "${TRAIN_JSONL}" && -s "${TRAIN_JSONL}" ]] || die "train JSONL missing or empty: ${TRAIN_JSONL}"
 [[ -f "${VAL_JSONL}" && -s "${VAL_JSONL}" ]] || die "val JSONL missing or empty: ${VAL_JSONL}"
 
+# tail: funasr prints an ffmpeg notice to stdout on import when ffmpeg is missing.
 TRAIN_TOOL="$(python3 -c '
 import pathlib, sys
 try:
@@ -41,7 +42,7 @@ try:
 except ImportError:
     sys.exit(1)
 print(pathlib.Path(funasr.__file__).resolve().parent / "bin" / "train_ds.py")
-' 2>/dev/null)" || die "funasr is not installed (activate ${VENV_DIR} and run: pip install funasr modelscope)"
+' 2>/dev/null | tail -n1)" || die "funasr is not installed (activate ${VENV_DIR} and run: pip install funasr modelscope)"
 
 [[ -f "${TRAIN_TOOL}" ]] || die "FunASR train_ds.py not found at: ${TRAIN_TOOL}"
 
