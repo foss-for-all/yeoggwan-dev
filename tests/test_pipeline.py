@@ -674,6 +674,22 @@ class TestEvalSenseVoice(unittest.TestCase):
         self.assertEqual(ignored["overall"]["char_edits"], 0)
         self.assertEqual(ignored["by_speaker"]["남정현"]["clips"], 1)
 
+    def test_postprocess_glossary_train_filter(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            gl = Path(td) / "glossary.csv"
+            gl.write_text("선호표기,비선호표기,비고,예외\nLinux,리눅스,,\nAzure,애저,,\n", encoding="utf-8")
+            train = Path(td) / "train.jsonl"
+            train.write_text(json.dumps({"target": "Linux 커널"}, ensure_ascii=False) + "\n", encoding="utf-8")
+            full = eval_sensevoice.load_postprocess(gl)
+            fair = eval_sensevoice.load_postprocess(gl, train)
+        self.assertEqual(full, {"리눅스": "Linux", "애저": "Azure"})
+        self.assertEqual(fair, {"리눅스": "Linux"})  # Azure never appears in train
+        row = {"key": "남정현__0001", "text_language": "<|ko|>", "target": "Linux와 Azure", "source": "a.wav"}
+        rec = eval_sensevoice.score_record(row, "<|ko|>리눅스와 애저", postprocess=fair)
+        self.assertEqual(rec["hyp"], "Linux와 애저")
+        self.assertEqual(rec["hyp_raw"], "<|ko|>리눅스와 애저")
+        self.assertNotIn("hyp_raw", eval_sensevoice.score_record(row, "x"))
+
     def test_metrics_and_aggregation(self) -> None:
         raw = "<|ko|><|NEUTRAL|><|Speech|><|withitn|>" + unicodedata.normalize("NFD", "안녕하세요!")
         self.assertEqual(eval_sensevoice.normalize_text(raw), "안녕하세요")

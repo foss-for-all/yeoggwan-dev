@@ -13,6 +13,8 @@ import sys
 import time
 import unicodedata
 
+from rules import apply_rules, load_replacements
+
 DEFAULT_MODEL = "iic/SenseVoiceSmall"
 DEFAULT_VAL_JSONL = Path("data/sensevoice/val.jsonl")
 
@@ -104,10 +106,32 @@ def infer_speaker(row: dict) -> str:
     return "unknown"
 
 
-def score_record(row: dict, hyp: str, ignore_words: frozenset[str] = frozenset()) -> dict:
+def load_postprocess(glossary: Path, train_jsonl: Path | None = None) -> dict[str, str]:
+    """Glossary replacements for post-processing; with train_jsonl keep only terms seen in train targets.
+
+    Filtering by train keeps the val set unseen: a glossary built while reading val transcripts
+    would leak val answers into the score.
+    """
+    rep = load_replacements(glossary)
+    if train_jsonl is None:
+        return rep
+    seen = " ".join(str(r.get("target", "")) for r in load_val_jsonl(train_jsonl)).lower()
+    # Exception words map to themselves and must stay so shorter variants do not split them.
+    return {bad: good for bad, good in rep.items() if bad == good or good.lower() in seen}
+
+
+def score_record(
+    row: dict,
+    hyp: str,
+    ignore_words: frozenset[str] = frozenset(),
+    postprocess: dict[str, str] | None = None,
+) -> dict:
     ref = str(row.get("target", ""))
     lang = extract_language(row)
     speaker = infer_speaker(row)
+    hyp_raw = hyp
+    if postprocess is not None:
+        hyp = apply_rules(strip_tags(hyp), lang, postprocess)
     c_edits, c_len = char_errors(ref, hyp, ignore_words)
     w_edits, w_len = word_errors(ref, hyp, ignore_words)
     return {
@@ -125,6 +149,7 @@ def score_record(row: dict, hyp: str, ignore_words: frozenset[str] = frozenset()
         "word_edits": w_edits,
         "ref_words": w_len,
         "wer": round(_safe_rate(w_edits, w_len), 6),
+        **({"hyp_raw": hyp_raw} if postprocess is not None else {}),
     }
 
 
@@ -299,6 +324,7 @@ def evaluate_model(
     batch_size_s: int = 60,
     limit: int = 0,
     ignore_words: frozenset[str] = frozenset(),
+    postprocess: dict[str, str] | None = None,
 ) -> tuple[dict, list[dict]]:
     rows = load_val_jsonl(val_jsonl)
     if limit > 0:
@@ -339,7 +365,7 @@ def evaluate_model(
         raw_hyp = ""
         if isinstance(res, list) and res and isinstance(res[0], dict):
             raw_hyp = str(res[0].get("text", ""))
-        records.append(score_record(row, raw_hyp, ignore_words))
+        records.append(score_record(row, raw_hyp, ignore_words, postprocess))
 
     elapsed_s = round(time.monotonic() - t0, 2)
     summary = {
@@ -352,7 +378,9 @@ def evaluate_model(
 
 
 def rescore_predictions(
-    pred_jsonl: Path, ignore_words: frozenset[str] = frozenset()
+    pred_jsonl: Path,
+    ignore_words: frozenset[str] = frozenset(),
+    postprocess: dict[str, str] | None = None,
 ) -> tuple[dict, list[dict]]:
     """Re-score a saved --predictions-jsonl file without running the model."""
     preds = load_val_jsonl(pred_jsonl)
@@ -360,8 +388,9 @@ def rescore_predictions(
         score_record(
             {"key": p["key"], "speaker": p["speaker"], "language": p["language"],
              "source": p.get("source", ""), "target": p["ref"]},
-            p["hyp"],
+            p.get("hyp_raw", p["hyp"]),
             ignore_words,
+            postprocess,
         )
         for p in preds
     ]
@@ -437,6 +466,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=[],
         help="Whole words removed from both ref and hyp before scoring (e.g. fillers: 이제 뭐 막).",
     )
+    ap.add_argument(
+        "--postprocess-glossary",
+        type=Path,
+        default=None,
+        help="Apply rules.apply_rules with this glossary CSV to each hypothesis before scoring.",
+    )
+    ap.add_argument(
+        "--glossary-train-jsonl",
+        type=Path,
+        default=None,
+        help="Keep only glossary terms whose preferred form appears in this train JSONL (no val leakage).",
+    )
     return ap.parse_args(argv)
 
 
@@ -450,8 +491,11 @@ def main(argv: list[str] | None = None) -> int:
             baseline = json.loads(args.compare.read_text(encoding="utf-8"))
 
         ignore = frozenset(unicodedata.normalize("NFC", w).lower() for w in args.ignore_words)
+        post = None
+        if args.postprocess_glossary is not None:
+            post = load_postprocess(args.postprocess_glossary, args.glossary_train_jsonl)
         if args.rescore is not None:
-            summary, records = rescore_predictions(args.rescore, ignore)
+            summary, records = rescore_predictions(args.rescore, ignore, post)
         else:
             summary, records = evaluate_model(
                 val_jsonl=args.val_jsonl,
@@ -461,9 +505,14 @@ def main(argv: list[str] | None = None) -> int:
                 batch_size_s=args.batch_size_s,
                 limit=args.limit,
                 ignore_words=ignore,
+                postprocess=post,
             )
         if ignore:
             summary["ignore_words"] = sorted(ignore)
+        if post is not None:
+            summary["postprocess_glossary"] = str(args.postprocess_glossary)
+            summary["glossary_train_jsonl"] = str(args.glossary_train_jsonl or "")
+            summary["glossary_entries"] = len(post)
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
