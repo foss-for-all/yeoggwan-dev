@@ -1,0 +1,47 @@
+{
+  "model": "checkpoints/eval-exp10-ep20",
+  "val_jsonl": "data/sensevoice/val.jsonl",
+  "elapsed_s": 24.92,
+  "overall": {
+    "clips": 393,
+    "char_edits": 2396,
+    "ref_chars": 30002,
+    "cer": 0.079861
+  },
+  "by_language": {
+    "en": {
+      "clips": 230,
+      "char_edits": 1216,
+      "ref_chars": 22115,
+      "cer": 0.054985,
+      "word_edits": 517,
+      "ref_words": 5281,
+      "wer": 0.097898
+    },
+    "ko": {
+      "clips": 163,
+      "char_edits": 1180,
+      "ref_chars": 7887,
+      "cer": 0.149613
+    }
+  },
+  "by_speaker": {
+    "Ian_Wagner": {
+      "language": "en",
+      "clips": 230,
+      "char_edits": 1216,
+      "ref_chars": 22115,
+      "cer": 0.054985,
+      "word_edits": 517,
+      "ref_words": 5281,
+      "wer": 0.097898
+    },
+    "남정현": {
+      "language": "ko",
+      "clips": 163,
+      "char_edits": 1180,
+      "ref_chars": 7887,
+      "cer": 0.149613
+    }
+  }
+}
