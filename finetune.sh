@@ -12,6 +12,8 @@ VAL_JSONL="${VAL_JSONL:-data/sensevoice/val.jsonl}"
 OUT_DIR="${OUT_DIR:-checkpoints/sensevoice-small-ft}"
 EPOCHS="${EPOCHS:-20}"
 LR="${LR:-2e-4}"
+# SenseVoice default is 25000, far more than the ~75 steps/epoch of this dataset.
+WARMUP_STEPS="${WARMUP_STEPS:-150}"
 BATCH_BINS="${BATCH_BINS:-20000}"
 DEVICE="${DEVICE:-cuda:0}"
 NUM_WORKERS="${NUM_WORKERS:-4}"
@@ -76,7 +78,7 @@ echo "  model:      ${MODEL}"
 echo "  train:      ${TRAIN_JSONL_ABS}"
 echo "  val:        ${VAL_JSONL_ABS}"
 echo "  out_dir:    ${OUT_DIR_ABS}"
-echo "  epochs:     ${EPOCHS} | lr: ${LR} | batch_bins: ${BATCH_BINS} | device: ${TRAIN_DEVICE}"
+echo "  epochs:     ${EPOCHS} | lr: ${LR} | warmup: ${WARMUP_STEPS} | batch_bins: ${BATCH_BINS} | device: ${TRAIN_DEVICE}"
 echo "  train_tool: ${TRAIN_TOOL}"
 echo "  log_file:   ${LOG_FILE}"
 
@@ -103,6 +105,8 @@ python3 "${TRAIN_TOOL}" \
     ++train_conf.keep_nbest_models=5 \
     ++train_conf.avg_nbest_model=3 \
     ++train_conf.use_deepspeed=false \
+    ++train_conf.avg_keep_nbest_models_type=loss \
+    ++scheduler_conf.warmup_steps="${WARMUP_STEPS}" \
     ++optim_conf.lr="${LR}" \
     ++output_dir="${OUT_DIR_ABS}" \
     "$@" 2>&1 | tee -a "${LOG_FILE}"
