@@ -134,7 +134,8 @@ python3 eval_sensevoice.py data/sensevoice/val.jsonl \
   --predictions-jsonl results/base_pred.jsonl
 
 # 파인튜닝 (환경변수로 하이퍼파라미터/경로 오버라이드 가능)
-EPOCHS=20 LR=2e-4 BATCH_BINS=20000 DEVICE=cuda:0 OUT_DIR=checkpoints/sensevoice-small-ft ./finetune.sh
+# 권장 설정 (약 4분). 더 길게 학습하면 2 epoch 이후 과적합된다 (docs/report_2026-12-19.md)
+EPOCHS=5 LR=1e-4 WARMUP_STEPS=50 BATCH_BINS=20000 DEVICE=cuda:0 OUT_DIR=checkpoints/sensevoice-small-ft ./finetune.sh
 
 # 학습 후 val CER/WER 비교
 python3 eval_sensevoice.py data/sensevoice/val.jsonl \
@@ -162,6 +163,6 @@ python3 -m unittest discover -s tests -v
 - [ ] 사람이 텍스트 교정 (전사 규칙 기준, 알아듣기 어려운 클립은 제외)
 - [x] 발표자 기준 train/val 분리 (`export_sensevoice.py`, 기본 val: `남정현`, `Ian_Wagner`)
 - [x] SenseVoice JSONL 변환 (`export_sensevoice.py`: `<|ko|>`/`<|en|>`, `<|withitn|>`)
-- [ ] 원본 SenseVoice-Small로 val CER 측정 (기준선, `eval_sensevoice.py`)
-- [ ] 파인튜닝 실행 (`finetune.sh`)
-- [ ] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`)
+- [x] 원본 SenseVoice-Small로 val CER 측정 (기준선, `eval_sensevoice.py`)
+- [x] 파인튜닝 실행 (`finetune.sh`)
+- [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 13.98%, 영어 WER 7.52% → 7.80% ([1차 결과 보고](docs/report_2026-12-19.md), [실험 기록](docs/experiments.md))
