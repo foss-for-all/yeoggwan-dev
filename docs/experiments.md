@@ -260,3 +260,48 @@ epoch별 loss:
   - 학습 시간은 1/3로 줄었다(13분 → 4분). 이후 실험은 이 설정을 기본으로 한다.
   - 학습률과 epoch 조정으로는 한계에 가깝다. 남은 오류는 데이터 쪽(영어 표기, 추임새 일관성) 문제로 보인다.
 - **결과**: `experiments/exp5_{best,avg3}.json`
+
+## 5. 실행 기록 (전체)
+
+실행한 모든 작업을 시간순으로 적는다. 실패한 시도와 실수도 포함한다. 시각은 KST이며 서버 파일·로그 시각으로 확인했다. 빈 칸은 확인하지 못한 시각이다.
+
+### 서버 준비
+
+| # | 시각 | 작업 | 결과 |
+|---|---|---|---|
+| S1 | 12/19 20:09 | 서버 인스턴스 시작 | |
+| S2 | 20:10~20:17 | 키 `819053e3…`로 SSH 접속 시도 (여러 번, 키 재다운로드 포함) | 실패. `Permission denied (publickey)` |
+| S3 | 20:18 | 새로 발급받은 키 `7b6e69dc…`로 접속 | 성공. 이전 키는 이 인스턴스용이 아니었음 |
+| S4 | | `git clone` (사용자) | wav 2,631개 포함 1.4GB |
+| S5 | 20:28 | `export_sensevoice.py -o data/sensevoice --check-audio` | train 2,217 / val 393 / 제외 6. 맥 시험 결과와 동일 |
+| S6 | 20:28~20:31 | venv 생성, torch 2.8.0+cu128, funasr, modelscope 설치 (`~/setup_venv.sh`) | 성공. ffmpeg 없음 경고 (wav라 영향 없음) |
+
+### 실험 실행
+
+| # | 시각 | 작업 | 결과 |
+|---|---|---|---|
+| R1 | | Exp 0 기준선 평가 (`/usr/bin/time` 사용) | 실패. 서버에 `/usr/bin/time` 없음 |
+| R2 | 20:37~20:50 | Exp 0 기준선 평가 재실행 | 성공. 모델 다운로드 12.5분, 추론 24초 |
+| R3 | | Exp 1 첫 시도 `EPOCHS=1 ./finetune.sh` | 실패. ffmpeg 안내문이 `train_ds.py` 경로에 섞임 |
+| R4 | | `finetune.sh` 수정 커밋 `871d99a` | |
+| R5 | ~20:57 | Exp 1 재실행 (warmup 25000) | 학습은 됐으나 lr 5.7e-07, val loss 94.35 |
+| R6 | | `finetune.sh`에 `WARMUP_STEPS`, loss 기준 체크포인트 순위 추가, 커밋 `929d9f2` | |
+| R7 | 21:02 | Exp 2 `EPOCHS=1 WARMUP_STEPS=30` | val loss 25.53, best/avg3 생성 |
+| R8 | 21:06~21:19 | Exp 3 `OUT_DIR=checkpoints/sensevoice-small-ft ./finetune.sh` (20 epoch) | 770초. ep2 이후 과적합 |
+| R9 | 21:21~21:22 | Exp 3 best/avg3/ep20 평가 (`checkpoints/eval-*`에 `model.pt` 심볼릭 링크로 체크포인트 선택) | 점수 정상. **실수**: 셸 따옴표 처리 오류로 예측 파일이 `results/ft-.jsonl` 하나로 덮어써짐 |
+| R10 | 21:26 | Exp 4: avg3 재평가로 예측 파일 확보 (`results/exp3_avg3_pred.jsonl`) | 점수 재현(14.07%). 맥에서 오류 분석 |
+| R11 | 21:26~21:30 | Exp 5 `EPOCHS=5 LR=1e-4 WARMUP_STEPS=50 OUT_DIR=checkpoints/exp5` | 227초 |
+| R12 | 21:32 | Exp 5 best/avg3 평가 | avg3 한국어 13.98% |
+| R13 | 21:35 | Exp 6 데이터: 이광춘 제외 export (`data/sensevoice-no-lkc`) | train 2,069클립 4.94h, val 동일 |
+| R14 | 21:35~ | Exp 6 학습 + avg3 평가 (`~/exp6.sh`) | 진행 중 |
+
+### 서버 파일 위치
+
+| 항목 | 경로 |
+|---|---|
+| 데이터셋 | `~/yeoggwan-dev/data/sensevoice`, `data/sensevoice-no-lkc` |
+| 체크포인트 | `~/yeoggwan-dev/checkpoints/{sensevoice-small-ft,exp5,exp6}` (실험당 약 20GB) |
+| 평가용 링크 | `~/yeoggwan-dev/checkpoints/eval-*` |
+| 평가 결과 | `~/yeoggwan-dev/results/*.json`, `*_pred.jsonl` |
+| 로그 | `~/ft.log`(Exp 3), `~/exp5.log`, `~/exp6.log`, `~/*_eval.log` |
+| 실행 스크립트 | `~/setup_venv.sh`, `~/exp45.sh`, `~/exp5eval.sh`, `~/exp6.sh` |
