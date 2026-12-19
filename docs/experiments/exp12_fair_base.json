@@ -1,0 +1,49 @@
+{
+  "model": "rescore:/tmp/base_pred.jsonl",
+  "val_jsonl": "/tmp/base_pred.jsonl",
+  "overall": {
+    "clips": 393,
+    "char_edits": 2326,
+    "ref_chars": 30002,
+    "cer": 0.077528
+  },
+  "by_language": {
+    "en": {
+      "clips": 230,
+      "char_edits": 942,
+      "ref_chars": 22115,
+      "cer": 0.042596,
+      "word_edits": 397,
+      "ref_words": 5281,
+      "wer": 0.075175
+    },
+    "ko": {
+      "clips": 163,
+      "char_edits": 1384,
+      "ref_chars": 7887,
+      "cer": 0.175479
+    }
+  },
+  "by_speaker": {
+    "Ian_Wagner": {
+      "language": "en",
+      "clips": 230,
+      "char_edits": 942,
+      "ref_chars": 22115,
+      "cer": 0.042596,
+      "word_edits": 397,
+      "ref_words": 5281,
+      "wer": 0.075175
+    },
+    "남정현": {
+      "language": "ko",
+      "clips": 163,
+      "char_edits": 1384,
+      "ref_chars": 7887,
+      "cer": 0.175479
+    }
+  },
+  "postprocess_glossary": "glossary.csv",
+  "glossary_train_jsonl": "/tmp/sensevoice_test/train.jsonl",
+  "glossary_entries": 207
+}
