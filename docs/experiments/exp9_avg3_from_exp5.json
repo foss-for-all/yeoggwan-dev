@@ -1,0 +1,54 @@
+{
+  "model": "rescore:/tmp/exp5_avg3_pred.jsonl",
+  "val_jsonl": "/tmp/exp5_avg3_pred.jsonl",
+  "overall": {
+    "clips": 393,
+    "char_edits": 1883,
+    "ref_chars": 29731,
+    "cer": 0.063335
+  },
+  "by_language": {
+    "en": {
+      "clips": 230,
+      "char_edits": 910,
+      "ref_chars": 22115,
+      "cer": 0.041149,
+      "word_edits": 412,
+      "ref_words": 5281,
+      "wer": 0.078016
+    },
+    "ko": {
+      "clips": 163,
+      "char_edits": 973,
+      "ref_chars": 7616,
+      "cer": 0.127757
+    }
+  },
+  "by_speaker": {
+    "Ian_Wagner": {
+      "language": "en",
+      "clips": 230,
+      "char_edits": 910,
+      "ref_chars": 22115,
+      "cer": 0.041149,
+      "word_edits": 412,
+      "ref_words": 5281,
+      "wer": 0.078016
+    },
+    "남정현": {
+      "language": "ko",
+      "clips": 163,
+      "char_edits": 973,
+      "ref_chars": 7616,
+      "cer": 0.127757
+    }
+  },
+  "ignore_words": [
+    "그",
+    "네",
+    "막",
+    "뭐",
+    "이제",
+    "좀"
+  ]
+}
