@@ -28,6 +28,7 @@ import eval_sensevoice  # noqa: E402
 import export_sensevoice  # noqa: E402
 import review_csv  # noqa: E402
 import rules  # noqa: E402
+import split_silence  # noqa: E402
 
 
 def _clean_env(extra: dict[str, str] | None = None) -> dict[str, str]:
@@ -58,6 +59,7 @@ class TestRepoConventions(unittest.TestCase):
         "review_csv.py",
         "export_sensevoice.py",
         "eval_sensevoice.py",
+        "split_silence.py",
     )
 
     def test_python310_ast_and_stdlib_only(self) -> None:
@@ -652,6 +654,23 @@ class TestEndToEndPipeline(unittest.TestCase):
             for r in flagged_rows:
                 rflags = set(r["flags"].split(";")) - {"auto_changed", "glossary_applied"}
                 self.assertTrue(rflags, f"Unexpected plain-auto row in --flagged-only output: {r['clip_id']}")
+
+
+class TestSplitSilence(unittest.TestCase):
+    def test_parse_and_plan_clips(self) -> None:
+        log = "silence_start: -0.01\nsilence_end: 0.5 | d\nsilence_start: 2.0\nsilence_end: 2.2\nsilence_start: 59.0\n"
+        self.assertEqual(split_silence.parse_silencedetect(log, 60.0), [(0.0, 0.5), (2.0, 2.2), (59.0, 60.0)])
+        # Speech 0.5-2.0 (short, merged across the 0.2 s pause), then 2.2-59.0 (too long, cut at fine pauses).
+        coarse = [(0.0, 0.5), (2.0, 2.2), (59.0, 60.0)]
+        fine = [(15.0, 15.2), (30.0, 30.2), (45.0, 45.2)]
+        clips = split_silence.plan_clips(coarse, fine, 60.0)
+        self.assertEqual(clips[0], (0.35, 15.15))  # 0.5-15.0 merged, padded
+        for s, e in clips:
+            self.assertGreaterEqual(e - s, split_silence.MIN_DUR)
+            self.assertLessEqual(e - s, split_silence.MAX_DUR + 2 * split_silence.PAD + 1e-9)
+        self.assertAlmostEqual(clips[-1][1], 59.15)
+        # No fine pause: hard cut in the middle keeps every clip under MAX_DUR.
+        self.assertEqual(split_silence.split_long((0.0, 30.0), []), [(0.0, 15.0), (15.0, 30.0)])
 
 
 class TestEvalSenseVoice(unittest.TestCase):
