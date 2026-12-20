@@ -19,10 +19,10 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | `export_sensevoice.py` | 발표자 기준 train/val 분리 및 SenseVoice JSONL 변환 |
 | `eval_sensevoice.py` | SenseVoice CER/WER 평가, 기준선 비교, 저장된 예측 재채점 |
 | `finetune.sh` | FunASR `train_ds.py` 기반 SenseVoice-Small 파인튜닝 |
-| `scripts/bench_*.py` | 다른 모델 벤치마크용 전사 (WhisperX, Google Transcribe 1). 결과는 `eval_sensevoice.py --rescore`로 채점 |
+| `scripts/bench_*.py` | 다른 모델 벤치마크와 속도 측정 (SenseVoice, WhisperX, Google Transcribe 1). 결과는 `eval_sensevoice.py --rescore`로 채점 |
 | `tests/test_pipeline.py` | 파이프라인 단위·통합 테스트 |
 | `docs/report_2026-12-19.md` | 파인튜닝 결과 보고 (처음 읽을 문서) |
-| `docs/experiments.md` | 실험별 상세 기록 (Exp 0~15) |
+| `docs/experiments.md` | 실험별 상세 기록 (Exp 0~16) |
 
 - 한국어 12명: 김성진, 김윤성, 김종민, 남정현, 유진의, 이광춘, 이성민, 한영빈, 김인제(원본 `UNSTABLE_김인제.mp3`), Harry_Yoo, 장형기, 홍민희
 - 영어 6명: Ian_Wagner, Joey, Mac_Taylor, Masafumi_Ohta, Matthias_Geisler, RichiH

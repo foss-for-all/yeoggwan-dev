@@ -93,6 +93,7 @@ FOSS for All 2025 발표 음성으로 SenseVoice-Small을 파인튜닝한 과정
 | 13 | Exp 5 설정, train에 키노트 3명 추가 (6.62h) → avg3 | **13.71%** | **7.50%** | 6.52% | 한국어·영어 모두 소폭 개선. 영어는 원본 수준 회복 |
 | 14 | 다른 모델과 비교: WhisperX large-v3, Google Transcribe 1 | 12.88% / **11.74%** | 13.97% / **5.04%** | 12.38% / 5.55% | Google 1위. 우리 모델은 전체 2위, 한국어는 WhisperX보다 0.8%p 뒤 |
 | 15 | WhisperX VAD 조정: VAD 끄기 / 민감하게 (설정은 점수 보기 전에 결정) | 13.31% / 12.67% | **4.53%** / 10.36% | **5.50%** / 9.71% | 영어 누락 원인은 VAD. VAD 끈 WhisperX가 영어는 우리 모델보다 확실히 나음, 한국어는 비슷 |
+| 16 | 속도 비교: 우리 모델 vs WhisperX large-v3 (GPU, CPU) | - | - | - | 우리 모델이 GPU 약 7배, CPU 약 33배 빠름. WhisperX는 CPU에서 실시간보다 느림 |
 
 ## 4. 실험 상세
 
@@ -589,6 +590,35 @@ val 구간별 "이제" (Exp 6 avg3, 1,000글자당):
   - **Exp 14의 "우리 모델은 로컬 모델 중 1위" 결론은 틀렸다.** 공정한 설정의 WhisperX large-v3(VAD 끄기)는 영어에서 우리 모델보다 확실히 낫고(3.0%p), 한국어는 차이가 1%p 미만이라 비슷하다. 우리 모델의 장점은 크기(약 6배 작음)와 속도다.
 - **결과**: `experiments/exp15_{novad,vad03}.json`, 예측은 `experiments/exp15_*_pred.jsonl`
 
+### Exp 16. 실행 속도 비교
+
+- **목적**: 우리 모델(SenseVoice-Small 파인튜닝)과 WhisperX large-v3의 추론 속도를 같은 하드웨어에서 비교한다.
+- **조건**:
+  - 같은 서버에서 GPU(A100 MIG 3g.40gb)와 CPU(Xeon Gold 6338, 컨테이너 8코어, 양쪽 모두 8스레드)를 각각 쟀다.
+  - 클립을 메모리에 읽어 둔 뒤 하나씩 넣었다(배치 처리 없음). 모델 로딩 시간과 처음 3클립(워밍업)은 뺐다.
+  - GPU는 val 393클립 전체(측정 390클립, 48.6분), CPU는 8개마다 1개씩 고른 50클립(측정 47클립, 5.3분).
+  - 정밀도: GPU는 WhisperX float16, SenseVoice float32. CPU는 WhisperX int8, SenseVoice float32.
+  - SenseVoice 원본은 구조가 같아 속도도 같으므로 따로 재지 않았다.
+- **명령**: `scripts/bench_speed_sensevoice.py`, `scripts/bench_whisperx.py [--no-vad] [--device cpu]` (서버 `~/exp16.sh`)
+
+| 장치 | 모델 | 클립당 평균 | RTF | 실시간 대비 |
+|---|---|---|---|---|
+| GPU | **우리 모델** | **0.059초** | **0.008** | **127배 빠름** |
+| GPU | WhisperX, VAD 끄기 | 0.401초 | 0.054 | 19배 빠름 |
+| GPU | WhisperX, 기본(VAD) | 0.399초 | 0.053 | 19배 빠름 |
+| CPU | **우리 모델** | **0.287초** | **0.043** | **23배 빠름** |
+| CPU | WhisperX, VAD 끄기 | 9.659초 | 1.433 | 실시간보다 느림 |
+| CPU | WhisperX, 기본(VAD) | 9.001초 | 1.336 | 실시간보다 느림 |
+
+RTF(real-time factor) = 처리 시간 ÷ 음성 길이. 낮을수록 빠르다.
+
+- GPU 측정에서 나온 정확도는 Exp 13·14·15와 같았다(우리 모델 13.71% / 7.50%, WhisperX 기본 12.88% / 13.97%, VAD 끄기 13.31% / 4.53%).
+- **결론**:
+  - 우리 모델은 WhisperX보다 **GPU에서 약 7배, CPU에서 약 33배 빠르다.**
+  - WhisperX large-v3는 이 CPU 환경에서 실시간보다 느리다(RTF 1.3~1.4). 우리 모델은 CPU에서도 실시간의 23배 속도다.
+  - WhisperX는 CPU에서 int8로 가볍게 돌렸는데도 이 차이가 난다.
+- **결과**: `experiments/exp16_*_pred.jsonl` (클립별 `sec` 필드)
+
 ## 5. 실행 기록 (전체)
 
 실행한 모든 작업을 시간순으로 적는다. 실패한 시도와 실수도 포함한다. 시각은 KST이며 서버 파일·로그 시각으로 확인했다. 빈 칸은 확인하지 못한 시각이다.
@@ -634,6 +664,7 @@ val 구간별 "이제" (Exp 6 avg3, 1,000글자당):
 | R24 | | 서버: 원본·Exp 13 재평가, `~/wx-venv`에 whisperx 설치 후 val 전사 (`~/exp14_server.sh`) | 재평가 결과 이전과 동일. WhisperX 158초 |
 | R25 | | 맥: Google Transcribe 1로 val 전사. 무료 등급 일일 한도(모델당 300회)로 268클립에서 멈춤, 다음 날 다른 프로젝트 키로 나머지 125클립 완료 | 393클립, 빈 출력 0 |
 | R26 | | 서버: `bench_whisperx.py`에 VAD 옵션 추가 후 VAD 끄기 / 민감하게 두 설정 실행. VAD 끄기는 처음에 `libcublas.so.12`를 못 찾아 실패 → torch를 먼저 import해 해결 | 각 약 160초 |
+| R27 | | 서버: `bench_speed_sensevoice.py` 추가, `bench_whisperx.py`에 `--device`, `--threads` 추가. GPU 3개 설정(393클립), CPU 3개 설정(50클립) 측정 | 측정 중 실행 스크립트를 한 번 끊고 이어서 실행(결과 영향 없음) |
 
 ### 서버 파일 위치
 
