@@ -2,13 +2,14 @@
 
 FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝 데이터셋을 만든다.
 
-## 현재 상태 (2026-12-03)
+## 현재 상태 (2026-12-20)
 
 | 경로 | 내용 |
 |---|---|
 | `data/f4a-conf-2025/` | 원본 발표 mp3 16개 (약 7.6시간) |
-| `data/f4a-conf-2025-dataset/<발표자>/` | 자동 분할·전사 결과 (15명, 클립 2,616개, 약 6.2시간) |
-| `prepare.py` | 데이터셋 생성 스크립트 |
+| `data/f4a-conf-2025-dataset/<발표자>/` | 분할·전사 결과 (18명, 클립 2,970개, 약 7.45시간, 제외 7클립) |
+| `prepare.py` | 데이터셋 생성 스크립트 (WhisperX 분할·전사, GPU) |
+| `split_silence.py` | 쉬는 구간 기준 클립 분할 (ffmpeg만 필요, 텍스트는 비워 둠) |
 | `docs/transcription_guidelines.md` | 전사 규칙 |
 | `glossary.csv` | 용어집 (173항목, `예외` 열로 자동 치환 제외 단어 지정) |
 | `audit.py` | 이상 클립 자동 점검 및 교정 우선순위 리포트 |
@@ -16,14 +17,17 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | `review_csv.py` | 교정용 CSV 변환 (`manifest.jsonl` ↔ CSV) |
 | `review_app/`, `docker-compose.yml` | 웹 교정 도구 (음성 듣고 `manifest.jsonl` 바로 수정) |
 | `export_sensevoice.py` | 발표자 기준 train/val 분리 및 SenseVoice JSONL 변환 |
-| `eval_sensevoice.py` | SenseVoice CER/WER 평가 및 기준선 비교 |
+| `eval_sensevoice.py` | SenseVoice CER/WER 평가, 기준선 비교, 저장된 예측 재채점 |
 | `finetune.sh` | FunASR `train_ds.py` 기반 SenseVoice-Small 파인튜닝 |
 | `tests/test_pipeline.py` | 파이프라인 단위·통합 테스트 |
+| `docs/report_2026-12-19.md` | 파인튜닝 결과 보고 (처음 읽을 문서) |
+| `docs/experiments.md` | 실험별 상세 기록 (Exp 0~13) |
 
-- 한국어 10명: 김성진, 김윤성, 김종민, 남정현, 유진의, 이광춘, 이성민, 한영빈, 김인제(원본 `UNSTABLE_김인제.mp3`), Harry_Yoo
-- 영어 5명: Ian_Wagner, Joey, Mac_Taylor, Masafumi_Ohta, Matthias_Geisler
+- 한국어 12명: 김성진, 김윤성, 김종민, 남정현, 유진의, 이광춘, 이성민, 한영빈, 김인제(원본 `UNSTABLE_김인제.mp3`), Harry_Yoo, 장형기, 홍민희
+- 영어 6명: Ian_Wagner, Joey, Mac_Taylor, Masafumi_Ohta, Matthias_Geisler, RichiH
+- 키노트 3명(장형기, 홍민희, RichiH)은 원본 영상에서 추출한 `conf.wav`를 `split_silence.py`로 나눴다. 원본 mp3는 `data/f4a-conf-2025/`에 없다.
 - 제외: Justin_Yoo (대부분 영어 발표라 ko로 전사하면 번역문이 나옴. 필요하면 `en`으로 다시 생성)
-- **`manifest.jsonl`의 `text`는 교정 전 자동 전사 결과다.** 전문용어 오인식이 많다. (예: 데뷔한→Debian, 포스폴→FOSS for All)
+- **`manifest.jsonl`의 `text`는 정답 텍스트다.** val 2명(남정현, Ian_Wagner)과 train 2명(Harry_Yoo, Masafumi_Ohta)은 사람이 검수했고, 나머지는 Antigravity 재전사에 전사 규칙을 적용한 결과다(`reviewed` 없음). WhisperX 1차 전사가 있으면 `auto_text`에 보존돼 있다.
 
 ### 발표자 폴더 구조
 
@@ -160,13 +164,14 @@ python3 -m unittest discover -s tests -v
 - [x] 교정용 CSV 변환 스크립트 (`rules.py`, `review_csv.py`: manifest ↔ CSV, `glossary.csv` 기반 자동 치환)
 - [x] `glossary.csv` 정리: 표준 표기, 띄어쓰기, 대소문자 변형만 유지 (173항목, 253개 변형)
 - [x] 웹 교정 도구 (`review_app/`, `docker compose up`)
-- [ ] 사람이 텍스트 교정 (전사 규칙 기준, 알아듣기 어려운 클립은 제외)
+- [x] 사람이 텍스트 교정: val 2명, train 2명 (나머지는 재전사 결과 사용)
+- [x] 키노트 3명 데이터 추가 (`split_silence.py`, 354클립)
 - [x] 발표자 기준 train/val 분리 (`export_sensevoice.py`, 기본 val: `남정현`, `Ian_Wagner`)
 - [x] SenseVoice JSONL 변환 (`export_sensevoice.py`: `<|ko|>`/`<|en|>`, `<|withitn|>`)
 - [x] 원본 SenseVoice-Small로 val CER 측정 (기준선, `eval_sensevoice.py`)
 - [x] 파인튜닝 실행 (`finetune.sh`)
-- [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 13.98%, 영어 WER 7.52% → 7.80% ([1차 결과 보고](docs/report_2026-12-19.md), [실험 기록](docs/experiments.md))
-- [ ] Hugging Face에 파인튜닝 모델 공개 (Exp 5 avg3, 기반 모델 SenseVoiceSmall은 Apache 2.0)
+- [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 13.71%, 영어 WER 7.52% → 7.50% (Exp 13) ([1차 결과 보고](docs/report_2026-12-19.md), [실험 기록](docs/experiments.md))
+- [ ] Hugging Face에 파인튜닝 모델 공개 (Exp 13 avg3, 기반 모델 SenseVoiceSmall은 Apache 2.0)
   - [ ] 발표자 15명에게 모델 공개 사전 안내 (영상 권리는 주최 측 보유, 원치 않는 발표자는 제외 후 재학습)
   - [ ] 업로드용 폴더 준비: `config.yaml`의 절대 경로 제거, 폴더만으로 추론되는지 시험
   - [ ] 모델 카드 작성: 용도, 성능(val 2명 기준), 한계(처음 보는 영어 용어, 30초 넘는 파일은 VAD 필요)
