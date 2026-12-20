@@ -172,7 +172,6 @@ python3 -m unittest discover -s tests -v
 - [x] 파인튜닝 실행 (`finetune.sh`)
 - [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 13.71%, 영어 WER 7.52% → 7.50% (Exp 13) ([1차 결과 보고](docs/report_2026-12-19.md), [실험 기록](docs/experiments.md))
 - [ ] Hugging Face에 파인튜닝 모델 공개 (Exp 13 avg3, 기반 모델 SenseVoiceSmall은 Apache 2.0)
-  - [ ] 발표자 15명에게 모델 공개 사전 안내 (영상 권리는 주최 측 보유, 원치 않는 발표자는 제외 후 재학습)
   - [ ] 업로드용 폴더 준비: `config.yaml`의 절대 경로 제거, 폴더만으로 추론되는지 시험
   - [ ] 모델 카드 작성: 용도, 성능(val 2명 기준), 한계(처음 보는 영어 용어, 30초 넘는 파일은 VAD 필요)
   - [ ] private 저장소로 올려 `hub="hf"` 다운로드 시험 후 public 전환
