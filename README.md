@@ -22,7 +22,7 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | `scripts/bench_*.py` | 다른 모델 벤치마크용 전사 (WhisperX, Google Transcribe 1). 결과는 `eval_sensevoice.py --rescore`로 채점 |
 | `tests/test_pipeline.py` | 파이프라인 단위·통합 테스트 |
 | `docs/report_2026-12-19.md` | 파인튜닝 결과 보고 (처음 읽을 문서) |
-| `docs/experiments.md` | 실험별 상세 기록 (Exp 0~14) |
+| `docs/experiments.md` | 실험별 상세 기록 (Exp 0~15) |
 
 - 한국어 12명: 김성진, 김윤성, 김종민, 남정현, 유진의, 이광춘, 이성민, 한영빈, 김인제(원본 `UNSTABLE_김인제.mp3`), Harry_Yoo, 장형기, 홍민희
 - 영어 6명: Ian_Wagner, Joey, Mac_Taylor, Masafumi_Ohta, Matthias_Geisler, RichiH
