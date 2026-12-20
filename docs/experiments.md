@@ -91,6 +91,7 @@ FOSS for All 2025 발표 음성으로 SenseVoice-Small을 파인튜닝한 과정
 | 11 | 한국어 발화 속 영어 용어 분석 (학습 없음) | ~~13.41%~~ (val 정보 섞임, Exp 12 참고) | - | - | train에 5회 이상 나온 용어만 67% 정확. 나머지는 약 10% |
 | 12 | Exp 5 avg3 + 용어집 후처리 (train에 나온 용어만) | **13.83%** | 7.78% | - | 공정한 후처리 효과는 -0.15%p |
 | 13 | Exp 5 설정, train에 키노트 3명 추가 (6.62h) → avg3 | **13.71%** | **7.50%** | 6.52% | 한국어·영어 모두 소폭 개선. 영어는 원본 수준 회복 |
+| 14 | 다른 모델과 비교: WhisperX large-v3, Google Transcribe 1 | 12.88% / **11.74%** | 13.97% / **5.04%** | 12.38% / 5.55% | Google 1위. 우리 모델은 전체 2위, 한국어는 WhisperX보다 0.8%p 뒤 |
 
 ## 4. 실험 상세
 
@@ -537,6 +538,32 @@ val 구간별 "이제" (Exp 6 avg3, 1,000글자당):
   - val 한국어의 영어 용어 정확도는 거의 그대로다(49 → 50). 새 키노트의 주제(RISC-V, Fediverse 등)가 val(Windows 가상화)과 겹치지 않기 때문이다. Exp 11 결론대로 용어 문제는 **주제가 겹치는 데이터**가 필요하다.
 - **결과**: `experiments/exp13_avg3.json`
 
+### Exp 14. 다른 음성 인식 모델과 비교
+
+- **목적**: 우리 모델(Exp 13 avg3)이 널리 쓰이는 다른 모델과 비교해 어느 수준인지 확인한다.
+- **대상**: SenseVoice 원본, WhisperX large-v3, 우리 모델, Google Transcribe 1 (API 모델 ID `gemini-transcribe-1`)
+- **조건**:
+  - val 393클립(남정현 163, Ian_Wagner 230)을 네 모델에 똑같이 넣었다. 언어는 클립마다 정답 언어(ko/en)를 지정했다.
+  - 원본과 우리 모델은 이번에 다시 돌렸다. 이전 예측과 글자까지 같았다.
+  - WhisperX: 서버의 별도 venv(`~/wx-venv`), 기본 설정, 클립 단위 전사 (`scripts/bench_whisperx.py`). 서버에 ffmpeg가 없어 wav를 직접 읽어 넣었다.
+  - Google Transcribe 1: 클립마다 API 1회 호출, 전사 규칙·용어집 없이 "Transcribe this Korean/English audio verbatim."만 지시 (`scripts/bench_google_transcribe1.py`).
+  - 채점은 모두 `eval_sensevoice.py --rescore`로 같은 채점기를 썼다.
+
+| 모델 | 크기 | 한국어 CER | 한국어 CER, 습관어 무시 | 영어 WER | 전체 CER |
+|---|---|---|---|---|---|
+| SenseVoice 원본 | 234M | 19.42% | 17.57% | 7.52% | 8.24% |
+| WhisperX large-v3 | 1.5B | 12.88% | 10.64% | 13.97% | 12.38% |
+| 우리 모델 (Exp 13 avg3) | 234M | 13.71% | 12.45% | 7.50% | 6.52% |
+| Google Transcribe 1 | 비공개 (API) | **11.74%** | **10.61%** | **5.04%** | **5.55%** |
+
+- **결론**:
+  - Google Transcribe 1이 모든 지표에서 가장 좋다.
+  - 우리 모델은 전체 CER 2위이고, 로컬에서 돌릴 수 있는 모델 중에서는 1위다.
+  - **한국어만 보면 WhisperX가 우리 모델보다 0.8%p 낫다.** WhisperX는 약 6배 큰 모델이다.
+  - WhisperX의 영어 점수가 낮은 것은 인식 오류가 아니라 누락 때문이다. 영어 8클립을 통째로 비웠고 여러 클립의 뒷부분이 빠졌다. 기본 설정의 음성 구간 검출(VAD) 때문으로 보이나 확인하지 않았다. 설정을 바꾸면 나아질 수 있다.
+  - 속도는 실행 환경이 달라 비교하지 않았다. 참고로 WhisperX는 393클립에 158초(서버 GPU), Google API는 클립당 약 1.6초가 걸렸다.
+- **결과**: `experiments/exp14_{base,whisperx,exp13,gt1}.json`, 예측은 `experiments/exp14_*_pred.jsonl`
+
 ## 5. 실행 기록 (전체)
 
 실행한 모든 작업을 시간순으로 적는다. 실패한 시도와 실수도 포함한다. 시각은 KST이며 서버 파일·로그 시각으로 확인했다. 빈 칸은 확인하지 못한 시각이다.
@@ -579,6 +606,8 @@ val 구간별 "이제" (Exp 6 avg3, 1,000글자당):
 | R21 | | `eval_sensevoice.py`에 `--postprocess-glossary`, `--glossary-train-jsonl` 추가, 테스트 1개 추가. Exp 12 예측 파일 5개 재채점 | 공정한 후처리 효과 -0.15%p |
 | R22 | | 키노트 3편 wav 추출, `split_silence.py`로 분할(354클립), `agy`로 전사, manifest 반영 후 발표자별 커밋 (맥) | 빈 전사 1, 영어 클립 3 처리 |
 | R23 | | 서버 재시작 후 `git pull`, Exp 13 데이터 생성 + 학습 + avg3 평가 (`~/exp13.sh`) | 297초. avg3 한국어 13.71%, 영어 WER 7.50% |
+| R24 | | 서버: 원본·Exp 13 재평가, `~/wx-venv`에 whisperx 설치 후 val 전사 (`~/exp14_server.sh`) | 재평가 결과 이전과 동일. WhisperX 158초 |
+| R25 | | 맥: Google Transcribe 1로 val 전사. 무료 등급 일일 한도(모델당 300회)로 268클립에서 멈춤, 다음 날 다른 프로젝트 키로 나머지 125클립 완료 | 393클립, 빈 출력 0 |
 
 ### 서버 파일 위치
 

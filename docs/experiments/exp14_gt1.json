@@ -1,0 +1,46 @@
+{
+  "model": "rescore:/tmp/exp14_gt1_pred.jsonl",
+  "val_jsonl": "/tmp/exp14_gt1_pred.jsonl",
+  "overall": {
+    "clips": 393,
+    "char_edits": 1666,
+    "ref_chars": 30002,
+    "cer": 0.05553
+  },
+  "by_language": {
+    "en": {
+      "clips": 230,
+      "char_edits": 740,
+      "ref_chars": 22115,
+      "cer": 0.033461,
+      "word_edits": 266,
+      "ref_words": 5281,
+      "wer": 0.050369
+    },
+    "ko": {
+      "clips": 163,
+      "char_edits": 926,
+      "ref_chars": 7887,
+      "cer": 0.117408
+    }
+  },
+  "by_speaker": {
+    "Ian_Wagner": {
+      "language": "en",
+      "clips": 230,
+      "char_edits": 740,
+      "ref_chars": 22115,
+      "cer": 0.033461,
+      "word_edits": 266,
+      "ref_words": 5281,
+      "wer": 0.050369
+    },
+    "남정현": {
+      "language": "ko",
+      "clips": 163,
+      "char_edits": 926,
+      "ref_chars": 7887,
+      "cer": 0.117408
+    }
+  }
+}
