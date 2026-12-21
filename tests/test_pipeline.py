@@ -17,6 +17,11 @@ import unittest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATASET_DIR = REPO_ROOT / "data" / "f4a-conf-2025-dataset"
+# Real-data totals are read from the manifests so adding talks does not break the cross-tool checks.
+REAL_SPEAKERS = len(list(DATASET_DIR.glob("*/manifest.jsonl")))
+REAL_CLIPS = sum(
+    1 for mf in DATASET_DIR.glob("*/manifest.jsonl") for l in mf.read_text(encoding="utf-8").splitlines() if l.strip()
+)
 GLOSSARY_CSV = REPO_ROOT / "glossary.csv"
 FINETUNE_SH = REPO_ROOT / "finetune.sh"
 
@@ -284,7 +289,7 @@ class TestRules(unittest.TestCase):
                 twice = rules.apply_rules(once, lang=lang, replacements=self.repls)
                 self.assertEqual(twice, once)
                 self.assertEqual(rules.find_violations(once, replacements=self.repls, lang=lang), [])
-        self.assertEqual(count, 2616)
+        self.assertEqual(count, REAL_CLIPS)
 
 
 class TestAudit(unittest.TestCase):
@@ -334,8 +339,8 @@ class TestAudit(unittest.TestCase):
 
     def test_real_dataset_audit_and_nfd_filter(self) -> None:
         report = audit.audit_dataset(DATASET_DIR)
-        self.assertEqual(report["summary"]["speakers"], 15)
-        self.assertEqual(report["summary"]["clips"], 2616)
+        self.assertEqual(report["summary"]["speakers"], REAL_SPEAKERS)
+        self.assertEqual(report["summary"]["clips"], REAL_CLIPS)
         self.assertGreater(report["summary"]["flagged_clips"], 0)
 
         nfd_nam = unicodedata.normalize("NFD", "남정현")
@@ -353,9 +358,9 @@ class TestEndToEndPipeline(unittest.TestCase):
             with redirect_stdout(buf):
                 rc = audit.main(["--dataset-dir", str(DATASET_DIR), "--json", str(audit_json), "--top", "0"])
             self.assertEqual(rc, 0)
-            self.assertIn("Total: 15 speakers, 2616 clips", buf.getvalue())
+            self.assertIn(f"Total: {REAL_SPEAKERS} speakers, {REAL_CLIPS} clips", buf.getvalue())
             audit_data = json.loads(audit_json.read_text(encoding="utf-8"))
-            self.assertEqual(audit_data["summary"]["clips"], 2616)
+            self.assertEqual(audit_data["summary"]["clips"], REAL_CLIPS)
 
             combined_csv = tmp / "review.csv"
             per_spk_csvs = tmp / "csvs"
@@ -375,16 +380,16 @@ class TestEndToEndPipeline(unittest.TestCase):
                     ]
                 )
             self.assertEqual(rc, 0)
-            self.assertIn("Exported 2616 clips (15 speakers)", buf.getvalue())
+            self.assertIn(f"Exported {REAL_CLIPS} clips ({REAL_SPEAKERS} speakers)", buf.getvalue())
             self.assertIn("remaining_violations=0", buf.getvalue())
             self.assertTrue(combined_csv.read_bytes().startswith(b"\xef\xbb\xbf"))
-            self.assertEqual(len(list(per_spk_csvs.glob("*.csv"))), 15)
+            self.assertEqual(len(list(per_spk_csvs.glob("*.csv"))), REAL_SPEAKERS)
 
             with combined_csv.open("r", encoding="utf-8-sig", newline="") as fh:
                 reader = csv.DictReader(fh)
                 self.assertEqual(tuple(reader.fieldnames or ()), review_csv.CSV_COLUMNS)
                 rows = list(reader)
-            self.assertEqual(len(rows), 2616)
+            self.assertEqual(len(rows), REAL_CLIPS)
 
             # Confirm every audit-flagged clip retains its audit flags in the CSV.
             audit_flags = {(c["speaker"], c["clip_id"]): set(c["flags"]) for c in audit_data["clips"]}
@@ -429,7 +434,7 @@ class TestEndToEndPipeline(unittest.TestCase):
                     ]
                 )
             self.assertEqual(rc, 0)
-            kept = 2616 - 5 - pre_excluded
+            kept = REAL_CLIPS - 5 - pre_excluded
             self.assertIn(
                 f"kept={kept}, excluded={5 + pre_excluded}, empty_dropped=0, edited=2, warnings=0", buf.getvalue()
             )
@@ -523,7 +528,7 @@ class TestEndToEndPipeline(unittest.TestCase):
             self.assertEqual(total_exported, kept)
             self.assertTrue(split_speakers["train"].isdisjoint(split_speakers["val"]))
             self.assertEqual(split_speakers["val"], {"남정현", "Ian_Wagner"})
-            self.assertEqual(len(split_speakers["train"]), 13)
+            self.assertEqual(len(split_speakers["train"]), REAL_SPEAKERS - 2)
 
             # Fail-fast checks on review_csv and export_sensevoice.
             bad_csv = tmp / "bad.csv"
