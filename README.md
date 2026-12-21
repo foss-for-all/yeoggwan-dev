@@ -7,7 +7,7 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | 경로 | 내용 |
 |---|---|
 | `data/f4a-conf-2025/` | 원본 발표 mp3 16개 (약 7.6시간) |
-| `data/f4a-conf-2025-dataset/<발표자>/` | 분할·전사 결과 (18명, 클립 2,970개, 약 7.45시간, 제외 7클립) |
+| `data/f4a-conf-2025-dataset/<발표자>/` | 분할·전사 결과. 2025 발표 18명 + 2026 영어 발표 7명(`<이름>_2026`), 학습·평가에 쓰는 클립 3,994개 약 10.72시간, 제외 16클립 |
 | `prepare.py` | 데이터셋 생성 스크립트 (WhisperX 분할·전사, GPU) |
 | `split_silence.py` | 쉬는 구간 기준 클립 분할 (ffmpeg만 필요, 텍스트는 비워 둠) |
 | `docs/transcription_guidelines.md` | 전사 규칙 |
@@ -21,8 +21,8 @@ FOSS for All 컨퍼런스 2025 발표 음성으로 SenseVoice-Small 파인튜닝
 | `finetune.sh` | FunASR `train_ds.py` 기반 SenseVoice-Small 파인튜닝 |
 | `scripts/bench_*.py` | 다른 모델 벤치마크와 속도 측정 (SenseVoice, WhisperX, Google Transcribe 1). 결과는 `eval_sensevoice.py --rescore`로 채점 |
 | `tests/test_pipeline.py` | 파이프라인 단위·통합 테스트 |
-| `docs/report_2026-12-19.md` | 파인튜닝 결과 보고 (처음 읽을 문서) |
-| `docs/experiments.md` | 실험별 상세 기록 (Exp 0~16) |
+| `docs/report.md` | 파인튜닝 결과 보고 (처음 읽을 문서, 계속 갱신) |
+| `docs/experiments.md` | 실험별 상세 기록 (Exp 0~17) |
 
 - 한국어 12명: 김성진, 김윤성, 김종민, 남정현, 유진의, 이광춘, 이성민, 한영빈, 김인제(원본 `UNSTABLE_김인제.mp3`), Harry_Yoo, 장형기, 홍민희
 - 영어 6명: Ian_Wagner, Joey, Mac_Taylor, Masafumi_Ohta, Matthias_Geisler, RichiH
@@ -139,7 +139,7 @@ python3 eval_sensevoice.py data/sensevoice/val.jsonl \
   --predictions-jsonl results/base_pred.jsonl
 
 # 파인튜닝 (환경변수로 하이퍼파라미터/경로 오버라이드 가능)
-# 권장 설정 (약 4분). 더 길게 학습하면 2 epoch 이후 과적합된다 (docs/report_2026-12-19.md)
+# 권장 설정 (약 4분). 더 길게 학습하면 2 epoch 이후 과적합된다 (docs/report.md)
 EPOCHS=5 LR=1e-4 WARMUP_STEPS=50 BATCH_BINS=20000 DEVICE=cuda:0 OUT_DIR=checkpoints/sensevoice-small-ft ./finetune.sh
 
 # 학습 후 val CER/WER 비교
@@ -171,7 +171,7 @@ python3 -m unittest discover -s tests -v
 - [x] SenseVoice JSONL 변환 (`export_sensevoice.py`: `<|ko|>`/`<|en|>`, `<|withitn|>`)
 - [x] 원본 SenseVoice-Small로 val CER 측정 (기준선, `eval_sensevoice.py`)
 - [x] 파인튜닝 실행 (`finetune.sh`)
-- [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 13.71%, 영어 WER 7.52% → 7.50% (Exp 13) ([1차 결과 보고](docs/report_2026-12-19.md), [실험 기록](docs/experiments.md))
+- [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 13.71%, 영어 WER 7.52% → 7.50% (Exp 13) ([1차 결과 보고](docs/report.md), [실험 기록](docs/experiments.md))
 - [ ] Hugging Face에 파인튜닝 모델 공개 (Exp 13 avg3, 기반 모델 SenseVoiceSmall은 Apache 2.0)
   - [ ] 업로드용 폴더 준비: `config.yaml`의 절대 경로 제거, 폴더만으로 추론되는지 시험
   - [ ] 모델 카드 작성: 용도, 성능(val 2명 기준), 한계(처음 보는 영어 용어, 30초 넘는 파일은 VAD 필요)

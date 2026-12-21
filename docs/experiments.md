@@ -1,7 +1,7 @@
 # SenseVoice-Small 파인튜닝 실험 기록
 
 FOSS for All 2025 발표 음성으로 SenseVoice-Small을 파인튜닝한 과정과 결과를 실험 순서대로 기록한다.
-원본 결과 파일은 `docs/experiments/`에 있다. 정리된 요약은 [`report_2026-12-19.md`](report_2026-12-19.md)를 본다.
+원본 결과 파일은 `docs/experiments/`에 있다. 정리된 요약은 [`report.md`](report.md)를 본다.
 
 ## 1. 공통 환경
 
@@ -94,6 +94,7 @@ FOSS for All 2025 발표 음성으로 SenseVoice-Small을 파인튜닝한 과정
 | 14 | 다른 모델과 비교: WhisperX large-v3, Google Transcribe 1 | 12.88% / **11.74%** | 13.97% / **5.04%** | 12.38% / 5.55% | Google 1위. 우리 모델은 전체 2위, 한국어는 WhisperX보다 0.8%p 뒤 |
 | 15 | WhisperX VAD 조정: VAD 끄기 / 민감하게 (설정은 점수 보기 전에 결정) | 13.31% / 12.67% | **4.53%** / 10.36% | **5.50%** / 9.71% | 영어 누락 원인은 VAD. VAD 끈 WhisperX가 영어는 우리 모델보다 확실히 나음, 한국어는 비슷 |
 | 16 | 속도 비교: 우리 모델 vs WhisperX large-v3 (GPU, CPU) | - | - | - | 우리 모델이 GPU 약 7배, CPU 약 33배 빠름. WhisperX는 CPU에서 실시간보다 느림 |
+| 17 | Exp 13 + 2026 영어 7명 (9.90h, 영어 5.07h) → avg3 | 13.85% | 7.52% | 6.59% | 영어 3배로 늘려도 변화 없음. 권장 모델은 Exp 13 유지 |
 
 ## 4. 실험 상세
 
@@ -619,6 +620,31 @@ RTF(real-time factor) = 처리 시간 ÷ 음성 길이. 낮을수록 빠르다.
   - WhisperX는 CPU에서 int8로 가볍게 돌렸는데도 이 차이가 난다.
 - **결과**: `experiments/exp16_*_pred.jsonl` (클립별 `sec` 필드)
 
+### Exp 17. 2026 영어 데이터 추가 학습
+
+- **목적**: 영어 train을 늘리면 영어 WER이 좋아지는지 확인한다(Exp 13에서 영어 1.43h → 1.80h로 0.3%p 개선).
+- **데이터**: FOSS for All 2026 영어 발표 7명을 `<이름>_2026` 폴더로 추가했다(Sasha_Denisov, Ciaran_ORiordan, Shinji_Enoki, Jeena, qiqihuang77, RichiH, Howard_Van_Der_Wal; 1,040클립, 학습에 쓰는 분량 3.3h).
+  - 원본(48kHz 24bit 스테레오)을 맥에서 16kHz 모노로 바꾸고 최대 음량을 -3dB로 맞췄다(2025 데이터와 같은 수준). 원래 음량이 -37~-13dB로 달라 그대로면 `split_silence.py`의 무음 기준(-35dB)이 맞지 않았다.
+  - `split_silence.py`로 나누고 Antigravity로 전사했다(사람 검수 없음). 빈 전사 6클립, 한자가 섞인 3클립은 제외했다. 한국어가 더 많은 클립 7개는 `language: ko`로 표시했다.
+  - **넣지 않은 것**: Ian Wagner 2026(val 발표자, 주제도 같은 FreeBSD), Masafumi Ohta 2026(쓸 분량 2.3분, 나머지는 합성 음성 데모), 전길남·Shoyu Vanilla(한국어 발표).
+- **train**: 3,601클립 9.90h (한국어 1,815 / 4.84h, 영어 1,786 / 5.07h, 23명). val은 Exp 13과 바이트까지 같다.
+- **설정**: Exp 13과 같음 (`EPOCHS=5 LR=1e-4 WARMUP_STEPS=50`, avg3 = ep4, ep2, ep3 평균). 학습 405초.
+
+| | Exp 13 | Exp 17 |
+|---|---|---|
+| 한국어 CER | **13.71%** | 13.85% |
+| 한국어 CER, 습관어 무시 | **12.45%** | 12.59% |
+| 영어 WER (CER) | **7.50%** (3.96%) | 7.52% (4.00%) |
+| 전체 CER | **6.52%** | 6.59% |
+| 가장 낮은 val loss | 23.74 | **23.66** |
+
+- **결론**:
+  - 영어 데이터를 약 3배로 늘렸지만 **영어·한국어 모두 변화 없음**(차이 0.2%p 미만).
+  - 출력은 영어 230클립 중 140개, 한국어 163클립 중 120개가 바뀌었다. 학습은 됐지만 나아진 곳과 나빠진 곳이 상쇄됐다.
+  - **[정정]** Exp 13의 영어 0.3%p 개선을 "영어 데이터 양의 효과"로 본 해석은 근거가 약하다. 흔들림 범위로 본다.
+  - 권장 모델은 Exp 13을 유지한다.
+- **결과**: `experiments/exp17_avg3.json`, 예측은 `experiments/exp17_avg3_pred.jsonl`
+
 ## 5. 실행 기록 (전체)
 
 실행한 모든 작업을 시간순으로 적는다. 실패한 시도와 실수도 포함한다. 시각은 KST이며 서버 파일·로그 시각으로 확인했다. 빈 칸은 확인하지 못한 시각이다.
@@ -665,6 +691,8 @@ RTF(real-time factor) = 처리 시간 ÷ 음성 길이. 낮을수록 빠르다.
 | R25 | | 맥: Google Transcribe 1로 val 전사. 무료 등급 일일 한도(모델당 300회)로 268클립에서 멈춤, 다음 날 다른 프로젝트 키로 나머지 125클립 완료 | 393클립, 빈 출력 0 |
 | R26 | | 서버: `bench_whisperx.py`에 VAD 옵션 추가 후 VAD 끄기 / 민감하게 두 설정 실행. VAD 끄기는 처음에 `libcublas.so.12`를 못 찾아 실패 → torch를 먼저 import해 해결 | 각 약 160초 |
 | R27 | | 서버: `bench_speed_sensevoice.py` 추가, `bench_whisperx.py`에 `--device`, `--threads` 추가. GPU 3개 설정(393클립), CPU 3개 설정(50클립) 측정 | 측정 중 실행 스크립트를 한 번 끊고 이어서 실행(결과 영향 없음) |
+| R28 | 12-21 | 맥: 2026 영어 발표 9명 변환·음량 보정·분할, Antigravity로 1,099클립 전사. 이후 Ian Wagner(val 발표자)와 Masafumi Ohta 2026은 push 전 커밋에서 제거 | 7명 1,040클립 커밋 |
+| R29 | 12-21 | 서버: 디스크 95% → 이전 실험의 epoch별 체크포인트(`model.pt`, `model.pt.ep*`, `model.pt.best`)와 pip 캐시 삭제, avg3만 남김. `git pull` 후 Exp 17 export·학습·평가 (`~/exp17.sh`) | 사용률 22%. 학습 405초 |
 
 ### 서버 파일 위치
 
