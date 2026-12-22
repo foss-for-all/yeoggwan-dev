@@ -29,7 +29,7 @@ FOSS for All 컨퍼런스 2025·2026 발표 음성으로 SenseVoice-Small 파인
 - 영어 6명: Ian_Wagner, Joey, Mac_Taylor, Masafumi_Ohta, Matthias_Geisler, RichiH
 - 키노트 3명(장형기, 홍민희, RichiH)은 원본 영상에서 추출한 `conf.wav`를 `split_silence.py`로 나눴다. 원본 mp3는 `data/f4a-conf-2025/`에 없다.
 - 제외: Justin_Yoo (대부분 영어 발표라 ko로 전사하면 번역문이 나옴. 필요하면 `en`으로 다시 생성)
-- **`manifest.jsonl`의 `text`는 정답 텍스트다.** val 2명(남정현, Ian_Wagner)과 train 2명(Harry_Yoo, Masafumi_Ohta)은 사람이 검수했고, 나머지는 Antigravity 재전사에 전사 규칙을 적용한 결과다(`reviewed` 없음). WhisperX 1차 전사가 있으면 `auto_text`에 보존돼 있다.
+- **`manifest.jsonl`의 `text`는 정답 텍스트다.** val 2명(남정현, Ian_Wagner)과 train 2명(Harry_Yoo, Masafumi_Ohta)은 사람이 검수했고, 나머지는 자동 재전사에 전사 규칙을 적용한 결과다(`reviewed` 없음). WhisperX 1차 전사가 있으면 `auto_text`에 보존돼 있다.
 
 ### 발표자 폴더 구조
 

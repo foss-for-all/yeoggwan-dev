@@ -40,7 +40,7 @@ FOSS for All 2025·2026 발표 음성으로 SenseVoice-Small을 파인튜닝한 
 | 단계 | 내용 | 대상 |
 |---|---|---|
 | 1 | WhisperX로 1차 전사 | 전체 15명 |
-| 2 | Antigravity로 재전사 (WhisperX 결과는 `auto_text`에 보존) | 전체 (Harry_Yoo 제외) |
+| 2 | 자동 전사 도구로 재전사 (WhisperX 결과는 `auto_text`에 보존) | 전체 (Harry_Yoo 제외) |
 | 3 | 사람이 듣고 검수 (`review_app`) | val 2명, Harry_Yoo, Masafumi_Ohta |
 | 4 | 나머지 11명은 재전사 결과를 그대로 사용 | train 11명 |
 
@@ -49,7 +49,7 @@ FOSS for All 2025·2026 발표 음성으로 SenseVoice-Small을 파인튜닝한 
 | 전사 | CER (사람 교정본 기준, 4클립) |
 |---|---|
 | WhisperX | 35.5% |
-| Antigravity | 16.0% |
+| 자동 전사 | 16.0% |
 
 검수량: Ian_Wagner는 231클립 중 4클립만 사람이 고쳤다.
 
@@ -519,7 +519,7 @@ val 구간별 "이제" (Exp 6 avg3, 1,000글자당):
 - **만드는 과정**:
   1. 맥에서 ffmpeg로 16kHz 모노 wav 추출 → `<발표자>/conf.wav`
   2. `split_silence.py`(새로 추가)로 클립 분할. WhisperX 없이 ffmpeg `silencedetect`로 쉬는 구간에서 자른다. 1~20초, 앞뒤 0.15초 여유. 기존 데이터보다 클립이 길다(평균 12~13초, 기존 7~9초).
-  3. 이전 재전사와 같은 프롬프트(전사 규칙 + 용어집, 다른 파일 읽기 금지)로 Antigravity CLI(`agy`)가 클립 10개씩 직접 듣고 전사. 354클립 약 25분.
+  3. 이전 재전사와 같은 프롬프트(전사 규칙 + 용어집, 다른 파일 읽기 금지)로 자동 전사 도구가 클립 10개씩 직접 듣고 전사. 354클립 약 25분.
   4. `rules.apply_rules`를 적용해 manifest `text`에 반영. 사람 검수는 하지 않았다. WhisperX 초안이 없으므로 `auto_text`도 없다.
 - **데이터**: `data/sensevoice-v2` (train 2,570클립 6.62h: ko 4.82h, en 1.80h, 16명). val은 동일(393클립).
 - **명령**: `TRAIN_JSONL=data/sensevoice-v2/train.jsonl VAL_JSONL=data/sensevoice-v2/val.jsonl EPOCHS=5 LR=1e-4 WARMUP_STEPS=50 OUT_DIR=checkpoints/exp13 ./finetune.sh`
@@ -629,7 +629,7 @@ RTF(real-time factor) = 처리 시간 ÷ 음성 길이. 낮을수록 빠르다.
 - **목적**: 영어 train을 늘리면 영어 WER이 좋아지는지 확인한다(Exp 13에서 영어 1.43h → 1.80h로 0.3%p 개선).
 - **데이터**: FOSS for All 2026 영어 발표 7명을 `<이름>_2026` 폴더로 추가했다(Sasha_Denisov, Ciaran_ORiordan, Shinji_Enoki, Jeena, qiqihuang77, RichiH, Howard_Van_Der_Wal; 1,040클립, 학습에 쓰는 분량 3.3h).
   - 원본(48kHz 24bit 스테레오)을 맥에서 16kHz 모노로 바꾸고 최대 음량을 -3dB로 맞췄다(2025 데이터와 같은 수준). 원래 음량이 -37~-13dB로 달라 그대로면 `split_silence.py`의 무음 기준(-35dB)이 맞지 않았다.
-  - `split_silence.py`로 나누고 Antigravity로 전사했다(사람 검수 없음). 빈 전사 6클립, 한자가 섞인 3클립은 제외했다. 한국어가 더 많은 클립 7개는 `language: ko`로 표시했다.
+  - `split_silence.py`로 나누고 자동 전사 도구로 전사했다(사람 검수 없음). 빈 전사 6클립, 한자가 섞인 3클립은 제외했다. 한국어가 더 많은 클립 7개는 `language: ko`로 표시했다.
   - **넣지 않은 것**: Ian Wagner 2026(val 발표자, 주제도 같은 FreeBSD), Masafumi Ohta 2026(쓸 분량 2.3분, 나머지는 합성 음성 데모), 전길남·Shoyu Vanilla(한국어 발표).
 - **train**: 3,601클립 9.90h (한국어 1,815 / 4.84h, 영어 1,786 / 5.07h, 23명). val은 Exp 13과 바이트까지 같다.
 - **설정**: Exp 13과 같음 (`EPOCHS=5 LR=1e-4 WARMUP_STEPS=50`, avg3 = ep4, ep2, ep3 평균). 학습 405초.
@@ -651,13 +651,13 @@ RTF(real-time factor) = 처리 시간 ÷ 음성 길이. 낮을수록 빠르다.
 
 ### Exp 17a, 17b. 2026 전사 점검과 데이터 정리 후 재학습
 
-Exp 17이 효과가 없자 2026 전사(Antigravity 초안)에 문제가 있는지 먼저 확인했다.
+Exp 17이 효과가 없자 2026 전사(자동 전사 초안)에 문제가 있는지 먼저 확인했다.
 
 **전사 점검** (2026 영어 클립, 사람 검수 없음)
 - **규칙 준수**: 금지 문장부호 0%, 추임새 0.2%, 더듬기 반복 0.1%로 2025 영어 train(0%, 0.3%, 0.3%)·val 정답(0%, 0%, 0.4%)과 같은 수준이다.
-- **누락**: 같은 클립을 WhisperX large-v3(VAD 끄기)로 다시 전사해 비교했다. Antigravity 단어 수 ÷ WhisperX 단어 수가 발표자별 0.99~1.14로, 빠뜨린 전사는 없다(WhisperX보다 길게 쓴 쪽 1클립 제외 0).
-- **IT 용어**: Antigravity가 공식 표기를 더 잘 맞혔다(LiteRT-LM / WhisperX RTLM, ELRepo / LREPO, Qwen / Quinn, SITCON·COSCUP). 대소문자 흔들림은 UNIX/Unix 1건뿐이다. 용어집에 없는 용어도 공식 표기로 썼다. 자주 나온 용어 20개를 `glossary.csv`에 추가했다(SITCON, API, SRE, SLO, Wi-Fi, ELRepo 등).
-- **발표자별 두 전사의 WER 차이**: RichiH 4.4%, Howard 6.4%, Jeena 6.7%, Ciarán 7.0%, Sasha 11.9%, qiqihuang77 18.5%, **Shinji 35.7%**. Shinji는 문장이 끊기는 비원어민 영어에 녹음 음량도 작아 두 전사가 크게 갈린다. Antigravity는 들리는 "so"를 다 쓰고 WhisperX는 문장을 다듬는다.
+- **누락**: 같은 클립을 WhisperX large-v3(VAD 끄기)로 다시 전사해 비교했다. 자동 전사 단어 수 ÷ WhisperX 단어 수가 발표자별 0.99~1.14로, 빠뜨린 전사는 없다(WhisperX보다 길게 쓴 쪽 1클립 제외 0).
+- **IT 용어**: 자동 전사가 공식 표기를 더 잘 맞혔다(LiteRT-LM / WhisperX RTLM, ELRepo / LREPO, Qwen / Quinn, SITCON·COSCUP). 대소문자 흔들림은 UNIX/Unix 1건뿐이다. 용어집에 없는 용어도 공식 표기로 썼다. 자주 나온 용어 20개를 `glossary.csv`에 추가했다(SITCON, API, SRE, SLO, Wi-Fi, ELRepo 등).
+- **발표자별 두 전사의 WER 차이**: RichiH 4.4%, Howard 6.4%, Jeena 6.7%, Ciarán 7.0%, Sasha 11.9%, qiqihuang77 18.5%, **Shinji 35.7%**. Shinji는 문장이 끊기는 비원어민 영어에 녹음 음량도 작아 두 전사가 크게 갈린다. 자동 전사는 들리는 "so"를 다 쓰고 WhisperX는 문장을 다듬는다.
 - **결론**: Exp 17의 무효과를 설명할 만한 전사 품질 문제는 찾지 못했다.
 
 **데이터 정리** (점수를 보기 전에 기준을 정함)
@@ -685,7 +685,7 @@ Exp 17이 효과가 없자 2026 전사(Antigravity 초안)에 문제가 있는�
 
 - **목적**: 한국어 데이터를 늘리면 나아지는지 본다. 4.3절과 Exp 11에서 한국어 데이터 추가와 주제 다양성이 유효한 방향으로 남아 있었다.
 - **데이터**: Exp 17a 데이터에 FOSS for All 2026 한국어 발표 18명(일반 14명, 라이트닝 토크 4명)을 더했다.
-  - 처리는 2026 영어와 같다: 16kHz 모노, 최대 -3dB 정규화, `split_silence.py --lang ko`, Antigravity 전사(사람 검수 없음), `apply_rules`.
+  - 처리는 2026 영어와 같다: 16kHz 모노, 최대 -3dB 정규화, `split_silence.py --lang ko`, 자동 전사(사람 검수 없음), `apply_rules`.
   - 클립 언어는 **단어 수 기준**으로 정했다. 한글이 들어간 단어("Linux도")는 한국어 단어로 센다. 처음 쓴 글자 수 기준은 영어 용어가 많은 한국어 문장을 en으로 잘못 판정했다.
   - 장형기_2026(영어 발표)은 120클립, 임현수_2026(영어 라이트닝 토크)은 22클립이 en으로 들어갔다.
   - 제외 39클립: 빈 전사 33개(Shoyu_Vanilla 18개는 라이브 데모의 빌드 대기 무음), 한 클립 안에 한국어와 영어 문장이 섞인 6개.
@@ -765,17 +765,17 @@ Exp 17이 효과가 없자 2026 전사(Antigravity 초안)에 문제가 있는�
 | R19 | | Exp 10 Ohta 제외 데이터 생성, 20 epoch 학습 + avg3·ep20 평가 (`~/exp10.sh`) | 726초. ep20 영어 WER 9.79%. 디스크 여유 57G → 38G |
 | R20 | | Exp 11 맥에서 예측 파일 3개로 영어 용어 분석, 용어집 후처리 시험 | 분석만. 코드 변경 없음 |
 | R21 | | `eval_sensevoice.py`에 `--postprocess-glossary`, `--glossary-train-jsonl` 추가, 테스트 1개 추가. Exp 12 예측 파일 5개 재채점 | 공정한 후처리 효과 -0.15%p |
-| R22 | | 키노트 3편 wav 추출, `split_silence.py`로 분할(354클립), `agy`로 전사, manifest 반영 후 발표자별 커밋 (맥) | 빈 전사 1, 영어 클립 3 처리 |
+| R22 | | 키노트 3편 wav 추출, `split_silence.py`로 분할(354클립), 자동 전사, manifest 반영 후 발표자별 커밋 (맥) | 빈 전사 1, 영어 클립 3 처리 |
 | R23 | | 서버 재시작 후 `git pull`, Exp 13 데이터 생성 + 학습 + avg3 평가 (`~/exp13.sh`) | 297초. avg3 한국어 13.71%, 영어 WER 7.50% |
 | R24 | | 서버: 원본·Exp 13 재평가, `~/wx-venv`에 whisperx 설치 후 val 전사 (`~/exp14_server.sh`) | 재평가 결과 이전과 동일. WhisperX 158초 |
 | R25 | | 맥: Google Transcribe 1로 val 전사. 무료 등급 일일 한도(모델당 300회)로 268클립에서 멈춤, 다음 날 다른 프로젝트 키로 나머지 125클립 완료 | 393클립, 빈 출력 0 |
 | R26 | | 서버: `bench_whisperx.py`에 VAD 옵션 추가 후 VAD 끄기 / 민감하게 두 설정 실행. VAD 끄기는 처음에 `libcublas.so.12`를 못 찾아 실패 → torch를 먼저 import해 해결 | 각 약 160초 |
 | R27 | | 서버: `bench_speed_sensevoice.py` 추가, `bench_whisperx.py`에 `--device`, `--threads` 추가. GPU 3개 설정(393클립), CPU 3개 설정(50클립) 측정 | 측정 중 실행 스크립트를 한 번 끊고 이어서 실행(결과 영향 없음) |
-| R28 | 12-21 | 맥: 2026 영어 발표 9명 변환·음량 보정·분할, Antigravity로 1,099클립 전사. 이후 Ian Wagner(val 발표자)와 Masafumi Ohta 2026은 push 전 커밋에서 제거 | 7명 1,040클립 커밋 |
+| R28 | 12-21 | 맥: 2026 영어 발표 9명 변환·음량 보정·분할, 자동 전사 도구로 1,099클립 전사. 이후 Ian Wagner(val 발표자)와 Masafumi Ohta 2026은 push 전 커밋에서 제거 | 7명 1,040클립 커밋 |
 | R29 | 12-21 | 서버: 디스크 95% → 이전 실험의 epoch별 체크포인트(`model.pt`, `model.pt.ep*`, `model.pt.best`)와 pip 캐시 삭제, avg3만 남김. `git pull` 후 Exp 17 export·학습·평가 (`~/exp17.sh`) | 사용률 22%. 학습 405초 |
-| R30 | 12-21 | 서버: 2026 클립 1,031개를 WhisperX(VAD 끄기)로 전사해 Antigravity 초안과 비교 | 384초. 누락 없음 |
+| R30 | 12-21 | 서버: 2026 클립 1,031개를 WhisperX(VAD 끄기)로 전사해 자동 전사 초안과 비교 | 384초. 누락 없음 |
 | R31 | 12-21 | 맥: 2026 한국어 섞인 클립 19개 제외, 용어집 20개 추가, 실데이터 클립 수를 하드코딩하던 테스트 3개 수정. 서버: Exp 17a, 17b 학습·평가 (`~/exp17ab.sh`) | 각 약 7분. 체크포인트는 avg3만 남김 |
-| R32 | 12-21~22 | 맥: 2026 한국어 18명 변환(16kHz 모노, -3dB)·분할(2,601클립), Antigravity 전사 | agy 호출 하나가 응답 없이 멈춰 약 7시간 정지. 프로세스를 지우고 재실행해 08:48 완료, 실패 0 |
+| R32 | 12-21~22 | 맥: 2026 한국어 18명 변환(16kHz 모노, -3dB)·분할(2,601클립), 자동 전사 | 전사 호출 하나가 응답 없이 멈춰 약 7시간 정지. 프로세스를 지우고 재실행해 08:48 완료, 실패 0 |
 | R33 | 12-22 | 맥: 2026 한국어 manifest 반영(단어 수 기준 언어 판정, 39클립 제외), 발표자별 커밋 18개, 용어집 23개 추가와 표기 통일 11클립 | 전체 테스트 약 5분(데이터 증가). Python 3.9 기존 실패 1건 외 통과 |
 | R34 | 12-22 | 맥 → GitHub push (커밋 21개, 약 2.3GB) | 약 7분. `conf.wav` 일부가 GitHub 권장 50MB를 넘는다는 경고(51~54MB) |
 | R35 | 12-22 | 서버: Exp 18 export, 학습, 평가 (`~/exp18.sh`) | 학습 627초. 체크포인트는 avg3만 남김 |
