@@ -140,7 +140,7 @@ python3 eval_sensevoice.py data/sensevoice/val.jsonl \
   --predictions-jsonl results/base_pred.jsonl
 
 # 파인튜닝 (환경변수로 하이퍼파라미터/경로 오버라이드 가능)
-# 권장 설정 (Exp 18 데이터로 약 10분). 더 길게 학습하면 2 epoch 이후 과적합된다 (docs/report.md)
+# 권장 설정 (약 10분, Exp 21은 용어 클립 반복을 더함: docs/experiments.md). 더 길게 학습하면 2 epoch 이후 과적합된다 (docs/report.md)
 EPOCHS=5 LR=1e-4 WARMUP_STEPS=50 BATCH_BINS=20000 DEVICE=cuda:0 OUT_DIR=checkpoints/sensevoice-small-ft ./finetune.sh
 
 # 학습 후 val CER/WER 비교
@@ -172,8 +172,8 @@ python3 -m unittest discover -s tests -v
 - [x] SenseVoice JSONL 변환 (`export_sensevoice.py`: `<|ko|>`/`<|en|>`, `<|withitn|>`)
 - [x] 원본 SenseVoice-Small로 val CER 측정 (기준선, `eval_sensevoice.py`)
 - [x] 파인튜닝 실행 (`finetune.sh`)
-- [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 13.08%, 영어 WER 7.52% → 7.10% (Exp 18) ([결과 보고](docs/report.md), [실험 기록](docs/experiments.md))
-- [ ] Hugging Face에 파인튜닝 모델 공개 (Exp 18 avg3, 기반 모델 SenseVoiceSmall은 Apache 2.0)
+- [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 12.79%, 영어 WER 7.52% → 7.57% (Exp 21) ([결과 보고](docs/report.md), [실험 기록](docs/experiments.md))
+- [x] Hugging Face에 파인튜닝 모델 공개: [`fossforall/sensevoice-small-ko-foss4all`](https://huggingface.co/fossforall/sensevoice-small-ko-foss4all) (Exp 21 avg3, sherpa-onnx int8 포함, [FunASR Model License](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE)), [브라우저 데모](https://huggingface.co/spaces/fossforall/sensevoice-ko-foss4all-demo)
   - [ ] 업로드용 폴더 준비: `config.yaml`의 절대 경로 제거, 폴더만으로 추론되는지 시험
   - [ ] 모델 카드 작성: 용도, 성능(val 2명 기준), 한계(처음 보는 영어 용어, 30초 넘는 파일은 VAD 필요)
   - [ ] private 저장소로 올려 `hub="hf"` 다운로드 시험 후 public 전환
