@@ -1,0 +1,28 @@
+{
+  "model": "checkpoints/eval-exp20-avg3",
+  "val_jsonl": "data/sensevoice-v6/terms_closing.jsonl",
+  "elapsed_s": 2.66,
+  "overall": {
+    "clips": 38,
+    "char_edits": 285,
+    "ref_chars": 2039,
+    "cer": 0.139774
+  },
+  "by_language": {
+    "ko": {
+      "clips": 38,
+      "char_edits": 285,
+      "ref_chars": 2039,
+      "cer": 0.139774
+    }
+  },
+  "by_speaker": {
+    "Organizers_Closing_2026": {
+      "language": "ko",
+      "clips": 38,
+      "char_edits": 285,
+      "ref_chars": 2039,
+      "cer": 0.139774
+    }
+  }
+}
