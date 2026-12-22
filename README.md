@@ -173,7 +173,7 @@ python3 -m unittest discover -s tests -v
 - [x] 원본 SenseVoice-Small로 val CER 측정 (기준선, `eval_sensevoice.py`)
 - [x] 파인튜닝 실행 (`finetune.sh`)
 - [x] 학습 후 val CER 비교 (`eval_sensevoice.py --compare`): 한국어 CER 19.42% → 12.79%, 영어 WER 7.52% → 7.57% (Exp 21) ([결과 보고](docs/report.md), [실험 기록](docs/experiments.md))
-- [x] Hugging Face에 파인튜닝 모델 공개: [`fossforall/sensevoice-small-ko-foss4all`](https://huggingface.co/fossforall/sensevoice-small-ko-foss4all) (Exp 21 avg3, [FunASR Model License](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE))
+- [ ] Hugging Face에 파인튜닝 모델 공개 (Exp 21 avg3, [FunASR Model License](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE)): 한 번 공개했다가 비공개로 전환, 단체 이름 사용 검토 중이라 공개 보류
   - [ ] 업로드용 폴더 준비: `config.yaml`의 절대 경로 제거, 폴더만으로 추론되는지 시험
   - [ ] 모델 카드 작성: 용도, 성능(val 2명 기준), 한계(처음 보는 영어 용어, 30초 넘는 파일은 VAD 필요)
   - [ ] private 저장소로 올려 `hub="hf"` 다운로드 시험 후 public 전환
