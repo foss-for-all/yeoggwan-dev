@@ -325,7 +325,7 @@ pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.
 pip install funasr modelscope
 
 # 데이터셋 생성 (현재 레포: train 6,144 / val 393 클립 = Exp 18 데이터)
-# Exp 13 데이터(train 2,570)는 커밋 829d857, Exp 17a 데이터(train 3,582)는 커밋 01c340d에서 export한다
+# Exp 13 데이터(train 2,570)는 커밋 829d857, Exp 17a 데이터(train 3,582)는 커밋 0a14f96에서 export한다
 python3 export_sensevoice.py -o data/sensevoice --check-audio
 
 # 기준선
