@@ -105,9 +105,9 @@
 {"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0104.wav", "text": "많이 있는데 그중에서 그냥 하나 적당한 거 그냥 쓰면 되지. 근데 OS는 어떻게 해야 되는 거요?", "duration": 6.78, "speaker": "전길남_2026", "language": "ko"}
 {"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0105.wav", "text": "그거 때문에 그 많이 야 고민했어요.", "duration": 3.54, "speaker": "전길남_2026", "language": "ko"}
 {"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0106.wav", "text": "근데 지금 보니까", "duration": 3.78, "speaker": "전길남_2026", "language": "ko"}
-{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0107.wav", "text": "기본적으로는 결론부터 얘기하면 UNIX로 하자. 근데 UNIX가 제가 그 저같이 그 미국서 그", "duration": 10.94, "speaker": "전길남_2026", "language": "ko"}
-{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0108.wav", "text": "학자 하는 사람, 연구하는 사람한테는 UNIX라는 게 굉장히 그", "duration": 7.25, "speaker": "전길남_2026", "language": "ko"}
-{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0109.wav", "text": "편한 거죠. UNIX가 어떻게 만들었는가 하면 Bell Labs", "duration": 4.79, "speaker": "전길남_2026", "language": "ko"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0107.wav", "text": "기본적으로는 결론부터 얘기하면 Unix로 하자. 근데 Unix가 제가 그 저같이 그 미국서 그", "duration": 10.94, "speaker": "전길남_2026", "language": "ko"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0108.wav", "text": "학자 하는 사람, 연구하는 사람한테는 Unix라는 게 굉장히 그", "duration": 7.25, "speaker": "전길남_2026", "language": "ko"}
+{"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0109.wav", "text": "편한 거죠. Unix가 어떻게 만들었는가 하면 Bell Labs", "duration": 4.79, "speaker": "전길남_2026", "language": "ko"}
 {"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0110.wav", "text": "그때 Bell Lab이라는 미국서 제일 그 유명한 노벨상도 나오는", "duration": 6.2, "speaker": "전길남_2026", "language": "ko"}
 {"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0111.wav", "text": "그 연구소. 거기서 둘이", "duration": 3.95, "speaker": "전길남_2026", "language": "ko"}
 {"audio": "/home/elicer/yeoggwan-dev/data/f4a-conf-2025-dataset/전길남_2026/clips/0112.wav", "text": "그전에는 OS 만든다라고 얘기하면, 예를 들면 IBM에서 OS 만든다. 몇백 명.", "duration": 6.27, "speaker": "전길남_2026", "language": "ko"}
