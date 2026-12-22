@@ -7,7 +7,7 @@
 
 ## 요약
 
-- ~~**권장 모델은 Exp 18이다.** FOSS for All 2025·2026 발표 41명, 16.6시간으로 학습했다.~~ **[정정, Exp 21]** **권장 모델은 Exp 21이다.** Exp 18 데이터에 2026 개회사를 더하고 행사 용어("FOSS for All" 등)가 들어간 클립을 5배로 반복해 16.8시간으로 학습했다(4.8절). [Hugging Face에 공개](https://huggingface.co/fossforall/sensevoice-small-ko-foss4all)했고, [브라우저 데모](https://huggingface.co/spaces/fossforall/sensevoice-ko-foss4all-demo)가 있다.
+- ~~**권장 모델은 Exp 18이다.** FOSS for All 2025·2026 발표 41명, 16.6시간으로 학습했다.~~ **[정정, Exp 21]** **권장 모델은 Exp 21이다.** Exp 18 데이터에 2026 개회사를 더하고 행사 용어("FOSS for All" 등)가 들어간 클립을 5배로 반복해 16.8시간으로 학습했다(4.8절). [Hugging Face에 공개](https://huggingface.co/fossforall/sensevoice-small-ko-foss4all)했다.
 - 파인튜닝으로 **한국어 CER이 19.42% → 12.79%로 약 34% 줄었다.** 영어 WER은 7.52% → 7.57%로 비슷하다. (Exp 18: 13.08%, 7.10%)
 - 학습은 **약 10분**이면 끝난다 (5 epoch, A100 MIG 3g.40gb). 데이터가 작아 2 epoch 이후 과적합이 오므로, 짧게 학습하고 상위 체크포인트 3개를 평균한다(avg3).
 - **데이터를 늘린 효과는 작다.** 5.4h → 6.6h(Exp 13), 영어 +3.3h(Exp 17), 한국어 +6.7h(Exp 18) 모두 1%p 미만이었다. 한국어를 더한 Exp 18만 모든 지표가 같은 방향으로 나아졌다(4.7절).
@@ -334,7 +334,7 @@ Exp 17a 데이터에 2026 한국어 발표 18명(일반 14명, 라이트닝 토�
 2. ~~한국어 학습 데이터를 더 늘린다. 한국어 데이터 추가는 효과가 있었고(Exp 13), 영어 용어 오류는 주제가 다양한 데이터로만 줄일 수 있다(Exp 11). 영어 데이터 추가는 효과가 없었다(Exp 17).~~ **[정정, Exp 18]** 한국어를 6.7h 더해도 1%p 미만이었다. 데이터 양만 늘리는 방법은 거의 한계다. 검수된 데이터나 val과 주제가 가까운 데이터처럼 질을 높이는 쪽을 본다.
 3. val을 늘린다. 언어별 1명으로는 작은 개선을 가릴 수 없다.
 4. ~~영어에서 WhisperX large-v3(1.5B)와의 차이(3.0%p)를 줄인다. 영어 데이터 추가가 가장 직접적인 방법이다.~~ **[정정, Exp 17]** 영어 데이터 추가로는 줄지 않았다. 영어 정확도가 중요하면 영어는 WhisperX를 쓰는 등 모델을 나눠 쓰는 편이 현실적이다.
-5. ~~Exp 18 모델을 Hugging Face에 공개한다(README TODO).~~ **[완료]** Exp 21을 [`fossforall/sensevoice-small-ko-foss4all`](https://huggingface.co/fossforall/sensevoice-small-ko-foss4all)에 공개했다(Exp 18은 태그 `exp18`). sherpa-onnx int8 변환본과 [브라우저 데모](https://huggingface.co/spaces/fossforall/sensevoice-ko-foss4all-demo)도 있다.
+5. ~~Exp 18 모델을 Hugging Face에 공개한다(README TODO).~~ **[완료]** Exp 21을 [`fossforall/sensevoice-small-ko-foss4all`](https://huggingface.co/fossforall/sensevoice-small-ko-foss4all)에 공개했다(Exp 18은 태그 `exp18`).
 6. 행사·주제 용어처럼 꼭 맞혀야 하는 용어는 클립 반복 학습과 용어집 후처리를 함께 쓴다. 용어 확인 세트를 더 크게 만들어야 효과를 제대로 잴 수 있다.
 
 ## 부록: 재현 방법
